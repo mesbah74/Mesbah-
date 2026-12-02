@@ -921,4 +921,35 @@
 
     requestAnimationFrame(animatePortrait);
   }
+
+  /* ------------------------------------------------------------------------
+     10. Download CV Card Interactive Float & Feedback
+     ------------------------------------------------------------------------ */
+  const cvCard = document.getElementById("cvDownloadCard");
+  const cvAction = document.getElementById("cvDownloadAction");
+  if (cvCard && cvAction) {
+    const labelEl = cvAction.querySelector(".cv-action-label");
+    cvCard.addEventListener(
+      "touchstart",
+      () => {
+        cvCard.classList.add("is-floating");
+      },
+      { passive: true }
+    );
+    cvCard.addEventListener(
+      "touchend",
+      () => {
+        setTimeout(() => cvCard.classList.remove("is-floating"), 800);
+      },
+      { passive: true }
+    );
+    cvCard.addEventListener("click", () => {
+      if (!labelEl) return;
+      const prev = labelEl.textContent;
+      labelEl.textContent = "Downloading ✓";
+      setTimeout(() => {
+        labelEl.textContent = prev || "Download";
+      }, 1800);
+    });
+  }
 })();
