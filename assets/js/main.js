@@ -23,6 +23,25 @@
     el.textContent = data.brand.avatarInitials;
   });
 
+  if (data.brand.avatarImage) {
+    const imgSrc = `${base}/${data.brand.avatarImage}`;
+    const altText = escapeHtml(data.brand.fullName || "Profile Portrait");
+
+    const heroPortraitWrap = document.getElementById("heroPortraitWrap");
+    if (heroPortraitWrap) {
+      heroPortraitWrap.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${altText}" />`;
+    }
+
+    const aboutPortraitBox = document.getElementById("aboutPortraitBox");
+    if (aboutPortraitBox) {
+      aboutPortraitBox.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${altText}" />`;
+    }
+
+    document.querySelectorAll("[data-avatar-box]").forEach((box) => {
+      box.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${altText}" />`;
+    });
+  }
+
   document.querySelectorAll("[data-version]").forEach((el) => {
     el.textContent = data.brand.version;
   });
