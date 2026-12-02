@@ -580,8 +580,12 @@ button {
   object-fit: cover;
   object-position: center 15%;
   filter: contrast(1.02) saturate(0.95);
-  mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 12%, black 100%);
+  -webkit-mask-composite: source-in;
 }
 
 .marquee-track {
