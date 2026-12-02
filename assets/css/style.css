@@ -90,6 +90,72 @@ button {
 }
 
 /* ==========================================================================
+   Multi-Language Preloader (Dennis Snellenberg Curtain Sweep)
+   ========================================================================== */
+
+body.is-preloading {
+  overflow: hidden;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-dark-deep);
+  color: #ffffff;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0);
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.preloader.is-leaving {
+  transform: translateY(calc(-100% - 18vh));
+  pointer-events: none;
+}
+
+.preloader.is-done {
+  display: none;
+}
+
+.preloader-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  transition: opacity 0.28s ease;
+}
+
+.preloader.is-leaving .preloader-content {
+  opacity: 0;
+}
+
+.preloader-dot {
+  width: 0.26em;
+  height: 0.26em;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.preloader-curve {
+  position: absolute;
+  top: 100%;
+  left: -10%;
+  width: 120%;
+  height: 16vh;
+  background: var(--color-dark-deep);
+  border-bottom-left-radius: 50% 100%;
+  border-bottom-right-radius: 50% 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
    Navigation & Floating Hamburger
    ========================================================================== */
 

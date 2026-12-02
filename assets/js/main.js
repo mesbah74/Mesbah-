@@ -697,4 +697,51 @@
   };
   updateTime();
   setInterval(updateTime, 30000);
+
+  /* ------------------------------------------------------------------------
+     8. Multi-Language Preloader Curtain (Dennis Snellenberg Effect)
+     ------------------------------------------------------------------------ */
+  const preloader = document.getElementById("preloader");
+  const preloaderWord = document.getElementById("preloaderWord");
+  if (preloader && preloaderWord) {
+    const greetings = [
+      "Hello",
+      "হ্যালো",
+      "Bonjour",
+      "Hola",
+      "Ciao",
+      "Olá",
+      "こんにちは",
+      "Hallo",
+      "স্বাগতম"
+    ];
+
+    const finishPreloader = () => {
+      if (preloader.classList.contains("is-leaving")) return;
+      preloader.classList.add("is-leaving");
+      document.body.classList.remove("is-preloading");
+      setTimeout(() => {
+        preloader.classList.add("is-done");
+      }, 900);
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishPreloader();
+    } else {
+      let idx = 0;
+      const stepNext = () => {
+        idx += 1;
+        if (idx < greetings.length) {
+          preloaderWord.textContent = greetings[idx];
+          const delay = idx === greetings.length - 1 ? 260 : 135;
+          setTimeout(stepNext, delay);
+        } else {
+          finishPreloader();
+        }
+      };
+
+      setTimeout(stepNext, 420);
+      preloader.addEventListener("click", finishPreloader);
+    }
+  }
 })();
