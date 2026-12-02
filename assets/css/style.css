@@ -1939,7 +1939,7 @@ body[data-page="home"] .hamburger-btn {
 .footer-rounded-wrap {
   width: 100%;
   height: clamp(3rem, 7vw, 6.5rem);
-  background: var(--color-dark);
+  background: #eef2ff;
   overflow: hidden;
 }
 
@@ -1959,6 +1959,119 @@ body[data-page="home"] .hamburger-btn {
   color: #ffffff;
   padding-top: clamp(2rem, 5vh, 4rem);
   padding-bottom: 2.25rem;
+}
+
+.site-footer.contact-aurora-theme {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #eef2ff 0%, #f6f8fe 48%, #fbf4e9 100%);
+  color: #121119;
+  padding-top: clamp(2.5rem, 6vh, 4.5rem);
+  padding-bottom: 2.5rem;
+}
+
+.contact-vibe-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.contact-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.72;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+.contact-orb-1 {
+  width: clamp(260px, 34vw, 480px);
+  height: clamp(260px, 34vw, 480px);
+  top: -8%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(69, 92, 233, 0.24), transparent 70%);
+}
+
+.contact-orb-2 {
+  width: clamp(260px, 32vw, 440px);
+  height: clamp(260px, 32vw, 440px);
+  bottom: -10%;
+  right: -5%;
+  background: radial-gradient(circle, rgba(201, 161, 74, 0.22), transparent 70%);
+  animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(32px, -22px) scale(1.08);
+  }
+}
+
+.contact-cursor-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 380px at var(--cx, 50%) var(--cy, 30%),
+    rgba(69, 92, 233, 0.11),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-avatar-pulse {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(69, 92, 233, 0.35);
+  animation: connectPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.pulse-ring-delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes connectPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.contact-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(69, 92, 233, 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #283db8;
+  margin-bottom: 0.75rem;
 }
 
 .footer-cta-header {
@@ -2083,14 +2196,17 @@ body[data-page="home"] .hamburger-btn {
 }
 
 .contact-inquiry-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(69, 92, 233, 0.14);
+  border-radius: 20px;
   padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 22px 55px rgba(69, 92, 233, 0.08);
 }
 
 .contact-formal-pitch {
-  color: rgba(255, 255, 255, 0.78);
+  color: #334155;
   font-size: 0.98rem;
   line-height: 1.65;
   margin-bottom: 1.5rem;
@@ -2103,37 +2219,39 @@ body[data-page="home"] .hamburger-btn {
   gap: 1rem;
   flex-wrap: wrap;
   padding: 1rem 1.2rem;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  background: #f5f7fe;
+  border: 1px solid rgba(69, 92, 233, 0.18);
+  border-radius: 14px;
   margin-bottom: 1.75rem;
 }
 
 .contact-email-link {
   font-size: 1.02rem;
-  font-weight: 500;
-  color: #ffffff;
+  font-weight: 600;
+  color: #121119;
   word-break: break-all;
 }
 
 .contact-email-link:hover {
-  color: #8fb6ff;
+  color: var(--color-blue);
 }
 
 .copy-email-btn {
-  padding: 0.45rem 0.9rem;
+  padding: 0.48rem 0.95rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(69, 92, 233, 0.28);
   font-size: 0.78rem;
-  font-weight: 500;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  font-weight: 600;
+  color: #283db8;
+  background: #ffffff;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
 .copy-email-btn:hover {
   background: var(--color-blue);
   border-color: var(--color-blue);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .formal-contact-form {
@@ -2155,37 +2273,37 @@ body[data-page="home"] .hamburger-btn {
 }
 
 .formal-input-group label {
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: #575668;
 }
 
 .formal-input-group input,
 .formal-input-group textarea {
   width: 100%;
-  padding: 0.8rem 0.95rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  padding: 0.82rem 0.98rem;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 29, 32, 0.14);
+  color: #121119;
   font: inherit;
   font-size: 0.92rem;
   outline: none;
   resize: vertical;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .formal-input-group input:focus,
 .formal-input-group textarea:focus {
   border-color: var(--color-blue);
-  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(69, 92, 233, 0.12);
 }
 
 .formal-input-group input::placeholder,
 .formal-input-group textarea::placeholder {
-  color: rgba(255, 255, 255, 0.34);
+  color: rgba(28, 29, 32, 0.38);
 }
 
 .formal-form-footer {
@@ -2200,6 +2318,7 @@ body[data-page="home"] .hamburger-btn {
 .formal-form-footer .form-status {
   margin-top: 0;
   font-size: 0.85rem;
+  color: #283db8;
 }
 
 .pill-btn-blue {
@@ -2215,7 +2334,7 @@ body[data-page="home"] .hamburger-btn {
 .contact-social-cards {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 .social-profile-card {
@@ -2224,18 +2343,20 @@ body[data-page="home"] .hamburger-btn {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.05rem 1.25rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  color: #ffffff;
-  transition: transform 0.32s var(--ease-expo), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.32s ease;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(28, 29, 32, 0.1);
+  color: #121119;
+  box-shadow: 0 10px 28px rgba(18, 17, 25, 0.04);
+  transition: transform 0.35s var(--ease-expo), border-color 0.25s ease, box-shadow 0.35s ease;
 }
 
 .social-profile-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(69, 92, 233, 0.75);
-  background: rgba(69, 92, 233, 0.12);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  transform: translateY(-4px);
+  border-color: rgba(69, 92, 233, 0.45);
+  box-shadow: 0 20px 44px rgba(69, 92, 233, 0.13);
 }
 
 .social-card-left {
@@ -2246,21 +2367,43 @@ body[data-page="home"] .hamburger-btn {
 }
 
 .social-icon-box {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 11px;
+  background: #f2f4fc;
+  border: 1px solid rgba(69, 92, 233, 0.16);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  color: #ffffff;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  color: #283db8;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-expo);
 }
 
 .social-profile-card:hover .social-icon-box {
   background: var(--color-blue);
   border-color: var(--color-blue);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.social-profile-card[data-platform="linkedin"]:hover .social-icon-box {
+  background: #0a66c2;
+  border-color: #0a66c2;
+}
+
+.social-profile-card[data-platform="researchgate"]:hover .social-icon-box {
+  background: #00a896;
+  border-color: #00a896;
+}
+
+.social-profile-card[data-platform="github"]:hover .social-icon-box {
+  background: #18181b;
+  border-color: #18181b;
+}
+
+.social-profile-card[data-platform="facebook"]:hover .social-icon-box {
+  background: #1877f2;
+  border-color: #1877f2;
 }
 
 .social-icon-box svg {
@@ -2277,28 +2420,37 @@ body[data-page="home"] .hamburger-btn {
 
 .social-card-platform {
   font-size: 1rem;
-  font-weight: 500;
-  color: #ffffff;
+  font-weight: 600;
+  color: #121119;
 }
 
 .social-card-handle {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.62);
+  color: #575668;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .social-card-arrow {
-  font-size: 1.1rem;
-  opacity: 0.65;
+  font-size: 1.15rem;
+  color: #575668;
   flex-shrink: 0;
-  transition: transform 0.3s var(--ease-expo), opacity 0.25s ease;
+  transition: transform 0.3s var(--ease-expo), color 0.25s ease;
 }
 
 .social-profile-card:hover .social-card-arrow {
   transform: translate(3px, -3px);
-  opacity: 1;
+  color: var(--color-blue);
+}
+
+.contact-aurora-theme .footer-bottom {
+  border-top: 1px solid rgba(28, 29, 32, 0.1);
+}
+
+.contact-aurora-theme .footer-avatar {
+  border-color: rgba(69, 92, 233, 0.25);
+  box-shadow: 0 10px 26px rgba(69, 92, 233, 0.16);
 }
 
 /* ==========================================================================

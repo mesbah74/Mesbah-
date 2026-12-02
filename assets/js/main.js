@@ -884,7 +884,9 @@
       .map((s) => {
         const iconSvg = socialIcons[s.id] || socialIcons.github;
         return `
-        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-profile-card">
+        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-profile-card" data-platform="${escapeHtml(
+          s.id || "github"
+        )}">
           <div class="social-card-left">
             <span class="social-icon-box" aria-hidden="true">${iconSvg}</span>
             <div class="social-card-meta">
@@ -896,6 +898,18 @@
         </a>`;
       })
       .join("");
+  }
+
+  const contactSectionEl = document.getElementById("contact");
+  const contactCursorGlow = document.getElementById("contactCursorGlow");
+  if (contactSectionEl && contactCursorGlow) {
+    contactSectionEl.addEventListener("mousemove", (e) => {
+      const rect = contactSectionEl.getBoundingClientRect();
+      const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+      const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+      contactCursorGlow.style.setProperty("--cx", `${xPct.toFixed(1)}%`);
+      contactCursorGlow.style.setProperty("--cy", `${yPct.toFixed(1)}%`);
+    });
   }
 
   const contactForm = document.getElementById("contactForm");
