@@ -309,13 +309,13 @@
 
     if (graphStage) {
       graphStage.addEventListener("mousemove", (e) => {
-        if (window.innerWidth < 960) return;
         isPointerInside = true;
         const rect = graphStage.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        targetRy = nx * 8;
-        targetRx = -ny * 6;
+        const scale = window.innerWidth < 960 ? 0.45 : 1;
+        targetRy = nx * 8 * scale;
+        targetRx = -ny * 6 * scale;
       });
       graphStage.addEventListener("mouseleave", () => {
         isPointerInside = false;
@@ -329,13 +329,10 @@
       const t = now * 0.001;
 
       // Gentle live 3D float when idle, cursor-driven 3D tilt when hovering
-      if (!isPointerInside && window.innerWidth >= 960) {
-        targetRx = Math.sin(t * 0.7) * 2.2;
-        targetRy = Math.cos(t * 0.55) * 3.0;
-      }
-      if (window.innerWidth < 960) {
-        targetRx = 0;
-        targetRy = 0;
+      if (!isPointerInside) {
+        const amp = window.innerWidth < 960 ? 0.65 : 1;
+        targetRx = Math.sin(t * 0.7) * 2.2 * amp;
+        targetRy = Math.cos(t * 0.55) * 3.0 * amp;
       }
 
       curRx += (targetRx - curRx) * 0.08;
@@ -758,13 +755,13 @@
     let pHover = false;
 
     portraitStage.addEventListener("mousemove", (e) => {
-      if (window.innerWidth < 960) return;
       pHover = true;
       const rect = portraitCard.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
-      pTargetRy = (nx - 0.5) * 14;
-      pTargetRx = -(ny - 0.5) * 12;
+      const factor = window.innerWidth < 960 ? 0.6 : 1;
+      pTargetRy = (nx - 0.5) * 14 * factor;
+      pTargetRx = -(ny - 0.5) * 12 * factor;
       portraitCard.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
       portraitCard.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
     });
@@ -775,13 +772,10 @@
 
     const animatePortrait = (now) => {
       const t = now * 0.001;
-      if (!pHover && window.innerWidth >= 960) {
-        pTargetRx = Math.sin(t * 1.1) * 2.4;
-        pTargetRy = Math.cos(t * 0.85) * 3.2;
-      }
-      if (window.innerWidth < 960) {
-        pTargetRx = 0;
-        pTargetRy = 0;
+      if (!pHover) {
+        const amp = window.innerWidth < 960 ? 0.7 : 1;
+        pTargetRx = Math.sin(t * 1.1) * 2.4 * amp;
+        pTargetRy = Math.cos(t * 0.85) * 3.2 * amp;
       }
       pCurRx += (pTargetRx - pCurRx) * 0.09;
       pCurRy += (pTargetRy - pCurRy) * 0.09;
