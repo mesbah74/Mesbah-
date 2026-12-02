@@ -1,4 +1,18 @@
 (function () {
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  if (document.body.dataset.page === "home") {
+    if (window.location.hash) {
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch {}
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
+  }
+
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
@@ -816,8 +830,9 @@
       .join("");
   }
 
-  // Highlight arrived anchor section cleanly (#education, #research, #skills, #experience, #profile)
+  // Highlight arrived anchor section on subpages (home always starts at Overview)
   const focusHashSection = () => {
+    if (document.body.dataset.page === "home") return;
     const hash = window.location.hash;
     if (!hash) return;
     const target = document.querySelector(hash);
@@ -1077,7 +1092,7 @@
       if (!W || !H) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const canvasW = Math.round(W * 1.6);
+      const canvasW = Math.round(W * 1.65);
       portraitCubeCanvas.width = Math.round(canvasW * dpr);
       portraitCubeCanvas.height = Math.round(H * dpr);
 
@@ -1102,8 +1117,8 @@
         cropY = (ih - cropH) * 0.14;
       }
 
-      const COLS = 9;
-      const ROWS = 11;
+      const COLS = 20;
+      const ROWS = 24;
       const cellW = W / COLS;
       const cellH = H / ROWS;
       const cubes = [];
@@ -1122,12 +1137,12 @@
           const sw = cropW / COLS;
           const sh = cropH / ROWS;
 
-          // Cubes enter from the right side and build cleanly left-to-right
-          const startX = W * 1.08 + rand * (W * 0.44);
-          const startY = dy + (rand2 - 0.5) * (H * 0.42);
-          const startRot = (rand - 0.5) * 1.4;
-          const delay = c * 52 + Math.abs(r - ROWS / 2) * 24 + rand2 * 40;
-          const duration = 640 + rand * 160;
+          // Tiny micro-cubes stream slowly from the right side to form the portrait
+          const startX = W * 1.12 + rand * (W * 0.5);
+          const startY = dy + (rand2 - 0.5) * (H * 0.5);
+          const startRot = (rand - 0.5) * 2.2;
+          const delay = c * 75 + Math.abs(r - ROWS / 2) * 26 + rand2 * 110;
+          const duration = 1150 + rand * 420;
 
           cubes.push({ sx, sy, sw, sh, dx, dy, startX, startY, startRot, delay, duration });
         }
@@ -1242,13 +1257,14 @@
       if (preloader.classList.contains("is-leaving")) return;
       preloader.classList.add("is-leaving");
       document.body.classList.remove("is-preloading");
-      setTimeout(startPortraitCubeAssembly, 240);
+      setTimeout(startPortraitCubeAssembly, 420);
       setTimeout(() => {
         preloader.classList.add("is-done");
       }, 900);
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (heroPortraitWrapEl) heroPortraitWrapEl.classList.remove("is-assembling");
       finishPreloader();
     } else {
       let idx = 0;
