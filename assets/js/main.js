@@ -27,9 +27,15 @@
     const imgSrc = `${base}/${data.brand.avatarImage}`;
     const altText = escapeHtml(data.brand.fullName || "Profile Portrait");
 
-    const heroPortraitWrap = document.getElementById("heroPortraitWrap");
-    if (heroPortraitWrap) {
-      heroPortraitWrap.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${altText}" />`;
+    const heroPortraitImg = document.getElementById("heroPortraitImg");
+    if (heroPortraitImg) {
+      heroPortraitImg.src = imgSrc;
+      heroPortraitImg.alt = data.brand.fullName || "Profile Portrait";
+    } else {
+      const heroPortraitWrap = document.getElementById("heroPortraitWrap");
+      if (heroPortraitWrap) {
+        heroPortraitWrap.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${altText}" />`;
+      }
     }
 
     const aboutPortraitBox = document.getElementById("aboutPortraitBox");
@@ -1050,6 +1056,171 @@
   setInterval(updateTime, 30000);
 
   /* ------------------------------------------------------------------------
+     8a. Hero Portrait 3D Cube Assembly Effect (From Right Side)
+     ------------------------------------------------------------------------ */
+  const heroPortraitWrapEl = document.getElementById("heroPortraitWrap");
+  const heroPortraitImgEl = document.getElementById("heroPortraitImg");
+  const portraitCubeCanvas = document.getElementById("portraitCubeCanvas");
+  const replayCubeBtn = document.getElementById("replayCubeBtn");
+  let cubeAnimRaf = 0;
+
+  const startPortraitCubeAssembly = () => {
+    if (!heroPortraitWrapEl || !heroPortraitImgEl || !portraitCubeCanvas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const run = () => {
+      if (!heroPortraitImgEl.naturalWidth || !heroPortraitImgEl.naturalHeight) return;
+      if (cubeAnimRaf) cancelAnimationFrame(cubeAnimRaf);
+
+      const W = heroPortraitWrapEl.clientWidth;
+      const H = heroPortraitWrapEl.clientHeight;
+      if (!W || !H) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const canvasW = Math.round(W * 1.6);
+      portraitCubeCanvas.width = Math.round(canvasW * dpr);
+      portraitCubeCanvas.height = Math.round(H * dpr);
+
+      const ctx = portraitCubeCanvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Exact object-fit: cover; object-position: 50% 14% crop math
+      const iw = heroPortraitImgEl.naturalWidth;
+      const ih = heroPortraitImgEl.naturalHeight;
+      const imgRatio = iw / ih;
+      const boxRatio = W / H;
+      let cropW = iw;
+      let cropH = ih;
+      let cropX = 0;
+      let cropY = 0;
+      if (imgRatio > boxRatio) {
+        cropW = ih * boxRatio;
+        cropX = (iw - cropW) * 0.5;
+      } else {
+        cropH = iw / boxRatio;
+        cropY = (ih - cropH) * 0.14;
+      }
+
+      const COLS = 9;
+      const ROWS = 11;
+      const cellW = W / COLS;
+      const cellH = H / ROWS;
+      const cubes = [];
+
+      for (let c = 0; c < COLS; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          const seed = Math.sin((c + 1) * 19.3 + (r + 1) * 47.7) * 43758.5453;
+          const rand = seed - Math.floor(seed);
+          const seed2 = Math.sin((c + 3) * 11.7 + (r + 5) * 29.1) * 19341.231;
+          const rand2 = seed2 - Math.floor(seed2);
+
+          const dx = c * cellW;
+          const dy = r * cellH;
+          const sx = cropX + (c / COLS) * cropW;
+          const sy = cropY + (r / ROWS) * cropH;
+          const sw = cropW / COLS;
+          const sh = cropH / ROWS;
+
+          // Cubes enter from the right side and build cleanly left-to-right
+          const startX = W * 1.08 + rand * (W * 0.44);
+          const startY = dy + (rand2 - 0.5) * (H * 0.42);
+          const startRot = (rand - 0.5) * 1.4;
+          const delay = c * 52 + Math.abs(r - ROWS / 2) * 24 + rand2 * 40;
+          const duration = 640 + rand * 160;
+
+          cubes.push({ sx, sy, sw, sh, dx, dy, startX, startY, startRot, delay, duration });
+        }
+      }
+
+      heroPortraitWrapEl.classList.add("is-assembling");
+      const startTime = performance.now();
+
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+      const frame = (now) => {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvasW, H);
+        let allDone = true;
+
+        for (let i = 0; i < cubes.length; i++) {
+          const b = cubes[i];
+          const local = elapsed - b.delay;
+          if (local <= 0) {
+            allDone = false;
+            continue;
+          }
+
+          const rawT = Math.min(local / b.duration, 1);
+          if (rawT < 1) allDone = false;
+          const t = easeOutCubic(rawT);
+
+          const x = b.startX + (b.dx - b.startX) * t;
+          const y = b.startY + (b.dy - b.startY) * t;
+          const scale = 0.28 + 0.72 * t;
+          const rot = b.startRot * (1 - t);
+          const alpha = Math.min(rawT * 2.2, 1);
+          const depth = (1 - t) * 7;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(x + cellW / 2, y + cellH / 2);
+          ctx.rotate(rot);
+          ctx.scale(scale, scale);
+
+          // 3D cube bevel / extrusion face while flying in
+          if (rawT < 0.98) {
+            ctx.fillStyle = "rgba(69, 92, 233, 0.26)";
+            ctx.fillRect(-cellW / 2 + depth, -cellH / 2 + depth, cellW + 0.8, cellH + 0.8);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+            ctx.fillRect(-cellW / 2 + depth * 0.5, -cellH / 2 + depth * 0.5, cellW + 0.8, cellH + 0.8);
+          }
+
+          ctx.drawImage(
+            heroPortraitImgEl,
+            b.sx,
+            b.sy,
+            b.sw,
+            b.sh,
+            -cellW / 2,
+            -cellH / 2,
+            cellW + 0.8,
+            cellH + 0.8
+          );
+
+          if (rawT < 0.96) {
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
+            ctx.lineWidth = 0.9;
+            ctx.strokeRect(-cellW / 2, -cellH / 2, cellW, cellH);
+          }
+          ctx.restore();
+        }
+
+        if (!allDone) {
+          cubeAnimRaf = requestAnimationFrame(frame);
+        } else {
+          heroPortraitWrapEl.classList.remove("is-assembling");
+        }
+      };
+
+      cubeAnimRaf = requestAnimationFrame(frame);
+    };
+
+    if (heroPortraitImgEl.complete && heroPortraitImgEl.naturalWidth > 0) {
+      run();
+    } else {
+      heroPortraitImgEl.addEventListener("load", run, { once: true });
+    }
+  };
+
+  if (replayCubeBtn) {
+    replayCubeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startPortraitCubeAssembly();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      8. Multi-Language Preloader Curtain (Dennis Snellenberg Effect)
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById("preloader");
@@ -1071,6 +1242,7 @@
       if (preloader.classList.contains("is-leaving")) return;
       preloader.classList.add("is-leaving");
       document.body.classList.remove("is-preloading");
+      setTimeout(startPortraitCubeAssembly, 240);
       setTimeout(() => {
         preloader.classList.add("is-done");
       }, 900);
