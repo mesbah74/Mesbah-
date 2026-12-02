@@ -790,6 +790,13 @@ body.is-preloading {
 
 .graph-stage {
   perspective: 1400px;
+  width: 100%;
+}
+
+.graph-scale-wrap {
+  width: 100%;
+  transform-origin: top left;
+  transform-style: preserve-3d;
 }
 
 .graph-canvas {
@@ -1604,17 +1611,6 @@ body.is-preloading {
     width: 100%;
     max-width: 440px;
     margin-inline: auto;
-  }
-  .graph-canvas {
-    grid-template-columns: 1fr;
-    padding: 1.25rem;
-    gap: 1rem;
-  }
-  .graph-col:nth-of-type(2) {
-    order: -1;
-  }
-  .graph-svg {
-    display: none;
   }
   .intro-grid,
   .about-two-col,

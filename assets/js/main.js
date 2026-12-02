@@ -122,6 +122,7 @@
      ------------------------------------------------------------------------ */
   const graphCanvas = document.getElementById("knowledgeGraphCanvas");
   const graphStage = document.getElementById("knowledgeGraphStage");
+  const graphScale = document.getElementById("knowledgeGraphScale");
   if (graphCanvas && data.knowledgeGraph) {
     const leftIds = ["education", "research", "experience"];
     const rightIds = ["projects", "skills", "contact"];
@@ -254,12 +255,30 @@
       });
     };
 
-    drawEdges();
-    requestAnimationFrame(drawEdges);
+    const fitGraphToViewport = () => {
+      if (!graphStage || !graphScale) return;
+      const baseWidth = 860;
+      const avail = graphStage.clientWidth;
+      if (avail > 0 && avail < baseWidth) {
+        const scale = avail / baseWidth;
+        graphScale.style.width = `${baseWidth}px`;
+        graphScale.style.transform = `scale(${scale.toFixed(4)})`;
+        drawEdges();
+        graphStage.style.height = `${Math.ceil(graphCanvas.offsetHeight * scale)}px`;
+      } else {
+        graphScale.style.width = "100%";
+        graphScale.style.transform = "";
+        graphStage.style.height = "";
+        drawEdges();
+      }
+    };
+
+    fitGraphToViewport();
+    requestAnimationFrame(fitGraphToViewport);
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(drawEdges);
+      document.fonts.ready.then(fitGraphToViewport);
     }
-    window.addEventListener("resize", drawEdges);
+    window.addEventListener("resize", fitGraphToViewport);
 
     // Hover cross-highlighting
     const nodes = graphCanvas.querySelectorAll("[data-node-id]");
