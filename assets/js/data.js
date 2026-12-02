@@ -5,18 +5,18 @@
 window.PORTFOLIO_DATA = {
   brand: {
     copyright: "© Code by Mesbah",
-    firstName: "Mesbah",
-    lastName: "Uddin",
-    fullName: "Mesbah Uddin",
-    marqueeText: "Mesbah Uddin —",
+    firstName: "Mesbah Uddin",
+    lastName: "Bhuiyan",
+    fullName: "Mesbah Uddin Bhuiyan",
+    marqueeText: "Mesbah Uddin Bhuiyan —",
     roleLines: ["CSE Undergraduate & ML Researcher", "AIUB · Dhaka, Bangladesh"],
     locationBadge: "Located in\nBangladesh",
     availability: "Open to Research & Collaboration",
     timezone: "Asia/Dhaka",
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
-    avatarInitials: "MU",
-    avatarImage: "assets/img/mesbah.jpg?v=4"
+    avatarInitials: "MUB",
+    avatarImage: "assets/img/mesbah.jpg?v=5"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -38,7 +38,7 @@ window.PORTFOLIO_DATA = {
     introLead:
       "Exploring Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks.",
     introBio:
-      "I'm Mesbah Uddin, a Computer Science and Engineering (CSE) student at American International University-Bangladesh (AIUB). More sections—projects, publications, coursework, and experience—are being added step by step.",
+      "I'm Mesbah Uddin Bhuiyan, a Computer Science and Engineering (CSE) student at American International University-Bangladesh (AIUB). More sections—projects, publications, coursework, and experience—are being added step by step.",
     recentWorkCount: 4
   },
   workPage: {
@@ -46,9 +46,9 @@ window.PORTFOLIO_DATA = {
     categories: ["All", "Research", "Development", "Design"]
   },
   aboutPage: {
-    headline: "Mesbah Uddin — CSE & Machine Learning Researcher at AIUB",
+    headline: "Mesbah Uddin Bhuiyan — CSE & Machine Learning Researcher at AIUB",
     bioParagraphs: [
-      "I am Mesbah Uddin, studying Computer Science and Engineering (CSE) at American International University-Bangladesh (AIUB).",
+      "I am Mesbah Uddin Bhuiyan, studying Computer Science and Engineering (CSE) at American International University-Bangladesh (AIUB).",
       "My research interests span Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks."
     ],
     services: [
@@ -96,10 +96,10 @@ window.PORTFOLIO_DATA = {
   knowledgeGraph: {
     center: {
       id: "person",
-      title: "mesbah_uddin",
+      title: "mesbah_bhuiyan",
       pk: "id",
       fields: [
-        { key: "name", val: "Mesbah Uddin" },
+        { key: "name", val: "Mesbah Uddin Bhuiyan" },
         { key: "dept", val: "CSE" },
         { key: "univ", val: "AIUB" },
         { key: "status", val: "Active" }
