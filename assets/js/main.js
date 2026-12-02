@@ -744,4 +744,51 @@
       preloader.addEventListener("click", finishPreloader);
     }
   }
+
+  /* ------------------------------------------------------------------------
+     9. Hero Portrait Card 3D Spatial Tilt & Specular Sheen
+     ------------------------------------------------------------------------ */
+  const portraitStage = document.getElementById("heroPortraitStage");
+  const portraitCard = document.getElementById("heroPortraitCard");
+  if (portraitStage && portraitCard) {
+    let pTargetRx = 0;
+    let pTargetRy = 0;
+    let pCurRx = 0;
+    let pCurRy = 0;
+    let pHover = false;
+
+    portraitStage.addEventListener("mousemove", (e) => {
+      if (window.innerWidth < 960) return;
+      pHover = true;
+      const rect = portraitCard.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      pTargetRy = (nx - 0.5) * 14;
+      pTargetRx = -(ny - 0.5) * 12;
+      portraitCard.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
+      portraitCard.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
+    });
+
+    portraitStage.addEventListener("mouseleave", () => {
+      pHover = false;
+    });
+
+    const animatePortrait = (now) => {
+      const t = now * 0.001;
+      if (!pHover && window.innerWidth >= 960) {
+        pTargetRx = Math.sin(t * 1.1) * 2.4;
+        pTargetRy = Math.cos(t * 0.85) * 3.2;
+      }
+      if (window.innerWidth < 960) {
+        pTargetRx = 0;
+        pTargetRy = 0;
+      }
+      pCurRx += (pTargetRx - pCurRx) * 0.09;
+      pCurRy += (pTargetRy - pCurRy) * 0.09;
+      portraitCard.style.transform = `rotateX(${pCurRx.toFixed(2)}deg) rotateY(${pCurRy.toFixed(2)}deg)`;
+      requestAnimationFrame(animatePortrait);
+    };
+
+    requestAnimationFrame(animatePortrait);
+  }
 })();
