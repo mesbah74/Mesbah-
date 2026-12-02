@@ -129,8 +129,8 @@
     const nodeMap = new Map(data.knowledgeGraph.nodes.map((n) => [n.id, n]));
 
     const renderNode = (node, isCenter) => {
-      const targetRel = node.target || "about/";
-      const targetHref = `${base}/${targetRel}`;
+      const targetRel = node.target || "#profile";
+      const targetHref = targetRel.startsWith("#") ? targetRel : `${base}/${targetRel}`;
       const rows = (node.fields || [])
         .map((f) => {
           const icon =
@@ -331,21 +331,21 @@
       overlay.id = "cppTransitionOverlay";
       overlay.className = "cpp-transition-overlay";
       overlay.innerHTML = `
-        <div class="cpp-terminal" role="dialog" aria-label="Navigating via C++ route">
+        <div class="cpp-terminal" role="dialog" aria-label="Jumping to section via C++">
           <div class="cpp-terminal-bar">
             <div class="cpp-dots"><span></span><span></span><span></span></div>
-            <span>route_${escapeHtml(nodeTitle)}.cpp — C++20</span>
+            <span>scroll_${escapeHtml(nodeTitle)}.cpp — C++20</span>
             <span>g++ -O3</span>
           </div>
           <div class="cpp-code-body">
             <div class="cpp-line"><span class="cpp-kw">#include</span> <span class="cpp-inc">&lt;mesbah/portfolio.hpp&gt;</span></div>
-            <div class="cpp-line"><span class="cpp-kw">auto</span> target = <span class="cpp-fn">graph::select</span>&lt;<span class="cpp-type">${escapeHtml(cppType)}</span>&gt;(<span class="cpp-str">"${escapeHtml(nodeTitle)}"</span>);</div>
-            <div class="cpp-line">std::cout &lt;&lt; <span class="cpp-str">"Jumping -&gt; ${escapeHtml(routeLabel)}"</span> &lt;&lt; std::endl;</div>
-            <div class="cpp-line"><span class="cpp-kw">return</span> target.<span class="cpp-fn">navigate</span>(); <span class="cpp-cm">// 0.08ms [OK]</span></div>
+            <div class="cpp-line"><span class="cpp-kw">auto</span> target = <span class="cpp-fn">graph::locate</span>&lt;<span class="cpp-type">${escapeHtml(cppType)}</span>&gt;(<span class="cpp-str">"${escapeHtml(nodeTitle)}"</span>);</div>
+            <div class="cpp-line">std::cout &lt;&lt; <span class="cpp-str">"Scrolling -&gt; ${escapeHtml(routeLabel)}"</span> &lt;&lt; std::endl;</div>
+            <div class="cpp-line"><span class="cpp-kw">return</span> target.<span class="cpp-fn">scroll_focus</span>(); <span class="cpp-cm">// 0.06ms [OK]</span></div>
           </div>
           <div class="cpp-progress-wrap">
             <div class="cpp-progress-meta">
-              <span id="cppExecStatus">Compiling route...</span>
+              <span id="cppExecStatus">Compiling section jump...</span>
               <span>exit 0</span>
             </div>
             <div class="cpp-progress-track"><div class="cpp-progress-fill"></div></div>
@@ -360,17 +360,33 @@
 
       const lines = overlay.querySelectorAll(".cpp-line");
       lines.forEach((line, i) => {
-        setTimeout(() => line.classList.add("is-shown"), 65 + i * 135);
+        setTimeout(() => line.classList.add("is-shown"), 45 + i * 105);
       });
 
       const statusEl = overlay.querySelector("#cppExecStatus");
       setTimeout(() => {
-        if (statusEl) statusEl.textContent = `Executed -> ${routeLabel} [OK]`;
-      }, 540);
+        if (statusEl) statusEl.textContent = `Jumped -> ${routeLabel} [OK]`;
+      }, 430);
 
       setTimeout(() => {
+        overlay.classList.remove("is-active");
+        setTimeout(() => overlay.remove(), 260);
+        isNavigatingCpp = false;
+
+        if (href.startsWith("#")) {
+          const targetEl = document.querySelector(href);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            targetEl.classList.add("section-cpp-focus");
+            setTimeout(() => targetEl.classList.remove("section-cpp-focus"), 1900);
+            try {
+              history.replaceState(null, "", href);
+            } catch {}
+            return;
+          }
+        }
         window.location.href = href;
-      }, 820);
+      }, 640);
     };
 
     window.addEventListener("pageshow", () => {
@@ -865,6 +881,62 @@
   if (hamburgerBtn) hamburgerBtn.addEventListener("click", () => toggleDrawer());
   if (navDrawerBackdrop) navDrawerBackdrop.addEventListener("click", () => toggleDrawer(false));
   if (mobileMenuTrigger) mobileMenuTrigger.addEventListener("click", () => toggleDrawer(true));
+  document.querySelectorAll("#drawerSectionLinks a").forEach((a) => {
+    a.addEventListener("click", () => toggleDrawer(false));
+  });
+
+  /* ------------------------------------------------------------------------
+     7b. Live Top Section Tracker (Scroll Spy)
+     ------------------------------------------------------------------------ */
+  const trackerPills = Array.from(document.querySelectorAll("[data-track-section]"));
+  const trackerScrollBox = document.getElementById("trackerPillsScroll");
+  const activeSectionLabel = document.getElementById("activeSectionLabel");
+  const trackSections = Array.from(document.querySelectorAll(".trackable-section"));
+
+  if (trackerPills.length && trackSections.length) {
+    let currentTrackedId = "";
+
+    const setActiveTracked = (id) => {
+      if (!id || id === currentTrackedId) return;
+      currentTrackedId = id;
+      let labelText = id;
+      trackerPills.forEach((pill) => {
+        const match = pill.dataset.trackSection === id;
+        pill.classList.toggle("is-active", match);
+        if (match) {
+          labelText = pill.textContent.trim();
+          if (trackerScrollBox) {
+            const targetLeft = pill.offsetLeft - trackerScrollBox.clientWidth / 2 + pill.offsetWidth / 2;
+            trackerScrollBox.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        }
+      });
+      if (activeSectionLabel) activeSectionLabel.textContent = labelText;
+    };
+
+    const updateTrackedOnScroll = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 60) {
+        setActiveTracked(trackSections[trackSections.length - 1].id);
+        return;
+      }
+
+      const probeY = 150;
+      let activeId = trackSections[0].id;
+      for (const sec of trackSections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          activeId = sec.id;
+        }
+      }
+      setActiveTracked(activeId);
+    };
+
+    updateTrackedOnScroll();
+    window.addEventListener("scroll", updateTrackedOnScroll, { passive: true });
+    window.addEventListener("resize", updateTrackedOnScroll);
+  }
 
   window.addEventListener("scroll", () => {
     if (!hamburgerBtn || !navDrawer) return;

@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.jpg?v=14"
+    avatarImage: "assets/img/mesbah.jpg?v=15"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -111,7 +111,7 @@ window.PORTFOLIO_DATA = {
     center: {
       id: "person",
       title: "mesbah_bhuiyan",
-      target: "about/#profile",
+      target: "#profile",
       cppType: "Profile",
       pk: "id",
       fields: [
@@ -125,7 +125,7 @@ window.PORTFOLIO_DATA = {
       {
         id: "education",
         title: "education",
-        target: "about/#education",
+        target: "#education",
         cppType: "Education",
         fields: [
           { key: "univ", val: "AIUB", kind: "pk" },
@@ -137,7 +137,7 @@ window.PORTFOLIO_DATA = {
       {
         id: "research",
         title: "research_interests",
-        target: "about/#research",
+        target: "#research",
         cppType: "Research",
         fields: [
           { key: "core", val: "AI / ML / DL", kind: "pk" },
@@ -150,7 +150,7 @@ window.PORTFOLIO_DATA = {
       {
         id: "projects",
         title: "projects",
-        target: "work/",
+        target: "#projects",
         cppType: "Projects",
         fields: [
           { key: "id", val: "work[]", kind: "pk" },
@@ -162,7 +162,7 @@ window.PORTFOLIO_DATA = {
       {
         id: "skills",
         title: "skills",
-        target: "about/#skills",
+        target: "#skills",
         cppType: "SkillSet",
         fields: [
           { key: "focus", val: "AI & Engineering", kind: "pk" },
@@ -173,7 +173,7 @@ window.PORTFOLIO_DATA = {
       {
         id: "experience",
         title: "experience",
-        target: "about/#experience",
+        target: "#experience",
         cppType: "Experience",
         fields: [
           { key: "org", val: "AIUB", kind: "fk" },
@@ -184,7 +184,7 @@ window.PORTFOLIO_DATA = {
       {
         id: "contact",
         title: "contact",
-        target: "contact/",
+        target: "#contact",
         cppType: "Contact",
         fields: [
           { key: "github", val: "@mesbah74", kind: "pk" },

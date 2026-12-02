@@ -200,6 +200,111 @@ body.is-preloading {
   display: block;
 }
 
+/* ==========================================================================
+   Sticky Live Section Tracker Bar
+   ========================================================================== */
+
+.sticky-tracker-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 247, 251, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(28, 29, 32, 0.08);
+}
+
+.tracker-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 0.85rem;
+}
+
+.brand-name-text {
+  white-space: nowrap;
+}
+
+.tracker-pills-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.2rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(28, 29, 32, 0.08);
+  border-radius: var(--radius-pill);
+}
+
+.tracker-pills-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tracker-pill {
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #575668;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tracker-pill:hover {
+  color: #121119;
+  background: rgba(69, 92, 233, 0.08);
+}
+
+.tracker-pill.is-active {
+  background: var(--color-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(69, 92, 233, 0.28);
+}
+
+.tracker-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid rgba(69, 92, 233, 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #283db8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tracker-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}
+
+body[data-page="home"] .hamburger-btn {
+  display: none;
+}
+
+.single-section {
+  padding-block: clamp(3.5rem, 8vh, 6rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.projects-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
 .top-nav-right {
   display: flex;
   align-items: center;
@@ -1455,7 +1560,7 @@ body.is-preloading {
 }
 
 .target-section {
-  scroll-margin-top: 2rem;
+  scroll-margin-top: 5.5rem;
   border-radius: 18px;
   transition: box-shadow 0.45s ease, background-color 0.45s ease;
 }
@@ -1529,35 +1634,37 @@ body.is-preloading {
 }
 
 /* ==========================================================================
-   C++20 Code Execution Navigation Overlay
+   C++20 Code Execution Navigation Overlay (Lightweight Airy Theme)
    ========================================================================== */
 
 .cpp-transition-overlay {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(12, 14, 20, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(244, 247, 255, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: grid;
   place-items: center;
   padding: 1.25rem;
   opacity: 0;
-  transition: opacity 0.22s ease;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
 }
 
 .cpp-transition-overlay.is-active {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .cpp-terminal {
-  width: min(640px, 100%);
-  background: #0f111a;
-  color: #e6edf3;
-  border: 1px solid rgba(99, 132, 255, 0.35);
-  border-radius: 16px;
+  width: min(620px, 100%);
+  background: rgba(255, 255, 255, 0.96);
+  color: #1e293b;
+  border: 1px solid rgba(69, 92, 233, 0.22);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: 0 30px 80px rgba(69, 92, 233, 0.16), 0 8px 24px rgba(18, 17, 25, 0.06);
   transform: translateY(14px) scale(0.97);
   transition: transform 0.32s var(--ease-expo);
 }
@@ -1570,12 +1677,13 @@ body.is-preloading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
-  background: #161926;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.8rem 1.1rem;
+  background: linear-gradient(90deg, #f3f6fd 0%, #f9f7fc 100%);
+  border-bottom: 1px solid rgba(69, 92, 233, 0.12);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.76rem;
-  color: #9aa4bf;
+  font-weight: 500;
+  color: #475569;
 }
 
 .cpp-dots {
@@ -1600,17 +1708,17 @@ body.is-preloading {
 }
 
 .cpp-code-body {
-  padding: 1.25rem 1.35rem 1rem;
+  padding: 1.3rem 1.4rem 1.05rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: clamp(0.75rem, 1.4vw, 0.88rem);
-  line-height: 1.7;
+  font-size: clamp(0.76rem, 1.4vw, 0.88rem);
+  line-height: 1.75;
   overflow-x: auto;
 }
 
 .cpp-line {
   opacity: 0;
   transform: translateX(-6px);
-  transition: opacity 0.18s ease, transform 0.22s ease;
+  transition: opacity 0.16s ease, transform 0.2s ease;
   white-space: nowrap;
 }
 
@@ -1620,26 +1728,29 @@ body.is-preloading {
 }
 
 .cpp-kw {
-  color: #c792ea;
+  color: #7c3aed;
+  font-weight: 600;
 }
 .cpp-inc {
-  color: #89ddff;
+  color: #0284c7;
 }
 .cpp-type {
-  color: #ffcb6b;
+  color: #b8861e;
+  font-weight: 600;
 }
 .cpp-fn {
-  color: #82aaff;
+  color: #455ce9;
+  font-weight: 600;
 }
 .cpp-str {
-  color: #c3e88d;
+  color: #059669;
 }
 .cpp-cm {
-  color: #676e95;
+  color: #64748b;
 }
 
 .cpp-progress-wrap {
-  padding: 0 1.35rem 1.15rem;
+  padding: 0 1.4rem 1.2rem;
 }
 
 .cpp-progress-meta {
@@ -1647,14 +1758,15 @@ body.is-preloading {
   justify-content: space-between;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
-  color: #8fb6ff;
+  font-weight: 500;
+  color: #455ce9;
   margin-bottom: 0.45rem;
 }
 
 .cpp-progress-track {
-  height: 4px;
+  height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(69, 92, 233, 0.12);
   overflow: hidden;
 }
 
@@ -1662,7 +1774,7 @@ body.is-preloading {
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, #455ce9, #c9a14a);
-  transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.56s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cpp-transition-overlay.is-active .cpp-progress-fill {
@@ -1966,6 +2078,15 @@ body.is-preloading {
    ========================================================================== */
 
 @media (max-width: 960px) {
+  .tracker-inner {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-block: 0.65rem;
+  }
+  .tracker-pills-scroll {
+    order: 3;
+    width: 100%;
+  }
   .hero-split {
     grid-template-columns: 1fr;
     gap: 2.25rem;

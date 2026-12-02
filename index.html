@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=14" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=15" />
 </head>
 <body data-page="home" data-base="." class="is-preloading">
   <!-- Dennis Snellenberg Style Multi-Language Preloader -->
@@ -19,6 +19,7 @@
     </div>
     <div class="preloader-curve"></div>
   </div>
+
   <!-- Floating Hamburger Button (appears on scroll / mobile) -->
   <button class="hamburger-btn magnetic" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
     <span class="hamburger-lines">
@@ -27,18 +28,23 @@
     </span>
   </button>
 
-  <!-- Fullscreen Dark Navigation Drawer -->
+  <!-- Fullscreen Dark Navigation Drawer (Single-Page Sections) -->
   <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
     <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
     <div class="nav-drawer-panel">
       <div class="nav-drawer-inner">
         <div class="nav-drawer-group">
-          <h5 class="eyebrow">Navigation</h5>
-          <ul class="nav-drawer-links">
-            <li><a href="./" class="active">Home</a></li>
-            <li><a href="./work/">Work</a></li>
-            <li><a href="./about/">About</a></li>
-            <li><a href="./contact/">Contact</a></li>
+          <h5 class="eyebrow">Sections</h5>
+          <ul class="nav-drawer-links" id="drawerSectionLinks">
+            <li><a href="#top">Overview</a></li>
+            <li><a href="#graph">Graph</a></li>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
         <div class="nav-drawer-footer">
@@ -59,27 +65,37 @@
     <div class="mouse-pos-list-btn" id="floatingPreviewBtn">View</div>
   </div>
 
-  <!-- Hero Section (Left: Profile Details · Right: Portrait) -->
-  <header class="home-header theme-light-hero">
-    <nav class="top-nav container">
-      <a href="./" class="brand-link brand-with-avatar magnetic">
+  <!-- Sticky Top Section Tracker Bar -->
+  <nav class="sticky-tracker-bar" id="topTrackerBar" aria-label="Section Tracker">
+    <div class="tracker-inner container">
+      <a href="#top" class="brand-link brand-with-avatar magnetic">
         <span class="nav-mini-avatar" data-avatar-box>
-          <img src="./assets/img/mesbah.jpg?v=14" alt="Mesbah Uddin Bhuiyan" />
+          <img src="./assets/img/mesbah.jpg?v=15" alt="Mesbah Uddin Bhuiyan" />
         </span>
-        <span data-brand-name>Mesbah Uddin Bhuiyan</span>
+        <span class="brand-name-text" data-brand-name>Mesbah Uddin Bhuiyan</span>
       </a>
-      <div class="top-nav-right">
-        <ul class="top-nav-links">
-          <li><a href="./work/" class="nav-item magnetic">Work</a></li>
-          <li><a href="./about/" class="nav-item magnetic">About</a></li>
-          <li><a href="./contact/" class="nav-item magnetic">Contact</a></li>
-        </ul>
-        <button class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Open menu">
-          <span class="dot"></span> Menu
-        </button>
-      </div>
-    </nav>
 
+      <div class="tracker-pills-scroll" id="trackerPillsScroll">
+        <a href="#top" class="tracker-pill is-active" data-track-section="top">Overview</a>
+        <a href="#graph" class="tracker-pill" data-track-section="graph">Graph</a>
+        <a href="#profile" class="tracker-pill" data-track-section="profile">Profile</a>
+        <a href="#research" class="tracker-pill" data-track-section="research">Research</a>
+        <a href="#education" class="tracker-pill" data-track-section="education">Education</a>
+        <a href="#projects" class="tracker-pill" data-track-section="projects">Projects</a>
+        <a href="#skills" class="tracker-pill" data-track-section="skills">Skills</a>
+        <a href="#experience" class="tracker-pill" data-track-section="experience">Experience</a>
+        <a href="#contact" class="tracker-pill" data-track-section="contact">Contact</a>
+      </div>
+
+      <div class="tracker-live-indicator" aria-live="polite">
+        <span class="tracker-live-dot" aria-hidden="true"></span>
+        <span class="tracker-live-label" id="activeSectionLabel">Overview</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Left: Profile Details · Right: 3D Portrait) -->
+  <header class="home-header theme-light-hero trackable-section" id="top">
     <div class="hero-split container">
       <div class="hero-left">
         <div class="status-pill">
@@ -102,7 +118,7 @@
         </p>
 
         <a
-          href="./assets/files/CV_Mesbah_Uddin_Bhuiyan.pdf?v=13"
+          href="./assets/files/CV_Mesbah_Uddin_Bhuiyan.pdf?v=15"
           download="Mesbah_Uddin_Bhuiyan_CV.pdf"
           class="cv-download-card"
           id="cvDownloadCard"
@@ -130,17 +146,17 @@
         </a>
 
         <div class="hero-actions">
-          <a href="./work/" class="pill-btn pill-btn-solid magnetic">
+          <a href="#graph" class="pill-btn pill-btn-solid magnetic">
             <span class="btn-fill"></span>
-            <span class="btn-text">See work →</span>
+            <span class="btn-text">Explore graph ↓</span>
           </a>
-          <a href="./about/" class="pill-btn pill-btn-outline magnetic">
+          <a href="#projects" class="pill-btn pill-btn-outline magnetic">
             <span class="btn-fill"></span>
-            <span class="btn-text">About me</span>
+            <span class="btn-text">See projects ↓</span>
           </a>
-          <a href="./contact/" class="pill-btn pill-btn-outline magnetic">
+          <a href="#contact" class="pill-btn pill-btn-outline magnetic">
             <span class="btn-fill"></span>
-            <span class="btn-text">Get in touch</span>
+            <span class="btn-text">Get in touch ↓</span>
           </a>
         </div>
       </div>
@@ -149,7 +165,7 @@
         <div class="hero-portrait-card" id="heroPortraitCard">
           <div class="hero-portrait-sheen" aria-hidden="true"></div>
           <div class="hero-portrait-wrap" id="heroPortraitWrap">
-            <img src="./assets/img/mesbah.jpg?v=14" alt="Mesbah Uddin Bhuiyan" />
+            <img src="./assets/img/mesbah.jpg?v=15" alt="Mesbah Uddin Bhuiyan" />
           </div>
           <div class="hero-portrait-caption">
             <span class="hero-mono-key">Mesbah Uddin Bhuiyan</span>
@@ -162,7 +178,7 @@
 
   <main>
     <!-- Interactive 3D Live Knowledge & Research Graph -->
-    <section class="graph-section" aria-label="Interactive 3D Portfolio Graph">
+    <section class="graph-section trackable-section target-section" id="graph" aria-label="Interactive 3D Portfolio Graph">
       <div class="container">
         <div class="graph-header">
           <div>
@@ -173,7 +189,7 @@
             <h2>Interactive Portfolio Graph</h2>
           </div>
           <div class="graph-controls-right">
-            <span class="graph-hint">Hover or tap nodes to trace signals · Click / tap again to explore</span>
+            <span class="graph-hint">Hover or tap nodes to trace · Click to jump down to any section</span>
           </div>
         </div>
         <div class="graph-stage" id="knowledgeGraphStage">
@@ -184,54 +200,108 @@
       </div>
     </section>
 
-    <!-- Intro / Research Interests Section -->
-    <section class="home-intro section-padding container">
+    <!-- Profile Section -->
+    <section class="home-intro section-padding container trackable-section target-section" id="profile">
+      <h5 class="eyebrow section-label">Profile</h5>
       <div class="intro-grid">
         <div class="intro-lead">
           <h4 data-intro-lead>
             Exploring Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks.
           </h4>
-          <div class="interest-pills" id="researchInterestPills"></div>
         </div>
         <div class="intro-side">
           <p data-intro-bio>
             I'm a final-year CSE student at AIUB with a passion for AI, Machine Learning, and Deep Learning. I explore data, build intelligent models, and turn research ideas into practical solutions. This space brings together my research, projects, publications, and experiments—each representing a step in my journey toward building smarter technologies.
           </p>
-          <div id="educationQuickCard" style="margin-bottom: 2rem;"></div>
-          <div class="intro-cta-wrap">
-            <a href="./about/" class="circle-btn circle-btn-dark magnetic">
-              <span class="btn-fill"></span>
-              <span class="btn-text">About me</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Recent Work Section -->
-    <section class="recent-work container">
-      <h5 class="eyebrow section-label">Recent Work</h5>
-      <div class="work-list work-list-home" id="homeRecentWork"></div>
-      <div class="center-cta">
-        <a href="./work/" class="pill-btn pill-btn-outline magnetic">
-          <span class="btn-fill"></span>
-          <span class="btn-text">More work <sup id="totalWorkCount">2</sup></span>
-        </a>
+    <!-- Research Interests Section -->
+    <section class="single-section container trackable-section target-section" id="research">
+      <h5 class="eyebrow section-label">Research Focus</h5>
+      <h2 class="section-heading">Research Interests &amp; Domains</h2>
+      <div class="interest-pills" id="researchInterestPills" style="margin-bottom: 2.5rem;"></div>
+      <div class="services-grid" id="aboutServicesGrid"></div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="single-section container trackable-section target-section" id="education">
+      <h5 class="eyebrow section-label">Academic Background</h5>
+      <h2 class="section-heading">Education</h2>
+      <div class="education-detail-card" id="aboutEducationCard"></div>
+    </section>
+
+    <!-- Projects Section (Filterable List & 2-Column Grid) -->
+    <section class="single-section container trackable-section target-section" id="projects">
+      <h5 class="eyebrow section-label">Selected Work</h5>
+      <div class="projects-head-row">
+        <h2 class="section-heading" style="margin-bottom: 0;">Projects &amp; Experiments</h2>
+        <div class="work-view-toggle" aria-label="Switch project layout">
+          <button class="view-btn rows-btn active magnetic" id="rowsViewBtn" aria-label="List view" title="List view">
+            <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5">
+              <line x1="1" y1="2" x2="19" y2="2" />
+              <line x1="1" y1="5.5" x2="19" y2="5.5" />
+              <line x1="1" y1="9" x2="19" y2="9" />
+              <line x1="1" y1="12.5" x2="19" y2="12.5" />
+            </svg>
+          </button>
+          <button class="view-btn columns-btn magnetic" id="columnsViewBtn" aria-label="Grid view" title="Grid view">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="1" width="6.5" height="6.5" rx="0.5" />
+              <rect x="10.5" y="1" width="6.5" height="6.5" rx="0.5" />
+              <rect x="1" y="10.5" width="6.5" height="6.5" rx="0.5" />
+              <rect x="10.5" y="10.5" width="6.5" height="6.5" rx="0.5" />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <div class="work-controls" style="padding-top: 1.75rem;">
+        <div class="work-filters" id="workFilters" role="tablist" aria-label="Filter projects by category"></div>
+      </div>
+
+      <div id="workListSection">
+        <div class="work-table-head">
+          <h5 class="eyebrow col-client">Project</h5>
+          <h5 class="eyebrow col-location">Location</h5>
+          <h5 class="eyebrow col-services">Services</h5>
+          <h5 class="eyebrow col-year">Year</h5>
+        </div>
+        <div class="work-list work-list-full" id="workListRows"></div>
+      </div>
+
+      <div class="is-hidden" id="workGridSection">
+        <div class="work-tiles" id="workGridTiles"></div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="single-section container trackable-section target-section" id="skills">
+      <h5 class="eyebrow section-label">Technical Stack</h5>
+      <h2 class="section-heading">Skills &amp; Tools</h2>
+      <div class="skills-grid" id="aboutSkillsGrid"></div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="single-section container trackable-section target-section" id="experience">
+      <h5 class="eyebrow section-label">Timeline</h5>
+      <h2 class="section-heading">Experience</h2>
+      <div class="experience-list" id="aboutExperienceList"></div>
     </section>
   </main>
 
-  <!-- Curved Transition + Dark Footer (#1C1D20) -->
+  <!-- Curved Transition + Dark Footer / Contact (#1C1D20) -->
   <div class="footer-rounded-wrap">
     <div class="footer-rounded-div"></div>
   </div>
 
-  <footer class="site-footer theme-dark">
+  <footer class="site-footer theme-dark trackable-section target-section" id="contact">
     <div class="container">
       <div class="footer-cta-header">
         <div class="footer-title-row">
           <div class="footer-avatar" data-avatar-box>
-            <img src="./assets/img/mesbah.jpg?v=14" alt="Mesbah Uddin Bhuiyan" />
+            <img src="./assets/img/mesbah.jpg?v=15" alt="Mesbah Uddin Bhuiyan" />
           </div>
           <h2>Let's work<br />together</h2>
         </div>
@@ -240,7 +310,7 @@
 
       <div class="footer-divider-row">
         <div class="hairline"></div>
-        <a href="./contact/" class="circle-btn circle-btn-blue magnetic footer-touch-btn">
+        <a href="mailto:ratulmesbah@gmail.com" class="circle-btn circle-btn-blue magnetic footer-touch-btn">
           <span class="btn-fill"></span>
           <span class="btn-text">Get in touch</span>
         </a>
@@ -267,7 +337,7 @@
     </div>
   </footer>
 
-  <script src="./assets/js/data.js?v=14"></script>
-  <script src="./assets/js/main.js?v=14"></script>
+  <script src="./assets/js/data.js?v=15"></script>
+  <script src="./assets/js/main.js?v=15"></script>
 </body>
 </html>
