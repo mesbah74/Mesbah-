@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Mesbah Uddin</title>
+  <meta name="description" content="Get in touch with Mesbah Uddin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body data-page="contact" data-base=".." class="theme-dark-page">
+  <button class="hamburger-btn magnetic" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+    <span class="hamburger-lines">
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+    <div class="nav-drawer-panel">
+      <div class="nav-drawer-inner">
+        <div class="nav-drawer-group">
+          <h5 class="eyebrow">Navigation</h5>
+          <ul class="nav-drawer-links">
+            <li><a href="../">Home</a></li>
+            <li><a href="../work/">Work</a></li>
+            <li><a href="../about/">About</a></li>
+            <li><a href="./" class="active">Contact</a></li>
+          </ul>
+        </div>
+        <div class="nav-drawer-footer">
+          <h5 class="eyebrow">Socials</h5>
+          <div class="nav-drawer-socials" data-socials></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <header class="page-header theme-dark">
+    <nav class="top-nav container">
+      <a href="../" class="brand-link magnetic" data-brand-copyright>© Code by Mesbah</a>
+      <div class="top-nav-right">
+        <ul class="top-nav-links">
+          <li><a href="../work/" class="nav-item magnetic">Work</a></li>
+          <li><a href="../about/" class="nav-item magnetic">About</a></li>
+          <li><a href="./" class="nav-item active magnetic">Contact</a></li>
+        </ul>
+        <button class="theme-toggle-btn" data-theme-toggle aria-label="Toggle color theme">☾ Dark</button>
+        <button class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Open menu">
+          <span class="dot"></span> Menu
+        </button>
+      </div>
+    </nav>
+
+    <div class="page-hero container contact-hero">
+      <div class="contact-hero-row">
+        <h1 data-contact-headline>Let's start a<br />project together</h1>
+        <div class="footer-avatar footer-avatar-lg" data-avatar-box>
+          <span data-avatar-initials>MB</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="theme-dark contact-main">
+    <section class="container contact-grid">
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <span class="form-index">01</span>
+          <div class="form-field">
+            <label for="contactName">What's your name?</label>
+            <input id="contactName" name="name" type="text" placeholder="Your full name *" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <span class="form-index">02</span>
+          <div class="form-field">
+            <label for="contactEmail">What's your email?</label>
+            <input id="contactEmail" name="email" type="email" placeholder="you@example.com *" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <span class="form-index">03</span>
+          <div class="form-field">
+            <label for="contactOrg">What's the name of your organization?</label>
+            <input id="contactOrg" name="organization" type="text" placeholder="University / Company" />
+          </div>
+        </div>
+        <div class="form-row">
+          <span class="form-index">04</span>
+          <div class="form-field">
+            <label for="contactMessage">Your message</label>
+            <textarea id="contactMessage" name="message" rows="3" placeholder="Tell me about your project or inquiry... *" required></textarea>
+          </div>
+        </div>
+        <div class="form-submit-row">
+          <div class="hairline"></div>
+          <button type="submit" class="circle-btn circle-btn-blue magnetic form-submit-btn">
+            <span class="btn-fill"></span>
+            <span class="btn-text">Send it!</span>
+          </button>
+        </div>
+        <p class="form-status" id="contactFormStatus" role="status"></p>
+      </form>
+
+      <aside class="contact-details">
+        <div class="contact-detail-block">
+          <h5 class="eyebrow">Contact Details</h5>
+          <div id="contactDetailLinks"></div>
+        </div>
+        <div class="contact-detail-block">
+          <h5 class="eyebrow">Location</h5>
+          <p data-contact-location>Bangladesh</p>
+        </div>
+        <div class="contact-detail-block">
+          <h5 class="eyebrow">Socials</h5>
+          <div class="contact-social-list" data-socials></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer theme-dark contact-footer-mini">
+    <div class="container">
+      <div class="footer-bottom">
+        <div class="footer-meta-left">
+          <div class="meta-col">
+            <h5 class="eyebrow">Version</h5>
+            <p data-version>2026 © Edition</p>
+          </div>
+          <div class="meta-col">
+            <h5 class="eyebrow">Local Time</h5>
+            <p id="localTimeDisplay">--:-- --</p>
+          </div>
+        </div>
+        <div class="footer-meta-right">
+          <h5 class="eyebrow">Socials</h5>
+          <div class="footer-socials" data-socials></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

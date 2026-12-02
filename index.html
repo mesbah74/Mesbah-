@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesbah Uddin — CSE &amp; ML Researcher</title>
+  <meta name="description" content="Portfolio of Mesbah Uddin — Computer Science and Engineering (CSE) at AIUB. Research in AI, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body data-page="home" data-base=".">
+  <!-- Floating Hamburger Button (appears on scroll / mobile) -->
+  <button class="hamburger-btn magnetic" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+    <span class="hamburger-lines">
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <!-- Fullscreen Dark Navigation Drawer -->
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+    <div class="nav-drawer-panel">
+      <div class="nav-drawer-inner">
+        <div class="nav-drawer-group">
+          <h5 class="eyebrow">Navigation</h5>
+          <ul class="nav-drawer-links">
+            <li><a href="./" class="active">Home</a></li>
+            <li><a href="./work/">Work</a></li>
+            <li><a href="./about/">About</a></li>
+            <li><a href="./contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div class="nav-drawer-footer">
+          <h5 class="eyebrow">Socials</h5>
+          <div class="nav-drawer-socials" data-socials></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Cursor Project Preview Modal (Desktop) -->
+  <div class="mouse-pos-list-image" id="floatingPreview" aria-hidden="true">
+    <div class="mouse-pos-list-image-inner" id="floatingPreviewInner">
+      <div class="preview-card-visual" id="floatingPreviewVisual">
+        <span class="preview-card-tag" id="floatingPreviewTag">View</span>
+      </div>
+    </div>
+    <div class="mouse-pos-list-btn" id="floatingPreviewBtn">View</div>
+  </div>
+
+  <!-- Hero Section (#999D9E Backdrop in Light Mode) -->
+  <header class="home-header theme-dark">
+    <nav class="top-nav container">
+      <a href="./" class="brand-link magnetic" data-brand-copyright>© Code by Mesbah</a>
+      <div class="top-nav-right">
+        <ul class="top-nav-links">
+          <li><a href="./work/" class="nav-item magnetic">Work</a></li>
+          <li><a href="./about/" class="nav-item magnetic">About</a></li>
+          <li><a href="./contact/" class="nav-item magnetic">Contact</a></li>
+        </ul>
+        <button class="theme-toggle-btn" data-theme-toggle aria-label="Toggle color theme">☾ Dark</button>
+        <button class="mobile-menu-trigger" id="mobileMenuTrigger" aria-label="Open menu">
+          <span class="dot"></span> Menu
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero-middle container">
+      <div class="location-badge">
+        <div class="location-badge-text" data-location-badge>
+          Located in<br />Bangladesh
+        </div>
+        <div class="location-globe" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18M4.5 7.5h15M4.5 16.5h15" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-role">
+        <span class="hero-arrow" aria-hidden="true">↘</span>
+        <h4 data-role-lines>
+          CSE Undergraduate &amp; ML Researcher<br />
+          AIUB · Dhaka, Bangladesh
+        </h4>
+      </div>
+    </div>
+
+    <!-- Oversized Infinite Horizontal Marquee -->
+    <div class="hero-marquee" aria-label="Mesbah Uddin">
+      <div class="marquee-track">
+        <h1 class="marquee-text" data-marquee-text>Mesbah Uddin —</h1>
+        <h1 class="marquee-text" data-marquee-text aria-hidden="true">Mesbah Uddin —</h1>
+        <h1 class="marquee-text" data-marquee-text aria-hidden="true">Mesbah Uddin —</h1>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Interactive Knowledge & Research Graph -->
+    <section class="graph-section" aria-label="Interactive Portfolio Graph">
+      <div class="container">
+        <div class="graph-header">
+          <div>
+            <h5 class="eyebrow">System Architecture</h5>
+            <h2>Interactive Portfolio Graph</h2>
+          </div>
+          <span class="graph-hint">Hover nodes to trace connections · Click any node to explore</span>
+        </div>
+        <div class="graph-canvas" id="knowledgeGraphCanvas"></div>
+      </div>
+    </section>
+
+    <!-- Intro / Research Interests Section -->
+    <section class="home-intro section-padding container">
+      <div class="intro-grid">
+        <div class="intro-lead">
+          <h4 data-intro-lead>
+            Exploring Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks.
+          </h4>
+          <div class="interest-pills" id="researchInterestPills"></div>
+        </div>
+        <div class="intro-side">
+          <p data-intro-bio>
+            I'm Mesbah Uddin, a Computer Science and Engineering (CSE) student at American International University-Bangladesh (AIUB).
+          </p>
+          <div id="educationQuickCard" style="margin-bottom: 2rem;"></div>
+          <div class="intro-cta-wrap">
+            <a href="./about/" class="circle-btn circle-btn-dark magnetic">
+              <span class="btn-fill"></span>
+              <span class="btn-text">About me</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Work Section -->
+    <section class="recent-work container">
+      <h5 class="eyebrow section-label">Recent Work</h5>
+      <div class="work-list work-list-home" id="homeRecentWork"></div>
+      <div class="center-cta">
+        <a href="./work/" class="pill-btn pill-btn-outline magnetic">
+          <span class="btn-fill"></span>
+          <span class="btn-text">More work <sup id="totalWorkCount">2</sup></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Curved Transition + Dark Footer (#1C1D20) -->
+  <div class="footer-rounded-wrap">
+    <div class="footer-rounded-div"></div>
+  </div>
+
+  <footer class="site-footer theme-dark">
+    <div class="container">
+      <div class="footer-cta-header">
+        <div class="footer-title-row">
+          <div class="footer-avatar" data-avatar-box>
+            <span data-avatar-initials>MU</span>
+          </div>
+          <h2>Let's work<br />together</h2>
+        </div>
+        <span class="footer-arrow" aria-hidden="true">↙</span>
+      </div>
+
+      <div class="footer-divider-row">
+        <div class="hairline"></div>
+        <a href="./contact/" class="circle-btn circle-btn-blue magnetic footer-touch-btn">
+          <span class="btn-fill"></span>
+          <span class="btn-text">Get in touch</span>
+        </a>
+      </div>
+
+      <div class="footer-contact-pills" id="footerContactPills"></div>
+
+      <div class="footer-bottom">
+        <div class="footer-meta-left">
+          <div class="meta-col">
+            <h5 class="eyebrow">Version</h5>
+            <p data-version>2026 © Edition</p>
+          </div>
+          <div class="meta-col">
+            <h5 class="eyebrow">Local Time</h5>
+            <p id="localTimeDisplay">--:-- --</p>
+          </div>
+        </div>
+        <div class="footer-meta-right">
+          <h5 class="eyebrow">Socials</h5>
+          <div class="footer-socials" data-socials></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

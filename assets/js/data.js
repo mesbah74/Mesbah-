@@ -1,0 +1,201 @@
+/**
+ * Central Portfolio Data
+ * Updated incrementally as information is provided.
+ */
+window.PORTFOLIO_DATA = {
+  brand: {
+    copyright: "© Code by Mesbah",
+    firstName: "Mesbah",
+    lastName: "Uddin",
+    fullName: "Mesbah Uddin",
+    marqueeText: "Mesbah Uddin —",
+    roleLines: ["CSE Undergraduate & ML Researcher", "AIUB · Dhaka, Bangladesh"],
+    locationBadge: "Located in\nBangladesh",
+    availability: "Open to Research & Collaboration",
+    timezone: "Asia/Dhaka",
+    timezoneLabel: "GMT+6",
+    version: "2026 © Edition",
+    avatarInitials: "MU",
+    avatarImage: ""
+  },
+  education: {
+    university: "American International University-Bangladesh (AIUB)",
+    shortUniversity: "AIUB",
+    degree: "B.Sc. in Computer Science and Engineering (CSE)",
+    department: "Computer Science and Engineering (CSE)",
+    location: "Dhaka, Bangladesh",
+    status: "Undergraduate"
+  },
+  researchInterests: [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Deep Learning",
+    "Computer Vision",
+    "Federated Learning",
+    "Graph Neural Networks"
+  ],
+  home: {
+    introLead:
+      "Exploring Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks.",
+    introBio:
+      "I'm Mesbah Uddin, a Computer Science and Engineering (CSE) student at American International University-Bangladesh (AIUB). More sections—projects, publications, coursework, and experience—are being added step by step.",
+    recentWorkCount: 4
+  },
+  workPage: {
+    headline: "Creating intelligent systems & digital products",
+    categories: ["All", "Research", "Development", "Design"]
+  },
+  aboutPage: {
+    headline: "Mesbah Uddin — CSE & Machine Learning Researcher at AIUB",
+    bioParagraphs: [
+      "I am Mesbah Uddin, studying Computer Science and Engineering (CSE) at American International University-Bangladesh (AIUB).",
+      "My research interests span Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks."
+    ],
+    services: [
+      {
+        number: "01",
+        title: "AI & Deep Learning",
+        description:
+          "Designing and evaluating deep neural architectures for Computer Vision and structured prediction."
+      },
+      {
+        number: "02",
+        title: "Federated & Graph Learning",
+        description:
+          "Investigating privacy-preserving Federated Learning and relational modeling with Graph Neural Networks."
+      },
+      {
+        number: "03",
+        title: "Software & Web Engineering",
+        description:
+          "Building clean, interactive web interfaces and reproducible ML pipelines from prototype to deployment."
+      }
+    ],
+    experience: [
+      {
+        period: "Present",
+        role: "B.Sc. in Computer Science and Engineering (CSE)",
+        organization: "American International University-Bangladesh (AIUB)",
+        details:
+          "Focus areas: Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks."
+      }
+    ]
+  },
+  contactPage: {
+    headline: "Let's start a project or research collaboration",
+    email: "ratulmesbah@gmail.com",
+    phone: "",
+    location: "Dhaka, Bangladesh",
+    socials: [
+      { label: "GitHub", url: "https://github.com/mesbah74" },
+      { label: "LinkedIn", url: "#" },
+      { label: "Google Scholar", url: "#" },
+      { label: "Twitter / X", url: "#" }
+    ]
+  },
+  knowledgeGraph: {
+    center: {
+      id: "person",
+      title: "mesbah_uddin",
+      pk: "id",
+      fields: [
+        { key: "name", val: "Mesbah Uddin" },
+        { key: "dept", val: "CSE" },
+        { key: "univ", val: "AIUB" },
+        { key: "status", val: "Active" }
+      ]
+    },
+    nodes: [
+      {
+        id: "education",
+        title: "education",
+        target: "about/",
+        fields: [
+          { key: "univ", val: "AIUB", kind: "pk" },
+          { key: "dept", val: "CSE", kind: "fk" },
+          { key: "degree", val: "B.Sc." }
+        ],
+        linksTo: ["person", "research"]
+      },
+      {
+        id: "research",
+        title: "research_interests",
+        target: "about/",
+        fields: [
+          { key: "core", val: "AI / ML / DL", kind: "pk" },
+          { key: "vision", val: "Computer Vision" },
+          { key: "dist", val: "Federated Learning" },
+          { key: "graph", val: "GNNs" }
+        ],
+        linksTo: ["person", "projects", "skills"]
+      },
+      {
+        id: "projects",
+        title: "projects",
+        target: "work/",
+        fields: [
+          { key: "id", val: "work[]", kind: "pk" },
+          { key: "domain", val: "ML & Web" },
+          { key: "status", val: "Updating" }
+        ],
+        linksTo: ["person", "research", "skills"]
+      },
+      {
+        id: "skills",
+        title: "skills",
+        target: "about/",
+        fields: [
+          { key: "focus", val: "AI & Engineering", kind: "pk" },
+          { key: "used_in", val: "research[]", kind: "fk" }
+        ],
+        linksTo: ["person", "projects", "research"]
+      },
+      {
+        id: "experience",
+        title: "experience",
+        target: "about/",
+        fields: [
+          { key: "org", val: "AIUB", kind: "fk" },
+          { key: "role", val: "Research & Dev" }
+        ],
+        linksTo: ["person"]
+      },
+      {
+        id: "contact",
+        title: "contact",
+        target: "contact/",
+        fields: [
+          { key: "github", val: "@mesbah74", kind: "pk" },
+          { key: "loc", val: "Dhaka, BD" }
+        ],
+        linksTo: ["person"]
+      }
+    ]
+  },
+  projects: [
+    {
+      id: "project-1",
+      title: "Coming Soon — ML / Vision Project",
+      location: "AIUB · Dhaka",
+      services: "Deep Learning & Computer Vision",
+      categories: ["Research", "Development"],
+      year: "2026",
+      summary: "Placeholder entry — share your project details to update this card.",
+      link: "#",
+      accent: "#455CE9",
+      image: ""
+    },
+    {
+      id: "project-2",
+      title: "Coming Soon — Federated / GNN Work",
+      location: "Research",
+      services: "Federated Learning & GNN",
+      categories: ["Research"],
+      year: "2026",
+      summary: "Placeholder entry — share your research or paper details to update this card.",
+      link: "#",
+      accent: "#9A7419",
+      image: ""
+    }
+  ]
+};
