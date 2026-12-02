@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=15" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=16" />
 </head>
 <body data-page="home" data-base="." class="is-preloading">
   <!-- Dennis Snellenberg Style Multi-Language Preloader -->
@@ -70,7 +70,7 @@
     <div class="tracker-inner container">
       <a href="#top" class="brand-link brand-with-avatar magnetic">
         <span class="nav-mini-avatar" data-avatar-box>
-          <img src="./assets/img/mesbah.jpg?v=15" alt="Mesbah Uddin Bhuiyan" />
+          <img src="./assets/img/mesbah.jpg?v=16" alt="Mesbah Uddin Bhuiyan" />
         </span>
         <span class="brand-name-text" data-brand-name>Mesbah Uddin Bhuiyan</span>
       </a>
@@ -118,7 +118,7 @@
         </p>
 
         <a
-          href="./assets/files/CV_Mesbah_Uddin_Bhuiyan.pdf?v=15"
+          href="./assets/files/CV_Mesbah_Uddin_Bhuiyan.pdf?v=16"
           download="Mesbah_Uddin_Bhuiyan_CV.pdf"
           class="cv-download-card"
           id="cvDownloadCard"
@@ -165,7 +165,7 @@
         <div class="hero-portrait-card" id="heroPortraitCard">
           <div class="hero-portrait-sheen" aria-hidden="true"></div>
           <div class="hero-portrait-wrap" id="heroPortraitWrap">
-            <img src="./assets/img/mesbah.jpg?v=15" alt="Mesbah Uddin Bhuiyan" />
+            <img src="./assets/img/mesbah.jpg?v=16" alt="Mesbah Uddin Bhuiyan" />
           </div>
           <div class="hero-portrait-caption">
             <span class="hero-mono-key">Mesbah Uddin Bhuiyan</span>
@@ -301,22 +301,59 @@
       <div class="footer-cta-header">
         <div class="footer-title-row">
           <div class="footer-avatar" data-avatar-box>
-            <img src="./assets/img/mesbah.jpg?v=15" alt="Mesbah Uddin Bhuiyan" />
+            <img src="./assets/img/mesbah.jpg?v=16" alt="Mesbah Uddin Bhuiyan" />
           </div>
-          <h2>Let's work<br />together</h2>
+          <div>
+            <h5 class="eyebrow" style="margin-bottom: 0.45rem;">Contact &amp; Collaboration</h5>
+            <h2>Let's connect &amp;<br />work together</h2>
+          </div>
         </div>
         <span class="footer-arrow" aria-hidden="true">↙</span>
       </div>
 
-      <div class="footer-divider-row">
-        <div class="hairline"></div>
-        <a href="mailto:ratulmesbah@gmail.com" class="circle-btn circle-btn-blue magnetic footer-touch-btn">
-          <span class="btn-fill"></span>
-          <span class="btn-text">Get in touch</span>
-        </a>
-      </div>
+      <div class="contact-formal-grid">
+        <!-- Left: Direct Inquiry & Email -->
+        <div class="contact-inquiry-card">
+          <p class="contact-formal-pitch" id="contactFormalPitch">
+            Open to AI &amp; Machine Learning research collaborations, academic projects, and software engineering opportunities.
+          </p>
 
-      <div class="footer-contact-pills" id="footerContactPills"></div>
+          <div class="contact-email-box">
+            <div>
+              <span class="eyebrow" style="display:block;margin-bottom:0.2rem;">Direct Email</span>
+              <a href="mailto:ratulmesbah@gmail.com" class="contact-email-link" id="directEmailLink">ratulmesbah@gmail.com</a>
+            </div>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn">Copy Email</button>
+          </div>
+
+          <form class="formal-contact-form" id="contactForm" novalidate>
+            <div class="formal-form-row">
+              <div class="formal-input-group">
+                <label for="contactName">Full Name</label>
+                <input id="contactName" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="formal-input-group">
+                <label for="contactEmail">Email Address</label>
+                <input id="contactEmail" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="formal-input-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="3" placeholder="Briefly describe your inquiry or collaboration idea..." required></textarea>
+            </div>
+            <div class="formal-form-footer">
+              <span class="form-status" id="contactFormStatus" role="status"></span>
+              <button type="submit" class="pill-btn pill-btn-blue magnetic">
+                <span class="btn-fill"></span>
+                <span class="btn-text">Send Message →</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Formal Social & Academic Profile Cards -->
+        <div class="contact-social-cards" id="contactSocialCards"></div>
+      </div>
 
       <div class="footer-bottom">
         <div class="footer-meta-left">
@@ -325,19 +362,23 @@
             <p data-version>2026 © Edition</p>
           </div>
           <div class="meta-col">
+            <h5 class="eyebrow">Location</h5>
+            <p data-contact-location>Dhaka, Bangladesh</p>
+          </div>
+          <div class="meta-col">
             <h5 class="eyebrow">Local Time</h5>
             <p id="localTimeDisplay">--:-- --</p>
           </div>
         </div>
         <div class="footer-meta-right">
-          <h5 class="eyebrow">Socials</h5>
+          <h5 class="eyebrow">Social Profiles</h5>
           <div class="footer-socials" data-socials></div>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="./assets/js/data.js?v=15"></script>
-  <script src="./assets/js/main.js?v=15"></script>
+  <script src="./assets/js/data.js?v=16"></script>
+  <script src="./assets/js/main.js?v=16"></script>
 </body>
 </html>

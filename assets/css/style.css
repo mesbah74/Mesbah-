@@ -2073,6 +2073,234 @@ body[data-page="home"] .hamburger-btn {
   text-underline-offset: 4px;
 }
 
+/* Formal Contact Section Grid & Cards */
+.contact-formal-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  margin-block: clamp(2.5rem, 5vh, 4rem);
+  align-items: start;
+}
+
+.contact-inquiry-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.contact-formal-pitch {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.contact-email-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  margin-bottom: 1.75rem;
+}
+
+.contact-email-link {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #ffffff;
+  word-break: break-all;
+}
+
+.contact-email-link:hover {
+  color: #8fb6ff;
+}
+
+.copy-email-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.copy-email-btn:hover {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+
+.formal-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.formal-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.formal-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.formal-input-group label {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.formal-input-group input,
+.formal-input-group textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.formal-input-group input:focus,
+.formal-input-group textarea:focus {
+  border-color: var(--color-blue);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.formal-input-group input::placeholder,
+.formal-input-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.formal-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.formal-form-footer .form-status {
+  margin-top: 0;
+  font-size: 0.85rem;
+}
+
+.pill-btn-blue {
+  background: var(--color-blue);
+  color: #ffffff;
+  border-color: var(--color-blue);
+}
+
+.pill-btn-blue .btn-fill {
+  background: var(--color-blue-dark);
+}
+
+.contact-social-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.social-profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+  transition: transform 0.32s var(--ease-expo), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.32s ease;
+}
+
+.social-profile-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(69, 92, 233, 0.75);
+  background: rgba(69, 92, 233, 0.12);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.social-card-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.social-icon-box {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.social-profile-card:hover .social-icon-box {
+  background: var(--color-blue);
+  border-color: var(--color-blue);
+}
+
+.social-icon-box svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.social-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.social-card-platform {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.social-card-handle {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.62);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.social-card-arrow {
+  font-size: 1.1rem;
+  opacity: 0.65;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-expo), opacity 0.25s ease;
+}
+
+.social-profile-card:hover .social-card-arrow {
+  transform: translate(3px, -3px);
+  opacity: 1;
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -2103,6 +2331,7 @@ body[data-page="home"] .hamburger-btn {
   .skills-grid,
   .education-detail-card,
   .contact-grid,
+  .contact-formal-grid,
   .work-tiles {
     grid-template-columns: 1fr;
   }
@@ -2156,6 +2385,9 @@ body[data-page="home"] .hamburger-btn {
   .cv-download-action {
     width: 100%;
     justify-content: center;
+  }
+  .formal-form-row {
+    grid-template-columns: 1fr;
   }
   .pill-btn {
     padding: 0.85rem 1.4rem;

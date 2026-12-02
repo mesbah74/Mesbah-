@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.jpg?v=15"
+    avatarImage: "assets/img/mesbah.jpg?v=16"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -97,14 +97,40 @@ window.PORTFOLIO_DATA = {
   },
   contactPage: {
     headline: "Let's start a project or research collaboration",
+    pitch:
+      "Open to AI & Machine Learning research collaborations, academic projects, and software engineering opportunities.",
     email: "ratulmesbah@gmail.com",
     phone: "",
     location: "Dhaka, Bangladesh",
     socials: [
-      { label: "GitHub", url: "https://github.com/mesbah74" },
-      { label: "LinkedIn", url: "#" },
-      { label: "Google Scholar", url: "#" },
-      { label: "Twitter / X", url: "#" }
+      {
+        id: "linkedin",
+        label: "LinkedIn",
+        handle: "Mesbah Uddin Bhuiyan",
+        subtitle: "Professional Network",
+        url: "https://www.linkedin.com/in/mesbah-uddin-bhuiyan-2966bb317/"
+      },
+      {
+        id: "researchgate",
+        label: "ResearchGate",
+        handle: "Mesbah Bhuiyan",
+        subtitle: "Research & Publications",
+        url: "https://www.researchgate.net/profile/Mesbah-Bhuiyan-2?ev=hdr_xprf"
+      },
+      {
+        id: "github",
+        label: "GitHub",
+        handle: "@mesbah74",
+        subtitle: "Code & Open Source",
+        url: "https://github.com/mesbah74"
+      },
+      {
+        id: "facebook",
+        label: "Facebook",
+        handle: "Mesbah Uddin Bhuiyan",
+        subtitle: "Social Connect",
+        url: "https://www.facebook.com/share/19vhTuohF5/"
+      }
     ]
   },
   knowledgeGraph: {
@@ -187,8 +213,9 @@ window.PORTFOLIO_DATA = {
         target: "#contact",
         cppType: "Contact",
         fields: [
-          { key: "github", val: "@mesbah74", kind: "pk" },
-          { key: "loc", val: "Dhaka, BD" }
+          { key: "linkedin", val: "in/mesbah", kind: "pk" },
+          { key: "research", val: "ResearchGate", kind: "fk" },
+          { key: "github", val: "@mesbah74" }
         ],
         linksTo: ["person"]
       }
