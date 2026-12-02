@@ -280,32 +280,57 @@
     }
     window.addEventListener("resize", fitGraphToViewport);
 
-    // Hover cross-highlighting
+    // Hover & Touch cross-highlighting
     const nodes = graphCanvas.querySelectorAll("[data-node-id]");
     let activeNodeId = null;
+    let lastTouchTs = 0;
+
+    const highlightNode = (node) => {
+      if (!node) return;
+      const id = node.dataset.nodeId;
+      activeNodeId = id;
+      const linked = new Set((node.dataset.links || "").split(",").filter(Boolean));
+      linked.add(id);
+      nodes.forEach((other) => {
+        const oid = other.dataset.nodeId;
+        other.classList.toggle("is-linked", linked.has(oid));
+        other.classList.toggle("is-selected", oid === id);
+        other.classList.toggle("is-dim", !linked.has(oid));
+      });
+      svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => {
+        const parts = (el.dataset.edge || "").split("--");
+        const active = parts.includes(id);
+        el.classList.toggle("is-active", active);
+        el.classList.toggle("is-dim", !active);
+      });
+    };
+
+    const clearHighlight = () => {
+      activeNodeId = null;
+      nodes.forEach((other) => other.classList.remove("is-linked", "is-selected", "is-dim"));
+      svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => el.classList.remove("is-active", "is-dim"));
+    };
+
     nodes.forEach((node) => {
       node.addEventListener("mouseenter", () => {
-        const id = node.dataset.nodeId;
-        activeNodeId = id;
-        const linked = new Set((node.dataset.links || "").split(",").filter(Boolean));
-        linked.add(id);
-        nodes.forEach((other) => {
-          const oid = other.dataset.nodeId;
-          other.classList.toggle("is-linked", linked.has(oid));
-          other.classList.toggle("is-dim", !linked.has(oid));
-        });
-        svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => {
-          const parts = (el.dataset.edge || "").split("--");
-          const active = parts.includes(id);
-          el.classList.toggle("is-active", active);
-          el.classList.toggle("is-dim", !active);
-        });
+        if (Date.now() - lastTouchTs < 600) return;
+        highlightNode(node);
       });
 
       node.addEventListener("mouseleave", () => {
-        activeNodeId = null;
-        nodes.forEach((other) => other.classList.remove("is-linked", "is-dim"));
-        svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => el.classList.remove("is-active", "is-dim"));
+        if (Date.now() - lastTouchTs < 600) return;
+        clearHighlight();
+      });
+
+      node.addEventListener("click", (e) => {
+        const isTouchMode =
+          Date.now() - lastTouchTs < 1000 || window.matchMedia("(hover: none), (pointer: coarse)").matches;
+        if (!isTouchMode) return;
+        const id = node.dataset.nodeId;
+        if (activeNodeId !== id) {
+          e.preventDefault();
+          highlightNode(node);
+        }
       });
     });
 
@@ -326,19 +351,73 @@
     let curRy = 0;
     let isPointerInside = false;
 
+    const applyStageTilt = (clientX, clientY) => {
+      if (!graphStage) return;
+      const rect = graphStage.getBoundingClientRect();
+      const nx = (clientX - rect.left) / rect.width - 0.5;
+      const ny = (clientY - rect.top) / rect.height - 0.5;
+      const scale = window.innerWidth < 960 ? 0.85 : 1;
+      targetRy = nx * 8 * scale;
+      targetRx = -ny * 6 * scale;
+    };
+
     if (graphStage) {
       graphStage.addEventListener("mousemove", (e) => {
+        if (Date.now() - lastTouchTs < 600) return;
         isPointerInside = true;
-        const rect = graphStage.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        const scale = window.innerWidth < 960 ? 0.45 : 1;
-        targetRy = nx * 8 * scale;
-        targetRx = -ny * 6 * scale;
+        applyStageTilt(e.clientX, e.clientY);
       });
       graphStage.addEventListener("mouseleave", () => {
         isPointerInside = false;
       });
+      graphStage.addEventListener(
+        "touchstart",
+        (e) => {
+          lastTouchTs = Date.now();
+          if (e.touches && e.touches[0]) {
+            isPointerInside = true;
+            applyStageTilt(e.touches[0].clientX, e.touches[0].clientY);
+            const hit = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+            const tappedNode = hit ? hit.closest("[data-node-id]") : null;
+            if (!tappedNode) clearHighlight();
+          }
+        },
+        { passive: true }
+      );
+      graphStage.addEventListener(
+        "touchmove",
+        (e) => {
+          lastTouchTs = Date.now();
+          if (e.touches && e.touches[0]) {
+            isPointerInside = true;
+            applyStageTilt(e.touches[0].clientX, e.touches[0].clientY);
+            const hit = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+            const hoveredNode = hit ? hit.closest("[data-node-id]") : null;
+            if (hoveredNode) highlightNode(hoveredNode);
+          }
+        },
+        { passive: true }
+      );
+      graphStage.addEventListener(
+        "touchend",
+        () => {
+          lastTouchTs = Date.now();
+          setTimeout(() => {
+            isPointerInside = false;
+          }, 900);
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          if (activeNodeId && !graphStage.contains(e.target)) {
+            clearHighlight();
+          }
+        },
+        { passive: true }
+      );
     }
 
     let lastTime = performance.now();
@@ -773,21 +852,59 @@
     let pCurRy = 0;
     let pHover = false;
 
-    portraitStage.addEventListener("mousemove", (e) => {
-      pHover = true;
+    const applyPortraitTilt = (clientX, clientY) => {
       const rect = portraitCard.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = (e.clientY - rect.top) / rect.height;
-      const factor = window.innerWidth < 960 ? 0.6 : 1;
+      const nx = (clientX - rect.left) / rect.width;
+      const ny = (clientY - rect.top) / rect.height;
+      const factor = window.innerWidth < 960 ? 0.75 : 1;
       pTargetRy = (nx - 0.5) * 14 * factor;
       pTargetRx = -(ny - 0.5) * 12 * factor;
       portraitCard.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
       portraitCard.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
+    };
+
+    portraitStage.addEventListener("mousemove", (e) => {
+      pHover = true;
+      applyPortraitTilt(e.clientX, e.clientY);
     });
 
     portraitStage.addEventListener("mouseleave", () => {
       pHover = false;
     });
+
+    portraitStage.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches && e.touches[0]) {
+          pHover = true;
+          portraitCard.classList.add("is-touching");
+          applyPortraitTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+
+    portraitStage.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches[0]) {
+          pHover = true;
+          applyPortraitTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+
+    portraitStage.addEventListener(
+      "touchend",
+      () => {
+        setTimeout(() => {
+          pHover = false;
+          portraitCard.classList.remove("is-touching");
+        }, 700);
+      },
+      { passive: true }
+    );
 
     const animatePortrait = (now) => {
       const t = now * 0.001;
