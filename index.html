@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=6" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=7" />
 </head>
 <body data-page="home" data-base=".">
   <!-- Floating Hamburger Button (appears on scroll / mobile) -->
@@ -56,7 +56,7 @@
     <nav class="top-nav container">
       <a href="./" class="brand-link brand-with-avatar magnetic">
         <span class="nav-mini-avatar" data-avatar-box>
-          <img src="./assets/img/mesbah.jpg?v=6" alt="Mesbah Uddin Bhuiyan" />
+          <img src="./assets/img/mesbah.jpg?v=7" alt="Mesbah Uddin Bhuiyan" />
         </span>
         <span data-brand-name>Mesbah Uddin Bhuiyan</span>
       </a>
@@ -123,7 +123,7 @@
       <div class="hero-right">
         <div class="hero-portrait-card">
           <div class="hero-portrait-wrap" id="heroPortraitWrap">
-            <img src="./assets/img/mesbah.jpg?v=6" alt="Mesbah Uddin Bhuiyan" />
+            <img src="./assets/img/mesbah.jpg?v=7" alt="Mesbah Uddin Bhuiyan" />
           </div>
           <div class="hero-portrait-caption">
             <span class="hero-mono-key">Mesbah Uddin Bhuiyan</span>
@@ -135,17 +135,24 @@
   </header>
 
   <main>
-    <!-- Interactive Knowledge & Research Graph -->
-    <section class="graph-section" aria-label="Interactive Portfolio Graph">
+    <!-- Interactive 3D Live Knowledge & Research Graph -->
+    <section class="graph-section" aria-label="Interactive 3D Portfolio Graph">
       <div class="container">
         <div class="graph-header">
           <div>
-            <h5 class="eyebrow">System Architecture</h5>
+            <div class="graph-live-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>LIVE 3D GRAPH · 7 NODES</span>
+            </div>
             <h2>Interactive Portfolio Graph</h2>
           </div>
-          <span class="graph-hint">Hover nodes to trace connections · Click any node to explore</span>
+          <div class="graph-controls-right">
+            <span class="graph-hint">Move cursor for 3D depth · Hover nodes to trace signals · Click to explore</span>
+          </div>
         </div>
-        <div class="graph-canvas" id="knowledgeGraphCanvas"></div>
+        <div class="graph-stage" id="knowledgeGraphStage">
+          <div class="graph-canvas" id="knowledgeGraphCanvas"></div>
+        </div>
       </div>
     </section>
 
@@ -196,7 +203,7 @@
       <div class="footer-cta-header">
         <div class="footer-title-row">
           <div class="footer-avatar" data-avatar-box>
-            <img src="./assets/img/mesbah.jpg?v=6" alt="Mesbah Uddin Bhuiyan" />
+            <img src="./assets/img/mesbah.jpg?v=7" alt="Mesbah Uddin Bhuiyan" />
           </div>
           <h2>Let's work<br />together</h2>
         </div>
@@ -232,7 +239,7 @@
     </div>
   </footer>
 
-  <script src="./assets/js/data.js?v=6"></script>
-  <script src="./assets/js/main.js?v=6"></script>
+  <script src="./assets/js/data.js?v=7"></script>
+  <script src="./assets/js/main.js?v=7"></script>
 </body>
 </html>

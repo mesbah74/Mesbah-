@@ -118,9 +118,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Interactive ML Knowledge Graph (Home)
+     2. Interactive 3D Live ML Knowledge Graph (Home)
      ------------------------------------------------------------------------ */
   const graphCanvas = document.getElementById("knowledgeGraphCanvas");
+  const graphStage = document.getElementById("knowledgeGraphStage");
   if (graphCanvas && data.knowledgeGraph) {
     const leftIds = ["education", "research", "experience"];
     const rightIds = ["projects", "skills", "contact"];
@@ -160,16 +161,32 @@
     const rightHtml = rightIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n, false)).join("");
 
     graphCanvas.innerHTML = `
-      <svg class="graph-svg" id="knowledgeGraphSvg"></svg>
+      <canvas class="graph-bg-particles" id="graphBgParticles" aria-hidden="true"></canvas>
+      <svg class="graph-svg" id="knowledgeGraphSvg" aria-hidden="true"></svg>
       <div class="graph-col">${leftHtml}</div>
       <div class="graph-col">${centerHtml}</div>
       <div class="graph-col">${rightHtml}</div>
     `;
 
     const svg = document.getElementById("knowledgeGraphSvg");
+    const bgCanvas = document.getElementById("graphBgParticles");
+
+    // Compute un-transformed local layout coordinates relative to graphCanvas
+    const getLocalBox = (el) => {
+      let x = 0;
+      let y = 0;
+      let cur = el;
+      while (cur && cur !== graphCanvas) {
+        x += cur.offsetLeft;
+        y += cur.offsetTop;
+        cur = cur.offsetParent;
+      }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+
+    let pulseTracks = [];
     const drawEdges = () => {
       if (!svg) return;
-      const canvasRect = graphCanvas.getBoundingClientRect();
       const centerEl = graphCanvas.querySelector('[data-node-id="person"]');
       if (!centerEl) return;
 
@@ -183,30 +200,74 @@
         });
       });
 
-      svg.innerHTML = edges
-        .map((edge) => {
-          const elA = graphCanvas.querySelector(`[data-node-id="${edge.a}"]`);
-          const elB = graphCanvas.querySelector(`[data-node-id="${edge.b}"]`);
-          if (!elA || !elB) return "";
-          const rA = elA.getBoundingClientRect();
-          const rB = elB.getBoundingClientRect();
-          const x1 = rA.left - canvasRect.left + rA.width / 2;
-          const y1 = rA.top - canvasRect.top + rA.height / 2;
-          const x2 = rB.left - canvasRect.left + rB.width / 2;
-          const y2 = rB.top - canvasRect.top + rB.height / 2;
-          const cx = (x1 + x2) / 2;
-          return `<path class="graph-edge" data-edge="${edge.pair}" d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" />`;
-        })
-        .join("");
+      const pathsHtml = [];
+      const pulsesHtml = [];
+
+      edges.forEach((edge, idx) => {
+        const elA = graphCanvas.querySelector(`[data-node-id="${edge.a}"]`);
+        const elB = graphCanvas.querySelector(`[data-node-id="${edge.b}"]`);
+        if (!elA || !elB) return;
+
+        const bA = getLocalBox(elA);
+        const bB = getLocalBox(elB);
+        const cxA = bA.x + bA.w / 2;
+        const cyA = bA.y + bA.h / 2;
+        const cxB = bB.x + bB.w / 2;
+        const cyB = bB.y + bB.h / 2;
+
+        let d = "";
+        if (Math.abs(cxA - cxB) < 40) {
+          // Same column: connect bottom-to-top with gentle outer arc
+          const topBox = cyA < cyB ? bA : bB;
+          const botBox = cyA < cyB ? bB : bA;
+          const x = topBox.x + topBox.w / 2;
+          const y1 = topBox.y + topBox.h;
+          const y2 = botBox.y;
+          d = `M ${x} ${y1} L ${x} ${y2}`;
+        } else {
+          // Horizontal / diagonal: connect inner facing edges cleanly
+          const leftBox = cxA < cxB ? bA : bB;
+          const rightBox = cxA < cxB ? bB : bA;
+          const x1 = leftBox.x + leftBox.w;
+          const y1 = leftBox.y + leftBox.h / 2;
+          const x2 = rightBox.x;
+          const y2 = rightBox.y + rightBox.h / 2;
+          const midX = (x1 + x2) / 2;
+          d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+        }
+
+        pathsHtml.push(`<path class="graph-edge" data-edge="${edge.pair}" data-path-idx="${idx}" d="${d}" />`);
+        pulsesHtml.push(`<circle class="graph-pulse" data-edge="${edge.pair}" data-pulse-idx="${idx}" r="3.4" cx="0" cy="0" />`);
+      });
+
+      svg.innerHTML = pathsHtml.join("") + pulsesHtml.join("");
+
+      pulseTracks = Array.from(svg.querySelectorAll(".graph-edge")).map((pathEl, idx) => {
+        const pulseEl = svg.querySelector(`[data-pulse-idx="${idx}"]`);
+        return {
+          pathEl,
+          pulseEl,
+          length: pathEl.getTotalLength(),
+          offset: (idx * 0.27) % 1,
+          speed: 0.16 + (idx % 3) * 0.04
+        };
+      });
     };
 
     drawEdges();
+    requestAnimationFrame(drawEdges);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawEdges);
+    }
     window.addEventListener("resize", drawEdges);
 
+    // Hover cross-highlighting
     const nodes = graphCanvas.querySelectorAll("[data-node-id]");
+    let activeNodeId = null;
     nodes.forEach((node) => {
       node.addEventListener("mouseenter", () => {
         const id = node.dataset.nodeId;
+        activeNodeId = id;
         const linked = new Set((node.dataset.links || "").split(",").filter(Boolean));
         linked.add(id);
         nodes.forEach((other) => {
@@ -214,19 +275,130 @@
           other.classList.toggle("is-linked", linked.has(oid));
           other.classList.toggle("is-dim", !linked.has(oid));
         });
-        svg.querySelectorAll(".graph-edge").forEach((edgeEl) => {
-          const parts = (edgeEl.dataset.edge || "").split("--");
+        svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => {
+          const parts = (el.dataset.edge || "").split("--");
           const active = parts.includes(id);
-          edgeEl.classList.toggle("is-active", active);
-          edgeEl.classList.toggle("is-dim", !active);
+          el.classList.toggle("is-active", active);
+          el.classList.toggle("is-dim", !active);
         });
       });
 
       node.addEventListener("mouseleave", () => {
+        activeNodeId = null;
         nodes.forEach((other) => other.classList.remove("is-linked", "is-dim"));
-        svg.querySelectorAll(".graph-edge").forEach((edgeEl) => edgeEl.classList.remove("is-active", "is-dim"));
+        svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => el.classList.remove("is-active", "is-dim"));
       });
     });
+
+    // Live 3D Particle Field + 3D Tilt + Animated Signal Pulses
+    const ctx = bgCanvas ? bgCanvas.getContext("2d") : null;
+    const pts = Array.from({ length: 42 }, (_, i) => ({
+      x: (Math.sin(i * 12.9898) * 43758.5453) % 1,
+      y: (Math.sin(i * 78.233) * 19341.231) % 1,
+      z: (i / 42) * 2 - 1,
+      vx: ((i % 5) - 2) * 0.00035,
+      vy: (((i + 2) % 5) - 2) * 0.00035,
+      vz: ((i % 3) - 1) * 0.0012
+    })).map((p) => ({ ...p, x: Math.abs(p.x), y: Math.abs(p.y) }));
+
+    let targetRx = 0;
+    let targetRy = 0;
+    let curRx = 0;
+    let curRy = 0;
+    let isPointerInside = false;
+
+    if (graphStage) {
+      graphStage.addEventListener("mousemove", (e) => {
+        if (window.innerWidth < 960) return;
+        isPointerInside = true;
+        const rect = graphStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetRy = nx * 8;
+        targetRx = -ny * 6;
+      });
+      graphStage.addEventListener("mouseleave", () => {
+        isPointerInside = false;
+      });
+    }
+
+    let lastTime = performance.now();
+    const animateGraph = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const t = now * 0.001;
+
+      // Gentle live 3D float when idle, cursor-driven 3D tilt when hovering
+      if (!isPointerInside && window.innerWidth >= 960) {
+        targetRx = Math.sin(t * 0.7) * 2.2;
+        targetRy = Math.cos(t * 0.55) * 3.0;
+      }
+      if (window.innerWidth < 960) {
+        targetRx = 0;
+        targetRy = 0;
+      }
+
+      curRx += (targetRx - curRx) * 0.08;
+      curRy += (targetRy - curRy) * 0.08;
+      graphCanvas.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+
+      // Animate signal pulses along SVG edges
+      pulseTracks.forEach((track) => {
+        if (!track.pulseEl || !track.length) return;
+        const boost = activeNodeId && (track.pathEl.dataset.edge || "").split("--").includes(activeNodeId) ? 1.8 : 1;
+        track.offset = (track.offset + dt * track.speed * boost) % 1;
+        const pt = track.pathEl.getPointAtLength(track.offset * track.length);
+        track.pulseEl.setAttribute("cx", pt.x.toFixed(1));
+        track.pulseEl.setAttribute("cy", pt.y.toFixed(1));
+      });
+
+      // Animate 3D background neural lattice
+      if (ctx && bgCanvas) {
+        const w = (bgCanvas.width = graphCanvas.clientWidth);
+        const h = (bgCanvas.height = graphCanvas.clientHeight);
+        ctx.clearRect(0, 0, w, h);
+
+        const projected = pts.map((p) => {
+          p.x = (p.x + p.vx + 1) % 1;
+          p.y = (p.y + p.vy + 1) % 1;
+          p.z += p.vz;
+          if (p.z > 1 || p.z < -1) p.vz *= -1;
+          const depth = 1 / (1.8 - p.z * 0.55);
+          const px = (p.x - 0.5) * w * depth + w / 2 + curRy * 3.5 * p.z;
+          const py = (p.y - 0.5) * h * depth + h / 2 - curRx * 3.5 * p.z;
+          return { x: px, y: py, depth, z: p.z };
+        });
+
+        for (let i = 0; i < projected.length; i++) {
+          for (let j = i + 1; j < projected.length; j++) {
+            const dx = projected[i].x - projected[j].x;
+            const dy = projected[i].y - projected[j].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 145) {
+              const alpha = (1 - dist / 145) * 0.16;
+              ctx.strokeStyle = `rgba(69, 92, 233, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(projected[i].x, projected[i].y);
+              ctx.lineTo(projected[j].x, projected[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        projected.forEach((p, idx) => {
+          const r = 1.6 + p.depth * 1.4;
+          ctx.fillStyle = idx % 4 === 0 ? "rgba(197, 150, 43, 0.45)" : "rgba(69, 92, 233, 0.35)";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      requestAnimationFrame(animateGraph);
+    };
+
+    requestAnimationFrame(animateGraph);
   }
 
   /* ------------------------------------------------------------------------

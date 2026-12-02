@@ -611,14 +611,14 @@ button {
 }
 
 /* ==========================================================================
-   Interactive ML Knowledge Graph Section (Unique Element)
+   Interactive 3D Live Knowledge Graph (Lightweight Airy Aesthetic)
    ========================================================================== */
 
 .graph-section {
-  background: #0c0d11;
-  color: #f0f1f6;
+  background: linear-gradient(180deg, #f7f7fb 0%, #ffffff 100%);
+  color: #121119;
   padding-block: clamp(3.5rem, 8vh, 6rem);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .graph-header {
@@ -630,30 +630,67 @@ button {
   flex-wrap: wrap;
 }
 
+.graph-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid rgba(69, 92, 233, 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #334bd3;
+  margin-bottom: 0.65rem;
+}
+
 .graph-header h2 {
   font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-  font-weight: 450;
+  font-weight: 500;
   letter-spacing: -0.025em;
+  color: #121119;
 }
 
 .graph-hint {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
-  color: rgba(240, 241, 246, 0.6);
+  font-size: 0.78rem;
+  color: #575668;
+}
+
+.graph-stage {
+  perspective: 1400px;
 }
 
 .graph-canvas {
   position: relative;
-  background: radial-gradient(circle at 50% 45%, rgba(69, 92, 233, 0.12), transparent 62%), #111218;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
-  padding: 2rem;
-  min-height: 460px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(69, 92, 233, 0.1), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(201, 161, 74, 0.12), transparent 48%),
+    radial-gradient(rgba(69, 92, 233, 0.13) 1px, transparent 1px),
+    linear-gradient(135deg, #f5f7fe 0%, #eef2ff 50%, #f9f8fc 100%);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+  border: 1px solid rgba(69, 92, 233, 0.16);
+  border-radius: 22px;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: clamp(1.25rem, 2.8vw, 2.5rem);
   align-items: center;
-  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(69, 92, 233, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.graph-bg-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateZ(-10px);
 }
 
 .graph-svg {
@@ -662,83 +699,123 @@ button {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  transform: translateZ(6px);
 }
 
 .graph-edge {
   fill: none;
-  stroke: rgba(143, 182, 255, 0.24);
-  stroke-width: 1.5;
+  stroke: rgba(69, 92, 233, 0.24);
+  stroke-width: 1.75;
+  stroke-linecap: round;
   transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
 }
 
 .graph-edge.is-active {
-  stroke: var(--color-gold);
-  stroke-width: 2.2;
+  stroke: #455ce9;
+  stroke-width: 2.6;
 }
 
 .graph-edge.is-dim {
-  opacity: 0.18;
+  opacity: 0.16;
+}
+
+.graph-pulse {
+  fill: #455ce9;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 4px rgba(69, 92, 233, 0.55));
+  transition: opacity 0.25s ease, fill 0.25s ease;
+}
+
+.graph-pulse.is-active {
+  fill: #c5962b;
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(197, 150, 43, 0.8));
+}
+
+.graph-pulse.is-dim {
+  opacity: 0.12;
 }
 
 .graph-col {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.35rem;
   position: relative;
   z-index: 2;
+  transform-style: preserve-3d;
 }
 
 .schema-node {
   display: block;
-  background: rgba(22, 24, 32, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(28, 29, 32, 0.1);
+  border-radius: 14px;
   overflow: hidden;
-  transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 28px rgba(18, 17, 25, 0.05);
+  transform: translateZ(20px);
+  transition: border-color 0.25s ease, transform 0.35s var(--ease-expo), opacity 0.25s ease, box-shadow 0.35s var(--ease-expo);
 }
 
 .schema-node:hover,
 .schema-node.is-linked {
-  border-color: rgba(201, 161, 74, 0.75);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border-color: rgba(69, 92, 233, 0.65);
+  transform: translateZ(44px) translateY(-4px);
+  box-shadow: 0 22px 44px rgba(69, 92, 233, 0.14);
 }
 
 .schema-node.is-dim {
-  opacity: 0.38;
+  opacity: 0.42;
+  transform: translateZ(8px);
 }
 
 .schema-node-center {
-  border-color: rgba(69, 92, 233, 0.55);
-  box-shadow: 0 0 0 1px rgba(69, 92, 233, 0.25);
+  border-color: rgba(69, 92, 233, 0.35);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 42px rgba(69, 92, 233, 0.12);
+  transform: translateZ(36px);
+}
+
+.schema-node-center:hover,
+.schema-node-center.is-linked {
+  transform: translateZ(56px) translateY(-4px);
 }
 
 .schema-node-head {
-  padding: 0.55rem 0.9rem;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.6rem 0.95rem;
+  background: linear-gradient(90deg, rgba(69, 92, 233, 0.07), rgba(197, 150, 43, 0.05));
+  border-bottom: 1px solid rgba(28, 29, 32, 0.07);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.82rem;
   font-weight: 600;
+  color: #121119;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
+.schema-node-center .schema-node-head {
+  background: linear-gradient(90deg, rgba(69, 92, 233, 0.14), rgba(99, 102, 241, 0.08));
+  color: #283db8;
+}
+
 .schema-node-body {
-  padding: 0.7rem 0.9rem;
+  padding: 0.75rem 0.95rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
 }
 
 .schema-row {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  color: rgba(240, 241, 246, 0.75);
+  color: #575668;
 }
 
 .schema-key {
@@ -748,15 +825,16 @@ button {
 }
 
 .schema-key .dot-pk {
-  color: var(--color-gold);
+  color: #b8861e;
 }
 
 .schema-key .dot-fk {
-  color: #6ea8fe;
+  color: #455ce9;
 }
 
 .schema-val {
-  color: rgba(240, 241, 246, 0.95);
+  color: #121119;
+  font-weight: 500;
   text-align: right;
 }
 
