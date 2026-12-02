@@ -129,7 +129,8 @@
     const nodeMap = new Map(data.knowledgeGraph.nodes.map((n) => [n.id, n]));
 
     const renderNode = (node, isCenter) => {
-      const targetHref = node.target ? `${base}/${node.target}` : "#";
+      const targetRel = node.target || "about/";
+      const targetHref = `${base}/${targetRel}`;
       const rows = (node.fields || [])
         .map((f) => {
           const icon =
@@ -145,9 +146,11 @@
         .join("");
       const cls = isCenter ? "schema-node schema-node-center" : "schema-node";
       return `
-        <a href="${targetHref}" class="${cls}" data-node-id="${escapeHtml(
+        <a href="${escapeHtml(targetHref)}" class="${cls}" data-node-id="${escapeHtml(
         node.id
-      )}" data-links="${escapeHtml((node.linksTo || []).join(","))}">
+      )}" data-node-title="${escapeHtml(node.title)}" data-cpp-type="${escapeHtml(
+        node.cppType || "Section"
+      )}" data-target-route="${escapeHtml(targetRel)}" data-links="${escapeHtml((node.linksTo || []).join(","))}">
           <div class="schema-node-head"><span>${escapeHtml(node.title)}</span><span>↗</span></div>
           <div class="schema-node-body">${rows}</div>
         </a>
@@ -156,7 +159,7 @@
 
     const leftHtml = leftIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n, false)).join("");
     const centerHtml = renderNode(
-      { ...data.knowledgeGraph.center, target: "about/", linksTo: data.knowledgeGraph.nodes.map((n) => n.id) },
+      { ...data.knowledgeGraph.center, linksTo: data.knowledgeGraph.nodes.map((n) => n.id) },
       true
     );
     const rightHtml = rightIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n, false)).join("");
@@ -311,6 +314,71 @@
       svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => el.classList.remove("is-active", "is-dim"));
     };
 
+    let isNavigatingCpp = false;
+    const runCppTransition = (node) => {
+      if (isNavigatingCpp) return;
+      isNavigatingCpp = true;
+
+      const href = node.getAttribute("href") || "./";
+      const nodeTitle = node.dataset.nodeTitle || "section";
+      const cppType = node.dataset.cppType || "Section";
+      const routeLabel = node.dataset.targetRoute || href;
+
+      const existing = document.getElementById("cppTransitionOverlay");
+      if (existing) existing.remove();
+
+      const overlay = document.createElement("div");
+      overlay.id = "cppTransitionOverlay";
+      overlay.className = "cpp-transition-overlay";
+      overlay.innerHTML = `
+        <div class="cpp-terminal" role="dialog" aria-label="Navigating via C++ route">
+          <div class="cpp-terminal-bar">
+            <div class="cpp-dots"><span></span><span></span><span></span></div>
+            <span>route_${escapeHtml(nodeTitle)}.cpp — C++20</span>
+            <span>g++ -O3</span>
+          </div>
+          <div class="cpp-code-body">
+            <div class="cpp-line"><span class="cpp-kw">#include</span> <span class="cpp-inc">&lt;mesbah/portfolio.hpp&gt;</span></div>
+            <div class="cpp-line"><span class="cpp-kw">auto</span> target = <span class="cpp-fn">graph::select</span>&lt;<span class="cpp-type">${escapeHtml(cppType)}</span>&gt;(<span class="cpp-str">"${escapeHtml(nodeTitle)}"</span>);</div>
+            <div class="cpp-line">std::cout &lt;&lt; <span class="cpp-str">"Jumping -&gt; ${escapeHtml(routeLabel)}"</span> &lt;&lt; std::endl;</div>
+            <div class="cpp-line"><span class="cpp-kw">return</span> target.<span class="cpp-fn">navigate</span>(); <span class="cpp-cm">// 0.08ms [OK]</span></div>
+          </div>
+          <div class="cpp-progress-wrap">
+            <div class="cpp-progress-meta">
+              <span id="cppExecStatus">Compiling route...</span>
+              <span>exit 0</span>
+            </div>
+            <div class="cpp-progress-track"><div class="cpp-progress-fill"></div></div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+
+      requestAnimationFrame(() => {
+        overlay.classList.add("is-active");
+      });
+
+      const lines = overlay.querySelectorAll(".cpp-line");
+      lines.forEach((line, i) => {
+        setTimeout(() => line.classList.add("is-shown"), 65 + i * 135);
+      });
+
+      const statusEl = overlay.querySelector("#cppExecStatus");
+      setTimeout(() => {
+        if (statusEl) statusEl.textContent = `Executed -> ${routeLabel} [OK]`;
+      }, 540);
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 820);
+    };
+
+    window.addEventListener("pageshow", () => {
+      isNavigatingCpp = false;
+      const existing = document.getElementById("cppTransitionOverlay");
+      if (existing) existing.remove();
+    });
+
     nodes.forEach((node) => {
       node.addEventListener("mouseenter", () => {
         if (Date.now() - lastTouchTs < 600) return;
@@ -323,14 +391,15 @@
       });
 
       node.addEventListener("click", (e) => {
+        e.preventDefault();
         const isTouchMode =
           Date.now() - lastTouchTs < 1000 || window.matchMedia("(hover: none), (pointer: coarse)").matches;
-        if (!isTouchMode) return;
         const id = node.dataset.nodeId;
-        if (activeNodeId !== id) {
-          e.preventDefault();
+        if (isTouchMode && activeNodeId !== id) {
           highlightNode(node);
+          return;
         }
+        runCppTransition(node);
       });
     });
 
@@ -693,6 +762,50 @@
       )
       .join("");
   }
+
+  const eduCard = document.getElementById("aboutEducationCard");
+  if (eduCard && data.education) {
+    eduCard.innerHTML = `
+      <div>
+        <h4>${escapeHtml(data.education.degree)}</h4>
+        <p class="work-row-meta" style="margin-top:0.4rem;">${escapeHtml(data.education.university)}</p>
+        <p class="work-row-meta" style="margin-top:0.25rem;">Department: ${escapeHtml(data.education.department)}</p>
+      </div>
+      <div class="education-meta-pills">
+        <span class="edu-pill">${escapeHtml(data.education.shortUniversity)}</span>
+        <span class="edu-pill">${escapeHtml(data.education.status)}</span>
+        <span class="edu-pill">${escapeHtml(data.education.location)}</span>
+      </div>
+    `;
+  }
+
+  const skillsGrid = document.getElementById("aboutSkillsGrid");
+  if (skillsGrid && data.aboutPage && Array.isArray(data.aboutPage.skills)) {
+    skillsGrid.innerHTML = data.aboutPage.skills
+      .map(
+        (group) => `
+      <div class="skill-card">
+        <h4>${escapeHtml(group.category)}</h4>
+        <div class="skill-tags">
+          ${(group.items || []).map((t) => `<span class="skill-tag">${escapeHtml(t)}</span>`).join("")}
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  // Highlight arrived anchor section cleanly (#education, #research, #skills, #experience, #profile)
+  const focusHashSection = () => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.classList.add("section-cpp-focus");
+    setTimeout(() => target.classList.remove("section-cpp-focus"), 1900);
+  };
+  focusHashSection();
+  window.addEventListener("hashchange", focusHashSection);
 
   /* ------------------------------------------------------------------------
      6. Contact Page Dynamic Population

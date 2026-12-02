@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.jpg?v=13"
+    avatarImage: "assets/img/mesbah.jpg?v=14"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -74,10 +74,24 @@ window.PORTFOLIO_DATA = {
     experience: [
       {
         period: "Present",
-        role: "B.Sc. in Computer Science and Engineering (CSE)",
+        role: "Undergraduate Researcher & CSE Student",
         organization: "American International University-Bangladesh (AIUB)",
         details:
-          "Focus areas: Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks."
+          "Final-year Computer Science and Engineering (CSE) student exploring AI, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks."
+      }
+    ],
+    skills: [
+      {
+        category: "AI & Machine Learning",
+        items: ["Machine Learning", "Deep Learning", "Computer Vision", "Federated Learning", "Graph Neural Networks"]
+      },
+      {
+        category: "Programming & Core",
+        items: ["C++", "Python", "Java", "JavaScript", "Object-Oriented Programming", "Data Structures & Algorithms"]
+      },
+      {
+        category: "Databases & Tools",
+        items: ["SQL", "MySQL", "Git & GitHub", "HTML / CSS", "LaTeX / Research Writing"]
       }
     ]
   },
@@ -97,6 +111,8 @@ window.PORTFOLIO_DATA = {
     center: {
       id: "person",
       title: "mesbah_bhuiyan",
+      target: "about/#profile",
+      cppType: "Profile",
       pk: "id",
       fields: [
         { key: "name", val: "Mesbah Uddin Bhuiyan" },
@@ -109,7 +125,8 @@ window.PORTFOLIO_DATA = {
       {
         id: "education",
         title: "education",
-        target: "about/",
+        target: "about/#education",
+        cppType: "Education",
         fields: [
           { key: "univ", val: "AIUB", kind: "pk" },
           { key: "dept", val: "CSE", kind: "fk" },
@@ -120,7 +137,8 @@ window.PORTFOLIO_DATA = {
       {
         id: "research",
         title: "research_interests",
-        target: "about/",
+        target: "about/#research",
+        cppType: "Research",
         fields: [
           { key: "core", val: "AI / ML / DL", kind: "pk" },
           { key: "vision", val: "Computer Vision" },
@@ -133,6 +151,7 @@ window.PORTFOLIO_DATA = {
         id: "projects",
         title: "projects",
         target: "work/",
+        cppType: "Projects",
         fields: [
           { key: "id", val: "work[]", kind: "pk" },
           { key: "domain", val: "ML & Web" },
@@ -143,7 +162,8 @@ window.PORTFOLIO_DATA = {
       {
         id: "skills",
         title: "skills",
-        target: "about/",
+        target: "about/#skills",
+        cppType: "SkillSet",
         fields: [
           { key: "focus", val: "AI & Engineering", kind: "pk" },
           { key: "used_in", val: "research[]", kind: "fk" }
@@ -153,7 +173,8 @@ window.PORTFOLIO_DATA = {
       {
         id: "experience",
         title: "experience",
-        target: "about/",
+        target: "about/#experience",
+        cppType: "Experience",
         fields: [
           { key: "org", val: "AIUB", kind: "fk" },
           { key: "role", val: "Research & Dev" }
@@ -164,6 +185,7 @@ window.PORTFOLIO_DATA = {
         id: "contact",
         title: "contact",
         target: "contact/",
+        cppType: "Contact",
         fields: [
           { key: "github", val: "@mesbah74", kind: "pk" },
           { key: "loc", val: "Dhaka, BD" }
