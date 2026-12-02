@@ -230,30 +230,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Theme Toggle (Light / Dark)
-     ------------------------------------------------------------------------ */
-  const savedTheme = localStorage.getItem("portfolio_theme") || "light";
-  document.documentElement.setAttribute("data-theme", savedTheme);
-
-  const updateThemeButtons = (theme) => {
-    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-      btn.textContent = theme === "dark" ? "☀ Light" : "☾ Dark";
-    });
-  };
-  updateThemeButtons(savedTheme);
-
-  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") || "light";
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("portfolio_theme", next);
-      updateThemeButtons(next);
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     4. Home Recent Work & /work Page Filtering + List/Grid Toggle
+     3. Home Recent Work & /work Page Filtering + List/Grid Toggle
      ------------------------------------------------------------------------ */
   const floatingPreview = document.getElementById("floatingPreview");
   const floatingPreviewVisual = document.getElementById("floatingPreviewVisual");
