@@ -976,11 +976,17 @@
   document.querySelectorAll("#drawerSectionLinks a").forEach((a) => {
     a.addEventListener("click", () => toggleDrawer(false));
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navDrawer && navDrawer.classList.contains("is-open")) {
+      toggleDrawer(false);
+    }
+  });
 
   /* ------------------------------------------------------------------------
      7b. Live Top Section Tracker (Scroll Spy)
      ------------------------------------------------------------------------ */
   const trackerPills = Array.from(document.querySelectorAll("[data-track-section]"));
+  const drawerNavLinks = Array.from(document.querySelectorAll("[data-drawer-section]"));
   const trackerScrollBox = document.getElementById("trackerPillsScroll");
   const activeSectionLabel = document.getElementById("activeSectionLabel");
   const trackSections = Array.from(document.querySelectorAll(".trackable-section"));
@@ -1002,6 +1008,9 @@
             trackerScrollBox.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
           }
         }
+      });
+      drawerNavLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.drawerSection === id);
       });
       if (activeSectionLabel) activeSectionLabel.textContent = labelText;
     };
