@@ -238,7 +238,7 @@ body.is-preloading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: clamp(0.65rem, 1.4vw, 1.25rem);
   padding-block: 0.85rem;
 }
 
@@ -249,7 +249,8 @@ body.is-preloading {
 .tracker-pills-scroll {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.18rem;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -264,9 +265,9 @@ body.is-preloading {
 }
 
 .tracker-pill {
-  padding: 0.38rem 0.78rem;
+  padding: 0.34rem 0.64rem;
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+  font-size: 0.77rem;
   font-weight: 500;
   color: #575668;
   white-space: nowrap;
