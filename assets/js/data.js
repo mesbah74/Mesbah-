@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.jpg?v=25"
+    avatarImage: "assets/img/mesbah.jpg?v=26"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
