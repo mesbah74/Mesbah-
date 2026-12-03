@@ -2352,6 +2352,10 @@ body[data-page="home"] .hamburger-btn {
   gap: 1.35rem;
 }
 
+.papers-grid .paper-card:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .paper-card {
   --stage-accent: #455ce9;
   --stage-soft: rgba(69, 92, 233, 0.1);
@@ -3430,7 +3434,8 @@ body[data-page="home"] .hamburger-btn {
     grid-template-columns: 1fr;
   }
   .skill-card-wide,
-  .skill-card-full {
+  .skill-card-full,
+  .papers-grid .paper-card:first-child:nth-last-child(odd) {
     grid-column: auto;
   }
   .education-meta-pills {

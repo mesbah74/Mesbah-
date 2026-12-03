@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=53"
+    avatarImage: "assets/img/mesbah.png?v=54"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -123,6 +123,14 @@ window.PORTFOLIO_DATA = {
           "SevFusion: A Cross-Validated Attention-Based Multi-Task Network for Lemon Leaf Disease Classification and Severity Estimation",
         authors:
           "Mesbah Uddin Bhuiyan (3rd Author) · 29th International Conference on Computer and Information Technology"
+      },
+      {
+        venue: "IEEE CS BD Symposium 2026",
+        kind: "Conference paper · 4th Author",
+        status: "Accepted",
+        title: "TrustLens: A Diagnosis Pipeline That Knows When to Ask for Help",
+        authors:
+          "Mesbah Uddin Bhuiyan (4th Author) · Track: AI, Machine Learning, and Data Analytics · IEEE Computer Society Bangladesh Chapter Symposium 2026"
       }
     ],
     experience: [
