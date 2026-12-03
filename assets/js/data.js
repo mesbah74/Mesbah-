@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.jpg?v=24"
+    avatarImage: "assets/img/mesbah.jpg?v=25"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -138,7 +138,7 @@ window.PORTFOLIO_DATA = {
     center: {
       id: "person",
       title: "mesbah_bhuiyan",
-      target: "#profile",
+      target: "#top",
       cppType: "Profile",
       pk: "id",
       fields: [
