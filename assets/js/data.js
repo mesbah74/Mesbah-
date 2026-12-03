@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=47"
+    avatarImage: "assets/img/mesbah.png?v=48"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -84,6 +84,32 @@ window.PORTFOLIO_DATA = {
         title: "Software & Web Engineering",
         description:
           "Building clean, interactive web interfaces and reproducible ML pipelines from prototype to deployment."
+      }
+    ],
+    publications: [
+      {
+        venue: "ICCTASS 2025",
+        kind: "Research paper",
+        status: "Published",
+        title:
+          "Predicting Sustainable Media Innovation Adoption: Multi-Model Analysis of AI Diffusion in Emerging Markets",
+        authors: "Mesbah Uddin Bhuiyan · Best Poster Award · AIUB Student Research",
+        link: "https://www.aiub.edu/Files/student-research/Predicting_Sustainable_Media_Innovation_Adoption_Multi-Model_Analysis_of_AI_Diffusion_in_Emerging_Ma.html",
+        linkLabel: "Read Research Feature"
+      },
+      {
+        venue: "Conference / Journal · Updating",
+        kind: "Conference paper",
+        status: "Submitted",
+        title: "Upcoming Research Paper — Title & Conference Details Updating",
+        authors: "Mesbah Uddin Bhuiyan · Share title, venue & status to update"
+      },
+      {
+        venue: "Research Manuscript · Updating",
+        kind: "Journal / Conference",
+        status: "Drafting",
+        title: "Upcoming Research Manuscript — Title & Venue Updating",
+        authors: "Mesbah Uddin Bhuiyan · Share title, venue & status to update"
       }
     ],
     experience: [

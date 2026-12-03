@@ -823,6 +823,67 @@
       .join("");
   }
 
+  const papersGrid = document.getElementById("researchPapersGrid");
+  if (papersGrid && data.aboutPage && Array.isArray(data.aboutPage.publications)) {
+    const STAGES = ["Drafting", "Submitted", "Accepted", "Published"];
+    const flaskIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.2l-4.9 8.5A2 2 0 0 0 6.8 20h10.4a2 2 0 0 0 1.7-3.3L14 8.2V3"/><path d="M7.5 14.5h9"/></svg>`;
+
+    papersGrid.innerHTML = data.aboutPage.publications
+      .map((paper) => {
+        const rawStatus = (paper.status || "Drafting").trim();
+        const norm = rawStatus.toLowerCase();
+        const stageIdx = Math.max(
+          0,
+          STAGES.findIndex((st) => st.toLowerCase() === norm)
+        );
+        const stageClass = `stage-${STAGES[stageIdx].toLowerCase()}`;
+
+        const barsHtml = STAGES.map((st, idx) => {
+          const stateCls = idx < stageIdx ? "is-done" : idx === stageIdx ? "is-current" : "";
+          return `
+            <div class="paper-step ${stateCls}">
+              <span class="paper-step-bar"></span>
+              <span class="paper-step-label">${escapeHtml(st)}</span>
+            </div>`;
+        }).join("");
+
+        return `
+      <article class="paper-card ${stageClass}">
+        <div class="paper-card-top">
+          <span class="paper-icon-ring" aria-hidden="true">${flaskIcon}</span>
+          <div class="paper-venue-wrap">
+            <h4 class="paper-venue">${escapeHtml(paper.venue || "Upcoming Venue")}</h4>
+            <p class="paper-meta-line">
+              <span>${escapeHtml(paper.kind || "Research paper")}</span>
+              <span class="paper-meta-dot" aria-hidden="true">·</span>
+              <span class="paper-status-text">${escapeHtml(rawStatus)}</span>
+            </p>
+          </div>
+        </div>
+
+        <h5 class="paper-title">${escapeHtml(paper.title)}</h5>
+
+        <div class="paper-stepper" role="progressbar" aria-label="Publication status: ${escapeHtml(
+          rawStatus
+        )}" aria-valuemin="1" aria-valuemax="4" aria-valuenow="${stageIdx + 1}">
+          ${barsHtml}
+        </div>
+
+        <div class="paper-card-foot">
+          ${paper.authors ? `<p class="paper-authors">${escapeHtml(paper.authors)}</p>` : ""}
+          ${
+            paper.link
+              ? `<a href="${escapeHtml(paper.link)}" target="_blank" rel="noopener noreferrer" class="paper-link-chip">${escapeHtml(
+                  paper.linkLabel || "View Paper"
+                )} <span aria-hidden="true">↗</span></a>`
+              : ""
+          }
+        </div>
+      </article>`;
+      })
+      .join("");
+  }
+
   const expList = document.getElementById("aboutExperienceList");
   if (expList && data.aboutPage) {
     expList.innerHTML = data.aboutPage.experience
