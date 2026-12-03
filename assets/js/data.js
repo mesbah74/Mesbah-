@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=50"
+    avatarImage: "assets/img/mesbah.png?v=51"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -98,11 +98,14 @@ window.PORTFOLIO_DATA = {
         linkLabel: "Read Research Feature"
       },
       {
-        venue: "Conference / Journal · Updating",
-        kind: "Conference paper",
-        status: "Submitted",
-        title: "Upcoming Research Paper — Title & Conference Details Updating",
-        authors: "Mesbah Uddin Bhuiyan · Share title, venue & status to update"
+        venue: "29th ICCIT 2026",
+        kind: "Conference paper · 3rd Author",
+        status: "Accepted",
+        title:
+          "SevFusion: A Cross-Validated Attention-Based Multi-Task Network for Lemon Leaf Disease Classification and Severity Estimation",
+        authors: "Mesbah Uddin Bhuiyan (3rd Author) · 29th International Conference on Computer and Information Technology",
+        link: "https://cmt3.research.microsoft.com/ICCITconf2026",
+        linkLabel: "Conference Portal"
       },
       {
         venue: "Research Manuscript · Updating",
