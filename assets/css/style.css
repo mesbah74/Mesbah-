@@ -1948,14 +1948,74 @@ body[data-page="home"] .hamburger-btn {
 }
 
 .education-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.education-primary-card {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-blue);
   border-radius: 16px;
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 2rem;
   align-items: center;
+}
+
+.education-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.education-sub-card {
+  padding: 1.35rem 1.5rem;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: transform 0.28s var(--ease-expo), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.education-sub-card:hover {
+  border-color: rgba(69, 92, 233, 0.26);
+  box-shadow: 0 12px 30px rgba(69, 92, 233, 0.07);
+  transform: translateY(-2px);
+}
+
+.education-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.edu-level-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(69, 92, 233, 0.1);
+  color: #283db8;
+}
+
+.education-sub-card h5 {
+  font-size: 1.05rem;
+  font-weight: 550;
+  color: #14131d;
+  margin-bottom: 0.35rem;
+}
+
+.edu-pill-subtle {
+  font-size: 0.75rem;
+  padding: 0.28rem 0.7rem;
+  background: #f6f7fc;
 }
 
 .education-meta-pills {
@@ -3119,7 +3179,8 @@ body[data-page="home"] .hamburger-btn {
   .skills-grid,
   .skill-subgroups,
   .activities-grid,
-  .education-detail-card,
+  .education-primary-card,
+  .education-sub-grid,
   .contact-grid,
   .contact-formal-grid,
   .work-tiles {

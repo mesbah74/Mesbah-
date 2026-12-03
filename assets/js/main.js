@@ -842,17 +842,38 @@
 
   const eduCard = document.getElementById("aboutEducationCard");
   if (eduCard && data.education) {
+    const schoolCardsHtml = Array.isArray(data.education.schoolHistory)
+      ? `<div class="education-sub-grid">
+          ${data.education.schoolHistory
+            .map(
+              (item) => `
+            <div class="education-sub-card">
+              <div class="education-sub-head">
+                <span class="edu-level-badge">${escapeHtml(item.level)}</span>
+                <span class="edu-pill edu-pill-subtle">Group: ${escapeHtml(item.group)}</span>
+              </div>
+              <h5>${escapeHtml(item.degree)}</h5>
+              <p class="work-row-meta">${escapeHtml(item.institution)}</p>
+            </div>`
+            )
+            .join("")}
+        </div>`
+      : "";
+
     eduCard.innerHTML = `
-      <div>
-        <h4>${escapeHtml(data.education.degree)}</h4>
-        <p class="work-row-meta" style="margin-top:0.4rem;">${escapeHtml(data.education.university)}</p>
-        <p class="work-row-meta" style="margin-top:0.25rem;">Department: ${escapeHtml(data.education.department)}</p>
+      <div class="education-primary-card">
+        <div>
+          <h4>${escapeHtml(data.education.degree)}</h4>
+          <p class="work-row-meta" style="margin-top:0.4rem;">${escapeHtml(data.education.university)}</p>
+          <p class="work-row-meta" style="margin-top:0.25rem;">Department: ${escapeHtml(data.education.department)}</p>
+        </div>
+        <div class="education-meta-pills">
+          <span class="edu-pill">${escapeHtml(data.education.shortUniversity)}</span>
+          <span class="edu-pill">${escapeHtml(data.education.status)}</span>
+          <span class="edu-pill">${escapeHtml(data.education.location)}</span>
+        </div>
       </div>
-      <div class="education-meta-pills">
-        <span class="edu-pill">${escapeHtml(data.education.shortUniversity)}</span>
-        <span class="edu-pill">${escapeHtml(data.education.status)}</span>
-        <span class="edu-pill">${escapeHtml(data.education.location)}</span>
-      </div>
+      ${schoolCardsHtml}
     `;
   }
 

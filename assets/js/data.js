@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=46"
+    avatarImage: "assets/img/mesbah.png?v=47"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -25,7 +25,21 @@ window.PORTFOLIO_DATA = {
     degree: "B.Sc. in Computer Science and Engineering (CSE)",
     department: "Computer Science and Engineering (CSE)",
     location: "Dhaka, Bangladesh",
-    status: "Final-Year Undergraduate"
+    status: "Final-Year Undergraduate",
+    schoolHistory: [
+      {
+        level: "HSC",
+        degree: "Higher Secondary Certificate (HSC)",
+        institution: "Government Laboratory High School and College, Dhaka",
+        group: "Science"
+      },
+      {
+        level: "SSC",
+        degree: "Secondary School Certificate (SSC)",
+        institution: "Feni Government Pilot High School",
+        group: "Science"
+      }
+    ]
   },
   researchInterests: [
     "Artificial Intelligence",
@@ -244,9 +258,9 @@ window.PORTFOLIO_DATA = {
         target: "#education",
         cppType: "Education",
         fields: [
-          { key: "univ", val: "AIUB", kind: "pk" },
-          { key: "dept", val: "CSE", kind: "fk" },
-          { key: "degree", val: "B.Sc." }
+          { key: "univ", val: "AIUB (B.Sc. CSE)", kind: "pk" },
+          { key: "hsc", val: "Govt. Lab Dhaka", kind: "fk" },
+          { key: "ssc", val: "Feni Govt. Pilot" }
         ],
         linksTo: ["person", "research"]
       },
