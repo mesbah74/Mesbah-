@@ -1100,42 +1100,54 @@
       if (!ctx) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Exact object-fit: cover; object-position: 50% 14% crop math
+      // Exact object-fit: contain; object-position: center bottom layout math
       const iw = heroPortraitImgEl.naturalWidth;
       const ih = heroPortraitImgEl.naturalHeight;
-      const imgRatio = iw / ih;
-      const boxRatio = W / H;
-      let cropW = iw;
-      let cropH = ih;
-      let cropX = 0;
-      let cropY = 0;
-      if (imgRatio > boxRatio) {
-        cropW = ih * boxRatio;
-        cropX = (iw - cropW) * 0.5;
-      } else {
-        cropH = iw / boxRatio;
-        cropY = (ih - cropH) * 0.14;
-      }
+      const fitScale = Math.min(W / iw, H / ih);
+      const drawW = iw * fitScale;
+      const drawH = ih * fitScale;
+      const offX = (W - drawW) * 0.5;
+      const offY = H - drawH;
 
       const COLS = 20;
       const ROWS = 24;
-      const cellW = W / COLS;
-      const cellH = H / ROWS;
+      const cellW = drawW / COLS;
+      const cellH = drawH / ROWS;
       const cubes = [];
+
+      // Sample alpha channel per grid cell so transparent background cubes are skipped
+      let cellAlphaGrid = null;
+      try {
+        const probeCanvas = document.createElement("canvas");
+        probeCanvas.width = COLS;
+        probeCanvas.height = ROWS;
+        const pCtx = probeCanvas.getContext("2d");
+        if (pCtx) {
+          pCtx.drawImage(heroPortraitImgEl, 0, 0, COLS, ROWS);
+          cellAlphaGrid = pCtx.getImageData(0, 0, COLS, ROWS).data;
+        }
+      } catch (_err) {
+        cellAlphaGrid = null;
+      }
 
       for (let c = 0; c < COLS; c++) {
         for (let r = 0; r < ROWS; r++) {
+          if (cellAlphaGrid) {
+            const alphaVal = cellAlphaGrid[(r * COLS + c) * 4 + 3];
+            if (alphaVal < 28) continue;
+          }
+
           const seed = Math.sin((c + 1) * 19.3 + (r + 1) * 47.7) * 43758.5453;
           const rand = seed - Math.floor(seed);
           const seed2 = Math.sin((c + 3) * 11.7 + (r + 5) * 29.1) * 19341.231;
           const rand2 = seed2 - Math.floor(seed2);
 
-          const dx = c * cellW;
-          const dy = r * cellH;
-          const sx = cropX + (c / COLS) * cropW;
-          const sy = cropY + (r / ROWS) * cropH;
-          const sw = cropW / COLS;
-          const sh = cropH / ROWS;
+          const dx = offX + c * cellW;
+          const dy = offY + r * cellH;
+          const sx = (c / COLS) * iw;
+          const sy = (r / ROWS) * ih;
+          const sw = iw / COLS;
+          const sh = ih / ROWS;
 
           // Tiny micro-cubes stream slowly from the right side to form the portrait
           const startX = W * 1.12 + rand * (W * 0.5);

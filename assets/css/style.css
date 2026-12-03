@@ -1059,15 +1059,15 @@ body[data-page="home"] .hamburger-btn {
 .hero-portrait-card::before {
   content: "";
   position: absolute;
-  inset: -12px;
-  border-radius: 28px;
+  inset: 8% 10% 10%;
+  border-radius: 50%;
   background: radial-gradient(
-    circle at 35% 30%,
+    circle at 46% 36%,
     rgba(69, 92, 233, 0.16),
-    rgba(201, 161, 74, 0.12) 55%,
-    transparent 75%
+    rgba(201, 161, 74, 0.11) 52%,
+    transparent 74%
   );
-  filter: blur(20px);
+  filter: blur(34px);
   z-index: -1;
   transform: translateZ(-28px);
   pointer-events: none;
@@ -1075,21 +1075,17 @@ body[data-page="home"] .hamburger-btn {
 
 .hero-portrait-wrap {
   position: relative;
-  aspect-ratio: 4 / 4.6;
-  border-radius: 20px;
-  overflow: hidden;
+  aspect-ratio: 721 / 709;
+  border-radius: 0;
+  overflow: visible;
   background: transparent;
-  box-shadow: 0 24px 60px rgba(18, 17, 25, 0.14);
+  box-shadow: none;
   transform: translateZ(12px);
-  transition: box-shadow 0.4s var(--ease-expo);
 }
 
 .hero-portrait-card:hover .hero-portrait-wrap:not(.is-assembling),
 .hero-portrait-card.is-touching .hero-portrait-wrap:not(.is-assembling) {
-  box-shadow:
-    0 32px 75px rgba(69, 92, 233, 0.2),
-    0 12px 32px rgba(18, 17, 25, 0.12),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+  box-shadow: none;
 }
 
 .hero-portrait-wrap.is-assembling {
@@ -1101,9 +1097,12 @@ body[data-page="home"] .hamburger-btn {
 .hero-portrait-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 14%;
+  object-fit: contain;
+  object-position: center bottom;
   display: block;
+  filter: drop-shadow(0 20px 30px rgba(18, 17, 25, 0.16));
+  -webkit-mask-image: linear-gradient(to bottom, #000000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 88%, transparent 100%);
   transition: transform 0.65s var(--ease-expo), filter 0.45s ease, opacity 0.35s ease;
 }
 
@@ -1129,8 +1128,8 @@ body[data-page="home"] .hamburger-btn {
 
 .hero-portrait-card:hover .hero-portrait-wrap img,
 .hero-portrait-card.is-touching .hero-portrait-wrap img {
-  transform: scale(1.032);
-  filter: contrast(1.03) saturate(1.04);
+  transform: scale(1.032) translateY(-4px);
+  filter: drop-shadow(0 28px 38px rgba(69, 92, 233, 0.22)) contrast(1.03) saturate(1.04);
 }
 
 .cube-replay-btn {
@@ -2632,6 +2631,7 @@ body[data-page="home"] .hamburger-btn {
 }
 
 .contact-aurora-theme .footer-avatar {
+  background: radial-gradient(circle at 35% 25%, #f4f7ff 0%, #dfe7ff 62%, #efe4cc 100%);
   border-color: rgba(69, 92, 233, 0.25);
   box-shadow: 0 10px 26px rgba(69, 92, 233, 0.16);
 }
