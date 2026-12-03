@@ -10,13 +10,14 @@ window.PORTFOLIO_DATA = {
     fullName: "Mesbah Uddin Bhuiyan",
     marqueeText: "Mesbah Uddin Bhuiyan —",
     roleLines: ["Final-Year CSE Student & ML Researcher", "AIUB · Dhaka, Bangladesh"],
+    typedRoles: ["AI", "Machine Learning", "Computer Vision", "Development"],
     locationBadge: "Located in\nBangladesh",
     availability: "Open to Research & Collaboration",
     timezone: "Asia/Dhaka",
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.jpg?v=21"
+    avatarImage: "assets/img/mesbah.jpg?v=22"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",

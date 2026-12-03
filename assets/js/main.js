@@ -1437,4 +1437,51 @@
     };
     requestAnimationFrame(tickGlobalGlow);
   }
+
+  /* ------------------------------------------------------------------------
+     12. Hero Typewriter Role Loop (Type & Erase with Cursor)
+     ------------------------------------------------------------------------ */
+  const heroTypedEl = document.getElementById("heroTypedWord");
+  const typedRoles = (data.brand && Array.isArray(data.brand.typedRoles) && data.brand.typedRoles.length)
+    ? data.brand.typedRoles
+    : ["AI", "Machine Learning", "Computer Vision", "Development"];
+
+  if (heroTypedEl && typedRoles.length) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroTypedEl.textContent = typedRoles.join(" · ");
+    } else {
+      let roleIdx = 0;
+      let charIdx = typedRoles[0].length;
+      let isDeleting = false;
+
+      const stepTypewriter = () => {
+        const currentWord = typedRoles[roleIdx];
+        if (!isDeleting) {
+          if (charIdx < currentWord.length) {
+            charIdx += 1;
+            heroTypedEl.textContent = currentWord.slice(0, charIdx);
+            setTimeout(stepTypewriter, 85);
+          } else {
+            isDeleting = true;
+            setTimeout(stepTypewriter, 1300);
+          }
+        } else {
+          if (charIdx > 0) {
+            charIdx -= 1;
+            heroTypedEl.textContent = currentWord.slice(0, charIdx);
+            setTimeout(stepTypewriter, 45);
+          } else {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % typedRoles.length;
+            setTimeout(stepTypewriter, 260);
+          }
+        }
+      };
+
+      setTimeout(() => {
+        isDeleting = true;
+        stepTypewriter();
+      }, 1500);
+    }
+  }
 })();
