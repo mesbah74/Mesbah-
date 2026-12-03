@@ -726,12 +726,103 @@ body[data-page="home"] .hamburger-btn {
   }
 }
 
+.hero-bio-card {
+  position: relative;
+  max-width: 56ch;
+  padding: 1.15rem 1.3rem;
+  margin-bottom: 1.55rem;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(28, 29, 32, 0.08);
+  border-left: 3px solid var(--color-blue);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(18, 17, 25, 0.035);
+}
+
+.hero-bio-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.hero-handle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(69, 92, 233, 0.08);
+  border: 1px solid rgba(69, 92, 233, 0.18);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #283db8;
+  letter-spacing: 0.01em;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-handle-pill:hover {
+  background: rgba(69, 92, 233, 0.14);
+  border-color: rgba(69, 92, 233, 0.36);
+  transform: translateY(-1px);
+}
+
+.hero-handle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(69, 92, 233, 0.16);
+}
+
 .hero-subtitle {
-  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  font-size: clamp(0.95rem, 1.12vw, 1.06rem);
   line-height: 1.65;
   color: #33323f;
-  max-width: 54ch;
-  margin-bottom: 1.75rem;
+  margin-bottom: 0.92rem;
+}
+
+.hero-subtitle strong {
+  font-weight: 600;
+  color: #121119;
+}
+
+.hero-stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(28, 29, 32, 0.075);
+}
+
+.hero-stack-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 246, 252, 0.95);
+  border: 1px solid rgba(28, 29, 32, 0.085);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #262534;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.hero-stack-chip:hover {
+  background: rgba(69, 92, 233, 0.08);
+  border-color: rgba(69, 92, 233, 0.32);
+  color: #283db8;
+  transform: translateY(-1px);
+}
+
+.hero-stack-sep {
+  color: #9e9daf;
+  font-weight: 600;
+  font-size: 0.85rem;
+  user-select: none;
 }
 
 .cv-download-card {

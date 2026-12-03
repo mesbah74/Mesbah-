@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.jpg?v=27"
+    avatarImage: "assets/img/mesbah.jpg?v=28"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -39,7 +39,7 @@ window.PORTFOLIO_DATA = {
     introLead:
       "Exploring Artificial Intelligence, Machine Learning, Deep Learning, Computer Vision, Federated Learning, and Graph Neural Networks.",
     introBio:
-      "I'm a final-year CSE student at AIUB with a passion for AI, Machine Learning, and Deep Learning. I explore data, build intelligent models, and turn research ideas into practical solutions. This space brings together my research, projects, publications, and experiments—each representing a step in my journey toward building smarter technologies.",
+      "CSE student at American International University-Bangladesh (AIUB), passionate about Artificial Intelligence, Machine Learning, and Deep Learning. Exploring innovative research ideas and building intelligent solutions through data-driven technologies.",
     recentWorkCount: 4
   },
   workPage: {
