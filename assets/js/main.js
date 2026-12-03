@@ -823,12 +823,10 @@
     skillsGrid.innerHTML = data.aboutPage.skills
       .map((group) => {
         if (Array.isArray(group.subgroups)) {
-          const totalTools = group.subgroups.reduce((sum, sub) => sum + (sub.items || []).length, 0);
           return `
       <div class="skill-card skill-card-full">
         <div class="skill-card-head">
           <h4>${escapeHtml(group.category)}</h4>
-          <span class="skill-count-badge">${totalTools} tools</span>
         </div>
         <div class="skill-subgroups">
           ${group.subgroups
@@ -847,13 +845,11 @@
         const cls = ["skill-card"];
         if (group.span === 2) cls.push("skill-card-wide");
         if (group.featured) cls.push("skill-card-featured");
-        const count = (group.items || []).length;
 
         return `
       <div class="${cls.join(" ")}">
         <div class="skill-card-head">
           <h4>${escapeHtml(group.category)}</h4>
-          <span class="skill-count-badge">${count}</span>
         </div>
         <div class="skill-tags">${renderTags(group.items)}</div>
       </div>`;
