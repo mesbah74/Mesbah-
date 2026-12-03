@@ -2651,6 +2651,26 @@ body[data-page="home"] .hamburger-btn {
     max-width: 440px;
     margin-inline: auto;
   }
+}
+
+@media (max-width: 768px) {
+  .hero-split {
+    gap: 1.55rem;
+    padding-bottom: 3rem;
+  }
+  .hero-right {
+    order: -1;
+    max-width: clamp(185px, 52vw, 235px);
+  }
+  .cube-replay-btn {
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: 0.82rem;
+    bottom: 10px;
+    right: 10px;
+  }
+}
+@media (max-width: 960px) {
   .intro-grid,
   .about-two-col,
   .services-grid,
