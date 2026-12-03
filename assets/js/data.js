@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=41"
+    avatarImage: "assets/img/mesbah.png?v=42"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -153,18 +153,25 @@ window.PORTFOLIO_DATA = {
     ],
     activitiesAndAwards: [
       {
-        type: "Award",
-        year: "Updating",
-        title: "Honors & Academic Recognition",
-        organization: "AIUB · Academic & Technical",
-        details: "Placeholder entry — share your honors, scholarships, dean's list, or competition awards to display here."
+        type: "Award · Competition",
+        year: "06 Oct 2026",
+        title: "Prompt Battle — AI Dev Fest 2026",
+        organization: "DIU CPC · Dept. of CSE, Daffodil International University",
+        details: "Participated in the Prompt Battle competition, secured 62nd Position, and received a Certificate of Appreciation."
       },
       {
-        type: "Activity",
-        year: "Updating",
-        title: "Co-Curricular & Community Involvement",
-        organization: "Clubs, Contests & Volunteering",
-        details: "Placeholder entry — share your student club roles, programming contests, workshops, or volunteer work to display here."
+        type: "Seminar Participation",
+        year: "30 Apr 2026",
+        title: "Trust, Transparency, and Optimization: Rethinking AI Systems for Real-World Adoption",
+        organization: "American International University-Bangladesh (AIUB)",
+        details: "Participated in the AIUB technical seminar focusing on trust, transparency, and optimization in real-world AI systems."
+      },
+      {
+        type: "Certification",
+        year: "04 Jan 2024",
+        title: "IT Essentials: PC Hardware and Software",
+        organization: "Cisco Networking Academy",
+        details: "Successfully completed the Cisco Networking Academy certification covering PC hardware and software essentials."
       }
     ]
   },
