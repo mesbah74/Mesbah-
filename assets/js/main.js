@@ -962,6 +962,13 @@
         <h4>${escapeHtml(item.title)}</h4>
         ${item.organization ? `<p class="activity-org">${escapeHtml(item.organization)}</p>` : ""}
         ${item.details ? `<p class="activity-details">${escapeHtml(item.details)}</p>` : ""}
+        ${
+          item.link
+            ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="activity-link-btn">${escapeHtml(
+                item.linkLabel || "View Details"
+              )} <span aria-hidden="true">↗</span></a>`
+            : ""
+        }
       </article>`;
       })
       .join("");

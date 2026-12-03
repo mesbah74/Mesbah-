@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=43"
+    avatarImage: "assets/img/mesbah.png?v=44"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -152,6 +152,16 @@ window.PORTFOLIO_DATA = {
       }
     ],
     activitiesAndAwards: [
+      {
+        type: "Award · Best Poster",
+        year: "2025",
+        title: "Best Poster Award — ICCTASS 2025",
+        organization: "International Conference on Challenges and Trends in Arts and Social Sciences",
+        details:
+          "Received the Best Poster Award for the research paper “Predicting Sustainable Media Innovation Adoption: Multi-Model Analysis of AI Diffusion in Emerging Markets.”",
+        link: "https://www.aiub.edu/Files/student-research/Predicting_Sustainable_Media_Innovation_Adoption_Multi-Model_Analysis_of_AI_Diffusion_in_Emerging_Ma.html",
+        linkLabel: "Read AIUB Research Feature"
+      },
       {
         type: "Award · Competition",
         year: "06 Oct 2026",
