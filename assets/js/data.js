@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=51"
+    avatarImage: "assets/img/mesbah.png?v=52"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -98,21 +98,37 @@ window.PORTFOLIO_DATA = {
         linkLabel: "Read Research Feature"
       },
       {
+        venue: "5th ICREST 2027",
+        kind: "Conference paper · 1st Author",
+        status: "Accepted",
+        title:
+          "TriModNet: A Two-Stage Domain-Adaptive Triple-Branch CNN-BiGRU Model for Robust Automatic Modulation Recognition",
+        authors:
+          "Mesbah Uddin Bhuiyan (1st Author) · 5th International Conference on Robotics, Electrical and Signal Processing Techniques 2027",
+        link: "https://cmt3.research.microsoft.com/ICREST2027",
+        linkLabel: "Conference Portal"
+      },
+      {
+        venue: "5th ICREST 2027",
+        kind: "Conference paper · 3rd Author",
+        status: "Accepted",
+        title:
+          "PotatoHyNet: A Hybrid CNN–Transformer Framework with Knowledge Distillation for Efficient and Explainable Potato Leaf Disease Classification",
+        authors:
+          "Mesbah Uddin Bhuiyan (3rd Author) · 5th International Conference on Robotics, Electrical and Signal Processing Techniques 2027",
+        link: "https://cmt3.research.microsoft.com/ICREST2027",
+        linkLabel: "Conference Portal"
+      },
+      {
         venue: "29th ICCIT 2026",
         kind: "Conference paper · 3rd Author",
         status: "Accepted",
         title:
           "SevFusion: A Cross-Validated Attention-Based Multi-Task Network for Lemon Leaf Disease Classification and Severity Estimation",
-        authors: "Mesbah Uddin Bhuiyan (3rd Author) · 29th International Conference on Computer and Information Technology",
+        authors:
+          "Mesbah Uddin Bhuiyan (3rd Author) · 29th International Conference on Computer and Information Technology",
         link: "https://cmt3.research.microsoft.com/ICCITconf2026",
         linkLabel: "Conference Portal"
-      },
-      {
-        venue: "Research Manuscript · Updating",
-        kind: "Journal / Conference",
-        status: "Drafting",
-        title: "Upcoming Research Manuscript — Title & Venue Updating",
-        authors: "Mesbah Uddin Bhuiyan · Share title, venue & status to update"
       }
     ],
     experience: [
