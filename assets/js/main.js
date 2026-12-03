@@ -148,8 +148,18 @@
     const rightIds = ["projects", "skills", "contact"];
     const nodeMap = new Map(data.knowledgeGraph.nodes.map((n) => [n.id, n]));
 
-    const renderNode = (node, isCenter) => {
-      const targetRel = node.target || "#profile";
+    const BRANCH_COLORS = {
+      education: "#455ce9",
+      research: "#6366f1",
+      experience: "#0d9488",
+      activities: "#c5962b",
+      projects: "#c5962b",
+      skills: "#0d9488",
+      contact: "#455ce9"
+    };
+
+    const renderNode = (node) => {
+      const targetRel = node.target || "#top";
       const targetHref = targetRel.startsWith("#") ? targetRel : `${base}/${targetRel}`;
       const rows = (node.fields || [])
         .map((f) => {
@@ -164,34 +174,57 @@
           )}</span><span class="schema-val">${escapeHtml(f.val)}</span></div>`;
         })
         .join("");
-      const cls = isCenter ? "schema-node schema-node-center" : "schema-node";
+      const accent = BRANCH_COLORS[node.id] || "#455ce9";
       return `
-        <a href="${escapeHtml(targetHref)}" class="${cls}" data-node-id="${escapeHtml(
+        <a href="${escapeHtml(targetHref)}" class="schema-node schema-node-${escapeHtml(
+        node.id
+      )}" style="--branch-color:${accent};" data-node-id="${escapeHtml(
         node.id
       )}" data-node-title="${escapeHtml(node.title)}" data-cpp-type="${escapeHtml(
         node.cppType || "Section"
-      )}" data-target-route="${escapeHtml(targetRel)}" data-links="${escapeHtml((node.linksTo || []).join(","))}">
+      )}" data-target-route="${escapeHtml(targetRel)}" data-links="person">
           <div class="schema-node-head"><span>${escapeHtml(node.title)}</span><span>↗</span></div>
           <div class="schema-node-body">${rows}</div>
         </a>
       `;
     };
 
-    const leftHtml = leftIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n, false)).join("");
+    const renderCenterPortraitHub = (center) => {
+      const portraitSrc = escapeHtml(data.brand.avatarImage || "assets/img/mesbah.png");
+      const allTargets = data.knowledgeGraph.nodes.map((n) => n.id).join(",");
+      return `
+        <a href="#top" class="graph-portrait-hub" data-node-id="person" data-node-title="${escapeHtml(
+        center.title || "mesbah_bhuiyan"
+      )}" data-cpp-type="${escapeHtml(center.cppType || "Profile")}" data-target-route="#top" data-links="${escapeHtml(
+        allTargets
+      )}" aria-label="Profile — Mesbah Uddin Bhuiyan">
+          <svg class="hub-orbital-svg" viewBox="0 0 260 260" aria-hidden="true">
+            <circle cx="130" cy="130" r="118" class="hub-ring-base" />
+            <circle cx="130" cy="130" r="118" class="hub-ring-arc hub-arc-indigo" />
+            <circle cx="130" cy="130" r="118" class="hub-ring-arc hub-arc-gold" />
+            <circle cx="130" cy="130" r="118" class="hub-ring-arc hub-arc-teal" />
+          </svg>
+          <span class="hub-avatar-circle">
+            <img src="${portraitSrc}" alt="${escapeHtml(data.brand.fullName || "Mesbah Uddin Bhuiyan")}" />
+          </span>
+          <span class="hub-name-pill">${escapeHtml(center.title || "mesbah_bhuiyan")} <span aria-hidden="true">↗</span></span>
+        </a>
+      `;
+    };
+
+    const leftHtml = leftIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n)).join("");
     const centerExtra = nodeMap.get("activities");
     const centerHtml =
-      renderNode(
-        { ...data.knowledgeGraph.center, linksTo: data.knowledgeGraph.nodes.map((n) => n.id) },
-        true
-      ) + (centerExtra ? renderNode(centerExtra, false) : "");
-    const rightHtml = rightIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n, false)).join("");
+      renderCenterPortraitHub(data.knowledgeGraph.center) +
+      (centerExtra ? renderNode(centerExtra) : "");
+    const rightHtml = rightIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n)).join("");
 
     graphCanvas.innerHTML = `
       <canvas class="graph-bg-particles" id="graphBgParticles" aria-hidden="true"></canvas>
       <svg class="graph-svg" id="knowledgeGraphSvg" aria-hidden="true"></svg>
-      <div class="graph-col">${leftHtml}</div>
-      <div class="graph-col">${centerHtml}</div>
-      <div class="graph-col">${rightHtml}</div>
+      <div class="graph-col graph-col-left">${leftHtml}</div>
+      <div class="graph-col graph-col-center">${centerHtml}</div>
+      <div class="graph-col graph-col-right">${rightHtml}</div>
     `;
 
     const svg = document.getElementById("knowledgeGraphSvg");
@@ -216,57 +249,63 @@
       const centerEl = graphCanvas.querySelector('[data-node-id="person"]');
       if (!centerEl) return;
 
-      const edges = [];
-      data.knowledgeGraph.nodes.forEach((n) => {
-        (n.linksTo || []).forEach((targetId) => {
-          const pair = [n.id, targetId].sort().join("--");
-          if (!edges.some((e) => e.pair === pair)) {
-            edges.push({ a: n.id, b: targetId, pair });
-          }
-        });
-      });
+      const cBox = getLocalBox(centerEl);
+      const hubCx = cBox.x + cBox.w / 2;
+      const hubCy = cBox.y + cBox.h / 2;
+      const ringRadius = Math.min(cBox.w, cBox.h) * (118 / 260);
 
+      const branchNodes = Array.from(graphCanvas.querySelectorAll(".schema-node[data-node-id]"));
       const pathsHtml = [];
+      const dotsHtml = [];
       const pulsesHtml = [];
 
-      edges.forEach((edge, idx) => {
-        const elA = graphCanvas.querySelector(`[data-node-id="${edge.a}"]`);
-        const elB = graphCanvas.querySelector(`[data-node-id="${edge.b}"]`);
-        if (!elA || !elB) return;
+      branchNodes.forEach((nodeEl, idx) => {
+        const nid = nodeEl.dataset.nodeId;
+        const b = getLocalBox(nodeEl);
+        const color = BRANCH_COLORS[nid] || "#455ce9";
+        const edgeKey = `person--${nid}`;
 
-        const bA = getLocalBox(elA);
-        const bB = getLocalBox(elB);
-        const cxA = bA.x + bA.w / 2;
-        const cyA = bA.y + bA.h / 2;
-        const cxB = bB.x + bB.w / 2;
-        const cyB = bB.y + bB.h / 2;
+        let tx;
+        let ty;
+        let d;
+        let sx;
+        let sy;
 
-        let d = "";
-        if (Math.abs(cxA - cxB) < 40) {
-          // Same column: connect bottom-to-top with gentle outer arc
-          const topBox = cyA < cyB ? bA : bB;
-          const botBox = cyA < cyB ? bB : bA;
-          const x = topBox.x + topBox.w / 2;
-          const y1 = topBox.y + topBox.h;
-          const y2 = botBox.y;
-          d = `M ${x} ${y1} L ${x} ${y2}`;
+        if (nid === "activities") {
+          tx = b.x + b.w / 2;
+          ty = b.y;
+          sx = hubCx;
+          sy = hubCy + ringRadius;
+          d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
         } else {
-          // Horizontal / diagonal: connect inner facing edges cleanly
-          const leftBox = cxA < cxB ? bA : bB;
-          const rightBox = cxA < cxB ? bB : bA;
-          const x1 = leftBox.x + leftBox.w;
-          const y1 = leftBox.y + leftBox.h / 2;
-          const x2 = rightBox.x;
-          const y2 = rightBox.y + rightBox.h / 2;
-          const midX = (x1 + x2) / 2;
-          d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+          const isLeft = b.x + b.w / 2 < hubCx;
+          tx = isLeft ? b.x + b.w : b.x;
+          ty = b.y + b.h / 2;
+          const theta = Math.atan2(ty - hubCy, tx - hubCx);
+          sx = hubCx + ringRadius * Math.cos(theta);
+          sy = hubCy + ringRadius * Math.sin(theta);
+
+          // Step radially outward from ring dot, then angled bend horizontally into box
+          const radialStep = 22;
+          const rx = sx + radialStep * Math.cos(theta);
+          const ry = sy + radialStep * Math.sin(theta);
+          const dir = isLeft ? -1 : 1;
+          const elbowX = rx + dir * Math.min(Math.abs(tx - rx) * 0.5, Math.abs(ty - ry) * 0.55 + 16);
+          d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} L ${elbowX.toFixed(1)} ${ty.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
         }
 
-        pathsHtml.push(`<path class="graph-edge" data-edge="${edge.pair}" data-path-idx="${idx}" d="${d}" />`);
-        pulsesHtml.push(`<circle class="graph-pulse" data-edge="${edge.pair}" data-pulse-idx="${idx}" r="3.4" cx="0" cy="0" />`);
+        pathsHtml.push(
+          `<path class="graph-edge" style="stroke:${color};" data-edge="${edgeKey}" data-node-ref="${nid}" data-path-idx="${idx}" d="${d}" />`
+        );
+        dotsHtml.push(
+          `<circle class="graph-ring-dot" style="fill:${color};" data-edge="${edgeKey}" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.2" />`
+        );
+        pulsesHtml.push(
+          `<circle class="graph-pulse" style="fill:${color};" data-edge="${edgeKey}" data-pulse-idx="${idx}" r="3.4" cx="0" cy="0" />`
+        );
       });
 
-      svg.innerHTML = pathsHtml.join("") + pulsesHtml.join("");
+      svg.innerHTML = pathsHtml.join("") + dotsHtml.join("") + pulsesHtml.join("");
 
       pulseTracks = Array.from(svg.querySelectorAll(".graph-edge")).map((pathEl, idx) => {
         const pulseEl = svg.querySelector(`[data-pulse-idx="${idx}"]`);
@@ -274,15 +313,15 @@
           pathEl,
           pulseEl,
           length: pathEl.getTotalLength(),
-          offset: (idx * 0.27) % 1,
-          speed: 0.16 + (idx % 3) * 0.04
+          offset: (idx * 0.23) % 1,
+          speed: 0.19 + (idx % 3) * 0.04
         };
       });
     };
 
     const fitGraphToViewport = () => {
       if (!graphStage || !graphScale) return;
-      const baseWidth = 860;
+      const baseWidth = 960;
       const avail = graphStage.clientWidth;
       if (avail > 0 && avail < baseWidth) {
         const scale = avail / baseWidth;
@@ -322,7 +361,7 @@
         other.classList.toggle("is-selected", oid === id);
         other.classList.toggle("is-dim", !linked.has(oid));
       });
-      svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => {
+      svg.querySelectorAll(".graph-edge, .graph-pulse, .graph-ring-dot").forEach((el) => {
         const parts = (el.dataset.edge || "").split("--");
         const active = parts.includes(id);
         el.classList.toggle("is-active", active);
@@ -333,7 +372,7 @@
     const clearHighlight = () => {
       activeNodeId = null;
       nodes.forEach((other) => other.classList.remove("is-linked", "is-selected", "is-dim"));
-      svg.querySelectorAll(".graph-edge, .graph-pulse").forEach((el) => el.classList.remove("is-active", "is-dim"));
+      svg.querySelectorAll(".graph-edge, .graph-pulse, .graph-ring-dot").forEach((el) => el.classList.remove("is-active", "is-dim"));
     };
 
     let isNavigatingCpp = false;

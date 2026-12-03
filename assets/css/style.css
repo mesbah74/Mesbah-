@@ -1282,7 +1282,7 @@ body[data-page="home"] .hamburger-btn {
   border-radius: 22px;
   padding: clamp(1.75rem, 3.5vw, 3rem);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 270px 1fr;
   gap: clamp(1.25rem, 2.8vw, 2.5rem);
   align-items: center;
   box-shadow: 0 24px 70px rgba(69, 92, 233, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -1314,53 +1314,206 @@ body[data-page="home"] .hamburger-btn {
 
 .graph-edge {
   fill: none;
-  stroke: rgba(69, 92, 233, 0.24);
-  stroke-width: 1.75;
+  stroke: rgba(69, 92, 233, 0.42);
+  stroke-width: 1.9;
   stroke-linecap: round;
-  transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+  stroke-linejoin: round;
+  opacity: 0.48;
+  transition: stroke-width 0.25s ease, opacity 0.25s ease;
 }
 
 .graph-edge.is-active {
-  stroke: #455ce9;
-  stroke-width: 2.6;
+  stroke-width: 2.8;
+  opacity: 0.98;
 }
 
 .graph-edge.is-dim {
-  opacity: 0.16;
+  opacity: 0.12;
+}
+
+.graph-ring-dot {
+  opacity: 0.88;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.graph-ring-dot.is-active {
+  opacity: 1;
+}
+
+.graph-ring-dot.is-dim {
+  opacity: 0.2;
 }
 
 .graph-pulse {
-  fill: #455ce9;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 4px rgba(69, 92, 233, 0.55));
-  transition: opacity 0.25s ease, fill 0.25s ease;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 4px rgba(69, 92, 233, 0.45));
+  transition: opacity 0.25s ease;
 }
 
 .graph-pulse.is-active {
-  fill: #c5962b;
   opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(197, 150, 43, 0.8));
 }
 
 .graph-pulse.is-dim {
-  opacity: 0.12;
+  opacity: 0.1;
 }
 
 .graph-col {
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
+  gap: 1.4rem;
   position: relative;
   z-index: 2;
   transform-style: preserve-3d;
 }
 
+/* Radial arc curvature around center portrait ring */
+.graph-col-left .schema-node:nth-child(1),
+.graph-col-left .schema-node:nth-child(3) {
+  width: 88%;
+  margin-left: auto;
+}
+
+.graph-col-left .schema-node:nth-child(2) {
+  width: 92%;
+  margin-right: auto;
+}
+
+.graph-col-right .schema-node:nth-child(1),
+.graph-col-right .schema-node:nth-child(3) {
+  width: 88%;
+  margin-right: auto;
+}
+
+.graph-col-right .schema-node:nth-child(2) {
+  width: 92%;
+  margin-left: auto;
+}
+
+.graph-col-center {
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+}
+
+.graph-col-center .schema-node {
+  width: 100%;
+  max-width: 256px;
+}
+
+/* Central Circular Portrait Hub */
+.graph-portrait-hub {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: translateZ(34px);
+  transition: transform 0.35s var(--ease-expo), filter 0.35s ease;
+}
+
+.graph-portrait-hub:hover,
+.graph-portrait-hub.is-linked {
+  transform: translateZ(52px) scale(1.03);
+}
+
+.graph-portrait-hub.is-dim {
+  opacity: 0.55;
+}
+
+.hub-orbital-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: hubRingRotate 36s linear infinite;
+}
+
+@keyframes hubRingRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hub-ring-base {
+  fill: none;
+  stroke: rgba(69, 92, 233, 0.14);
+  stroke-width: 2.5;
+}
+
+.hub-ring-arc {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.hub-arc-indigo {
+  stroke: #455ce9;
+  stroke-dasharray: 210 540;
+  stroke-dashoffset: 0;
+}
+
+.hub-arc-gold {
+  stroke: #c5962b;
+  stroke-dasharray: 185 565;
+  stroke-dashoffset: -255;
+}
+
+.hub-arc-teal {
+  stroke: #0d9488;
+  stroke-dasharray: 195 555;
+  stroke-dashoffset: -485;
+}
+
+.hub-avatar-circle {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #eaf0ff 65%, #f3ecdd 100%);
+  border: 4px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 18px 42px rgba(69, 92, 233, 0.18),
+    inset 0 2px 10px rgba(69, 92, 233, 0.08);
+}
+
+.hub-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
+
+.hub-name-pill {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(69, 92, 233, 0.26);
+  box-shadow: 0 8px 20px rgba(18, 17, 25, 0.1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #283db8;
+  white-space: nowrap;
+}
+
 .schema-node {
   display: block;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(28, 29, 32, 0.1);
+  border-top: 2.5px solid var(--branch-color, rgba(69, 92, 233, 0.45));
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 10px 28px rgba(18, 17, 25, 0.05);
