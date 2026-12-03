@@ -349,37 +349,6 @@ body.is-preloading {
   color: #ffffff;
 }
 
-@media (min-width: 769px) and (hover: none) {
-  .tracker-pills-scroll {
-    gap: 0.22rem;
-    padding: 0.3rem;
-  }
-  .tracker-pill {
-    width: auto;
-    height: auto;
-    gap: 0.38rem;
-    padding: 0.42rem 0.76rem;
-    border-radius: var(--radius-pill);
-  }
-  .tracker-icon svg {
-    width: 16px;
-    height: 16px;
-  }
-  .tracker-label {
-    position: static;
-    transform: none;
-    opacity: 1;
-    padding: 0;
-    background: transparent;
-    color: inherit;
-    box-shadow: none;
-    font-size: 0.76rem;
-  }
-  .tracker-label::before {
-    display: none;
-  }
-}
-
 body[data-page="home"] .hamburger-btn {
   display: none;
 }
@@ -2714,7 +2683,7 @@ body[data-page="home"] .hamburger-btn {
   }
 }
 
-@media (max-width: 768px) {
+@media (hover: none) and (pointer: coarse) and (max-width: 900px), (max-width: 520px) {
   /* Dedicated Mobile Style: Thumb-Friendly Bottom App Dock (Icon + Label) */
   .sticky-tracker-bar {
     top: auto;
