@@ -1303,8 +1303,6 @@
       const factor = window.innerWidth < 960 ? 0.75 : 1;
       pTargetRy = (nx - 0.5) * 14 * factor;
       pTargetRx = -(ny - 0.5) * 12 * factor;
-      portraitCard.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
-      portraitCard.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
     };
 
     portraitStage.addEventListener("mousemove", (e) => {
@@ -1395,5 +1393,48 @@
         labelEl.textContent = prev || "Download";
       }, 1800);
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     11. Global Subtle Cursor Ambient Light Across Entire Website
+     ------------------------------------------------------------------------ */
+  const globalGlow = document.getElementById("globalCursorGlow");
+  if (globalGlow && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let gxTarget = window.innerWidth * 0.5;
+    let gyTarget = window.innerHeight * 0.35;
+    let gxCur = gxTarget;
+    let gyCur = gyTarget;
+    let glowActive = false;
+
+    const showGlowAt = (x, y) => {
+      gxTarget = x;
+      gyTarget = y;
+      if (!glowActive) {
+        glowActive = true;
+        globalGlow.classList.add("is-visible");
+      }
+    };
+
+    window.addEventListener("mousemove", (e) => showGlowAt(e.clientX, e.clientY), { passive: true });
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches[0]) showGlowAt(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: true }
+    );
+    document.addEventListener("mouseleave", () => {
+      glowActive = false;
+      globalGlow.classList.remove("is-visible");
+    });
+
+    const tickGlobalGlow = () => {
+      gxCur += (gxTarget - gxCur) * 0.14;
+      gyCur += (gyTarget - gyCur) * 0.14;
+      globalGlow.style.setProperty("--gx", `${gxCur.toFixed(1)}px`);
+      globalGlow.style.setProperty("--gy", `${gyCur.toFixed(1)}px`);
+      requestAnimationFrame(tickGlobalGlow);
+    };
+    requestAnimationFrame(tickGlobalGlow);
   }
 })();

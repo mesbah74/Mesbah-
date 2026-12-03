@@ -90,6 +90,26 @@ button {
   display: none !important;
 }
 
+/* Global Subtle Cursor Ambient Light */
+.global-cursor-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    460px circle at var(--gx, 50vw) var(--gy, 50vh),
+    rgba(69, 92, 233, 0.09),
+    rgba(201, 161, 74, 0.05) 38%,
+    transparent 72%
+  );
+}
+
+.global-cursor-glow.is-visible {
+  opacity: 1;
+}
+
 /* ==========================================================================
    Multi-Language Preloader (Dennis Snellenberg Curtain Sweep)
    ========================================================================== */
@@ -914,42 +934,6 @@ body[data-page="home"] .hamburger-btn {
   z-index: -1;
   transform: translateZ(-28px);
   pointer-events: none;
-}
-
-.hero-portrait-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  pointer-events: none;
-  z-index: 3;
-  opacity: 0;
-  overflow: hidden;
-  background: radial-gradient(
-    circle 210px at var(--mx, 50%) var(--my, 35%),
-    rgba(255, 255, 255, 0.24),
-    rgba(69, 92, 233, 0.08) 45%,
-    transparent 72%
-  );
-  transition: opacity 0.35s ease;
-  transform: translateZ(20px);
-}
-
-.hero-portrait-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
-  background-size: 20px 20px;
-  mask-image: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 35%), black 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 35%), black 0%, transparent 78%);
-  opacity: 0.55;
-}
-
-.hero-portrait-card:hover .hero-portrait-sheen,
-.hero-portrait-card.is-touching .hero-portrait-sheen {
-  opacity: 1;
 }
 
 .hero-portrait-wrap {
