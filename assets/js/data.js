@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=36"
+    avatarImage: "assets/img/mesbah.png?v=37"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -83,16 +83,72 @@ window.PORTFOLIO_DATA = {
     ],
     skills: [
       {
+        category: "Languages",
+        items: ["Python", "C", "C++", "Java", "C#", "JavaScript", "PHP", "R"]
+      },
+      {
         category: "AI & Machine Learning",
-        items: ["Machine Learning", "Deep Learning", "Computer Vision", "Federated Learning", "Graph Neural Networks"]
+        span: 2,
+        featured: true,
+        items: [
+          "Machine Learning",
+          "Deep Learning",
+          "Computer Vision",
+          "Federated Learning",
+          "Graph Neural Networks",
+          "TensorFlow",
+          "PyTorch",
+          "Keras",
+          "Scikit-learn",
+          "OpenCV"
+        ]
       },
       {
-        category: "Programming & Core",
-        items: ["C++", "Python", "Java", "JavaScript", "Object-Oriented Programming", "Data Structures & Algorithms"]
+        category: "Frontend",
+        items: ["HTML5", "CSS3", "JavaScript", "Bootstrap"]
       },
       {
-        category: "Databases & Tools",
-        items: ["SQL", "MySQL", "Git & GitHub", "HTML / CSS", "LaTeX / Research Writing"]
+        category: "Backend",
+        items: ["PHP", "Python", "Flask", "Streamlit"]
+      },
+      {
+        category: "Database",
+        items: ["MySQL", "PostgreSQL", "SQL Server", "SQLite"]
+      },
+      {
+        category: "Desktop & Graphics",
+        items: ["Java Swing", "OpenGL", "Computer Graphics"]
+      },
+      {
+        category: "Concepts",
+        span: 2,
+        items: [
+          "OOP",
+          "DSA",
+          "Problem Solving",
+          "Data Structures",
+          "Algorithms",
+          "Neural Networks",
+          "Federated Learning"
+        ]
+      },
+      {
+        category: "Tools",
+        fullWidth: true,
+        subgroups: [
+          {
+            title: "Dev & Deploy",
+            items: ["VS Code", "Git", "GitHub", "Anaconda", "Jupyter Notebook", "XAMPP", "Vercel"]
+          },
+          {
+            title: "Data & Research",
+            items: ["Google Colab", "Kaggle", "RStudio", "LaTeX", "MATLAB", "NumPy", "Pandas", "Matplotlib"]
+          },
+          {
+            title: "Engineering & Simulation",
+            items: ["Arduino IDE", "Proteus", "Cisco Packet Tracer", "Multisim"]
+          }
+        ]
       }
     ]
   },

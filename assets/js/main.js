@@ -817,16 +817,47 @@
 
   const skillsGrid = document.getElementById("aboutSkillsGrid");
   if (skillsGrid && data.aboutPage && Array.isArray(data.aboutPage.skills)) {
+    const renderTags = (items) =>
+      (items || []).map((t) => `<span class="skill-tag">${escapeHtml(t)}</span>`).join("");
+
     skillsGrid.innerHTML = data.aboutPage.skills
-      .map(
-        (group) => `
-      <div class="skill-card">
-        <h4>${escapeHtml(group.category)}</h4>
-        <div class="skill-tags">
-          ${(group.items || []).map((t) => `<span class="skill-tag">${escapeHtml(t)}</span>`).join("")}
+      .map((group) => {
+        if (Array.isArray(group.subgroups)) {
+          const totalTools = group.subgroups.reduce((sum, sub) => sum + (sub.items || []).length, 0);
+          return `
+      <div class="skill-card skill-card-full">
+        <div class="skill-card-head">
+          <h4>${escapeHtml(group.category)}</h4>
+          <span class="skill-count-badge">${totalTools} tools</span>
         </div>
-      </div>`
-      )
+        <div class="skill-subgroups">
+          ${group.subgroups
+            .map(
+              (sub) => `
+            <div class="skill-subgroup">
+              <h5 class="skill-sub-title">${escapeHtml(sub.title)}</h5>
+              <div class="skill-tags">${renderTags(sub.items)}</div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </div>`;
+        }
+
+        const cls = ["skill-card"];
+        if (group.span === 2) cls.push("skill-card-wide");
+        if (group.featured) cls.push("skill-card-featured");
+        const count = (group.items || []).length;
+
+        return `
+      <div class="${cls.join(" ")}">
+        <div class="skill-card-head">
+          <h4>${escapeHtml(group.category)}</h4>
+          <span class="skill-count-badge">${count}</span>
+        </div>
+        <div class="skill-tags">${renderTags(group.items)}</div>
+      </div>`;
+      })
       .join("");
   }
 
