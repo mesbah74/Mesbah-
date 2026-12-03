@@ -221,43 +221,40 @@ body.is-preloading {
 }
 
 /* ==========================================================================
-   Sticky Live Section Tracker Bar
+   Navigation Dock (PC: Floating Top Icon Dock · Mobile: Bottom App Dock)
    ========================================================================== */
 
 .sticky-tracker-bar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(247, 247, 251, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(28, 29, 32, 0.08);
+  position: fixed;
+  top: 0.9rem;
+  left: 0;
+  right: 0;
+  z-index: 65;
+  background: transparent;
+  pointer-events: none;
 }
 
 .tracker-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(0.65rem, 1.4vw, 1.25rem);
-  padding-block: 0.85rem;
-}
-
-.brand-name-text {
-  white-space: nowrap;
+  justify-content: center;
+  padding-block: 0;
 }
 
 .tracker-pills-scroll {
-  display: flex;
+  pointer-events: auto;
+  display: inline-flex;
   align-items: center;
-  gap: 0.18rem;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 0.2rem;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(28, 29, 32, 0.08);
+  justify-content: center;
+  gap: 0.42rem;
+  overflow: visible;
+  padding: 0.38rem 0.52rem;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(28, 29, 32, 0.09);
   border-radius: var(--radius-pill);
+  box-shadow: 0 12px 32px rgba(18, 17, 25, 0.075);
 }
 
 .tracker-pills-scroll::-webkit-scrollbar {
@@ -265,48 +262,122 @@ body.is-preloading {
 }
 
 .tracker-pill {
-  padding: 0.34rem 0.64rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.77rem;
-  font-weight: 500;
-  color: #575668;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #555466;
+  background: transparent;
   white-space: nowrap;
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.28s var(--ease-expo),
+    box-shadow 0.25s ease;
 }
 
-.tracker-pill:hover {
-  color: #121119;
-  background: rgba(69, 92, 233, 0.08);
+.tracker-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.tracker-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.tracker-label {
+  position: absolute;
+  top: calc(100% + 11px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-5px) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: #14131d;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(18, 17, 25, 0.18);
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-expo);
+  z-index: 20;
+}
+
+.tracker-label::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #14131d;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 1px;
+}
+
+.tracker-pill:hover,
+.tracker-pill:focus-visible {
+  color: #283db8;
+  background: rgba(69, 92, 233, 0.1);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.tracker-pill:hover .tracker-label,
+.tracker-pill:focus-visible .tracker-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
 .tracker-pill.is-active {
   background: var(--color-blue);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(69, 92, 233, 0.28);
+  box-shadow: 0 6px 16px rgba(69, 92, 233, 0.32);
 }
 
-.tracker-live-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.36rem 0.8rem;
-  border-radius: var(--radius-pill);
-  background: #ffffff;
-  border: 1px solid rgba(69, 92, 233, 0.18);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #283db8;
-  white-space: nowrap;
-  flex-shrink: 0;
+.tracker-pill.is-active:hover {
+  background: #364cd8;
+  color: #ffffff;
 }
 
-.tracker-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+@media (min-width: 769px) and (hover: none) {
+  .tracker-pills-scroll {
+    gap: 0.22rem;
+    padding: 0.3rem;
+  }
+  .tracker-pill {
+    width: auto;
+    height: auto;
+    gap: 0.38rem;
+    padding: 0.42rem 0.76rem;
+    border-radius: var(--radius-pill);
+  }
+  .tracker-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .tracker-label {
+    position: static;
+    transform: none;
+    opacity: 1;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+    font-size: 0.76rem;
+  }
+  .tracker-label::before {
+    display: none;
+  }
 }
 
 body[data-page="home"] .hamburger-btn {
@@ -659,7 +730,7 @@ body[data-page="home"] .hamburger-btn {
   grid-template-columns: 1.2fr 0.85fr;
   align-items: center;
   gap: clamp(2.5rem, 5vw, 5.5rem);
-  padding-top: clamp(2rem, 5vh, 4rem);
+  padding-top: clamp(5rem, 9vh, 6.25rem);
   padding-bottom: clamp(4rem, 9vh, 6.5rem);
 }
 
@@ -2601,15 +2672,6 @@ body[data-page="home"] .hamburger-btn {
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .tracker-inner {
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    padding-block: 0.65rem;
-  }
-  .tracker-pills-scroll {
-    order: 3;
-    width: 100%;
-  }
   .hero-split {
     grid-template-columns: 1fr;
     gap: 2.25rem;
@@ -2649,6 +2711,74 @@ body[data-page="home"] .hamburger-btn {
   }
   .mouse-pos-list-image {
     display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Dedicated Mobile Style: Thumb-Friendly Bottom App Dock (Icon + Label) */
+  .sticky-tracker-bar {
+    top: auto;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .tracker-inner {
+    padding-inline: 0.75rem;
+  }
+  .tracker-pills-scroll {
+    width: 100%;
+    max-width: 520px;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.36rem 0.42rem;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(28, 29, 32, 0.1);
+    box-shadow: 0 12px 34px rgba(18, 17, 25, 0.14);
+  }
+  .tracker-pill {
+    flex-direction: column;
+    gap: 0.2rem;
+    width: auto;
+    height: auto;
+    min-width: 64px;
+    padding: 0.42rem 0.54rem;
+    border-radius: 15px;
+    flex-shrink: 0;
+    transform: none;
+  }
+  .tracker-pill:hover,
+  .tracker-pill:focus-visible {
+    transform: none;
+  }
+  .tracker-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .tracker-label {
+    position: static;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .tracker-label::before {
+    display: none;
+  }
+  .hero-split {
+    padding-top: 2rem;
+  }
+  .site-footer {
+    padding-bottom: 5.5rem;
   }
 }
 
