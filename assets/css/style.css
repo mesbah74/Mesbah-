@@ -1059,13 +1059,13 @@ body[data-page="home"] .hamburger-btn {
 .hero-portrait-card::before {
   content: "";
   position: absolute;
-  inset: 6% 12% 14%;
+  inset: 4% 12% 30%;
   border-radius: 50%;
   background: radial-gradient(
-    circle at 48% 36%,
-    rgba(69, 92, 233, 0.14),
-    rgba(201, 161, 74, 0.08) 52%,
-    transparent 74%
+    circle at 50% 40%,
+    rgba(69, 92, 233, 0.12),
+    rgba(201, 161, 74, 0.06) 54%,
+    transparent 76%
   );
   filter: blur(36px);
   z-index: -1;
@@ -1081,30 +1081,26 @@ body[data-page="home"] .hamburger-btn {
   background: transparent;
   box-shadow: none;
   transform: translateZ(12px);
-}
-
-.hero-portrait-wrap::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 10%;
-  right: 10%;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(18, 17, 25, 0.2) 0%,
-    rgba(69, 92, 233, 0.09) 48%,
-    transparent 75%
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 66%,
+    rgba(0, 0, 0, 0.86) 75%,
+    rgba(0, 0, 0, 0.58) 84%,
+    rgba(0, 0, 0, 0.26) 92%,
+    rgba(0, 0, 0, 0.06) 97%,
+    transparent 100%
   );
-  filter: blur(7px);
-  z-index: -1;
-  pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.hero-portrait-wrap.is-assembling::after {
-  opacity: 0;
+  mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 66%,
+    rgba(0, 0, 0, 0.86) 75%,
+    rgba(0, 0, 0, 0.58) 84%,
+    rgba(0, 0, 0, 0.26) 92%,
+    rgba(0, 0, 0, 0.06) 97%,
+    transparent 100%
+  );
 }
 
 .hero-portrait-card:hover .hero-portrait-wrap:not(.is-assembling),
@@ -1123,9 +1119,7 @@ body[data-page="home"] .hamburger-btn {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  border-radius: 0 0 24px 24px;
   display: block;
-  filter: drop-shadow(0 16px 26px rgba(18, 17, 25, 0.13));
   transition: transform 0.65s var(--ease-expo), filter 0.45s ease, opacity 0.35s ease;
 }
 
@@ -1152,7 +1146,7 @@ body[data-page="home"] .hamburger-btn {
 .hero-portrait-card:hover .hero-portrait-wrap img,
 .hero-portrait-card.is-touching .hero-portrait-wrap img {
   transform: scale(1.032) translateY(-4px);
-  filter: drop-shadow(0 24px 34px rgba(69, 92, 233, 0.18)) contrast(1.03) saturate(1.04);
+  filter: contrast(1.03) saturate(1.04);
 }
 
 .cube-replay-btn {
