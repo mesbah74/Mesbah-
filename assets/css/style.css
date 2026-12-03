@@ -1931,6 +1931,93 @@ body[data-page="home"] .hamburger-btn {
   transform: translateY(-1px);
 }
 
+/* Activities & Awards Section */
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.activity-card {
+  padding: 1.45rem 1.55rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(18, 17, 25, 0.03);
+  transition: transform 0.3s var(--ease-expo), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.activity-card:hover {
+  border-color: rgba(69, 92, 233, 0.28);
+  box-shadow: 0 14px 34px rgba(69, 92, 233, 0.08);
+  transform: translateY(-2px);
+}
+
+.activity-card.is-award {
+  background: linear-gradient(155deg, rgba(253, 249, 239, 0.92) 0%, rgba(255, 255, 255, 0.94) 100%);
+  border-color: rgba(154, 116, 25, 0.18);
+}
+
+.activity-card.is-award:hover {
+  border-color: rgba(154, 116, 25, 0.4);
+  box-shadow: 0 14px 34px rgba(154, 116, 25, 0.09);
+}
+
+.activity-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.activity-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(69, 92, 233, 0.1);
+  color: #283db8;
+}
+
+.activity-badge.is-award {
+  background: rgba(154, 116, 25, 0.12);
+  color: #876311;
+}
+
+.activity-year {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  color: #67667a;
+}
+
+.activity-card h4 {
+  font-size: 1.12rem;
+  font-weight: 550;
+  color: #14131d;
+  margin-bottom: 0.35rem;
+}
+
+.activity-org {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #283db8;
+  margin-bottom: 0.55rem;
+}
+
+.activity-card.is-award .activity-org {
+  color: #876311;
+}
+
+.activity-details {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #4a495c;
+}
+
 /* ==========================================================================
    C++20 Code Execution Navigation Overlay (Lightweight Airy Theme)
    ========================================================================== */
@@ -2813,6 +2900,7 @@ body[data-page="home"] .hamburger-btn {
   .services-grid,
   .skills-grid,
   .skill-subgroups,
+  .activities-grid,
   .education-detail-card,
   .contact-grid,
   .contact-formal-grid,
@@ -2978,6 +3066,7 @@ body[data-page="home"] .hamburger-btn {
   .nav-drawer.is-open .nav-drawer-links li:nth-child(6) { transition-delay: 0.17s; }
   .nav-drawer.is-open .nav-drawer-links li:nth-child(7) { transition-delay: 0.20s; }
   .nav-drawer.is-open .nav-drawer-links li:nth-child(8) { transition-delay: 0.23s; }
+  .nav-drawer.is-open .nav-drawer-links li:nth-child(9) { transition-delay: 0.26s; }
 
   .nav-drawer-links a {
     display: flex;

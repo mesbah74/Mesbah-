@@ -857,6 +857,26 @@
       .join("");
   }
 
+  const activitiesGrid = document.getElementById("aboutActivitiesGrid");
+  if (activitiesGrid && data.aboutPage && Array.isArray(data.aboutPage.activitiesAndAwards)) {
+    activitiesGrid.innerHTML = data.aboutPage.activitiesAndAwards
+      .map((item) => {
+        const typeLabel = escapeHtml(item.type || "Activity");
+        const isAward = typeLabel.toLowerCase().includes("award") || typeLabel.toLowerCase().includes("honor");
+        return `
+      <article class="activity-card${isAward ? " is-award" : ""}">
+        <div class="activity-card-head">
+          <span class="activity-badge${isAward ? " is-award" : ""}">${typeLabel}</span>
+          ${item.year ? `<span class="activity-year">${escapeHtml(item.year)}</span>` : ""}
+        </div>
+        <h4>${escapeHtml(item.title)}</h4>
+        ${item.organization ? `<p class="activity-org">${escapeHtml(item.organization)}</p>` : ""}
+        ${item.details ? `<p class="activity-details">${escapeHtml(item.details)}</p>` : ""}
+      </article>`;
+      })
+      .join("");
+  }
+
   // Highlight arrived anchor section on subpages (home always starts at Overview)
   const focusHashSection = () => {
     if (document.body.dataset.page === "home") return;

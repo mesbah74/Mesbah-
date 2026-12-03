@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=40"
+    avatarImage: "assets/img/mesbah.png?v=41"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -149,6 +149,22 @@ window.PORTFOLIO_DATA = {
             items: ["Arduino IDE", "Proteus", "Cisco Packet Tracer", "Multisim"]
           }
         ]
+      }
+    ],
+    activitiesAndAwards: [
+      {
+        type: "Award",
+        year: "Updating",
+        title: "Honors & Academic Recognition",
+        organization: "AIUB · Academic & Technical",
+        details: "Placeholder entry — share your honors, scholarships, dean's list, or competition awards to display here."
+      },
+      {
+        type: "Activity",
+        year: "Updating",
+        title: "Co-Curricular & Community Involvement",
+        organization: "Clubs, Contests & Volunteering",
+        details: "Placeholder entry — share your student club roles, programming contests, workshops, or volunteer work to display here."
       }
     ]
   },
