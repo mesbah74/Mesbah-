@@ -178,10 +178,12 @@
     };
 
     const leftHtml = leftIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n, false)).join("");
-    const centerHtml = renderNode(
-      { ...data.knowledgeGraph.center, linksTo: data.knowledgeGraph.nodes.map((n) => n.id) },
-      true
-    );
+    const centerExtra = nodeMap.get("activities");
+    const centerHtml =
+      renderNode(
+        { ...data.knowledgeGraph.center, linksTo: data.knowledgeGraph.nodes.map((n) => n.id) },
+        true
+      ) + (centerExtra ? renderNode(centerExtra, false) : "");
     const rightHtml = rightIds.map((id) => nodeMap.get(id)).filter(Boolean).map((n) => renderNode(n, false)).join("");
 
     graphCanvas.innerHTML = `

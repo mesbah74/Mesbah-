@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=44"
+    avatarImage: "assets/img/mesbah.png?v=45"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -295,7 +295,19 @@ window.PORTFOLIO_DATA = {
           { key: "org", val: "AIUB", kind: "fk" },
           { key: "role", val: "Research & Dev" }
         ],
-        linksTo: ["person"]
+        linksTo: ["person", "activities"]
+      },
+      {
+        id: "activities",
+        title: "activities_awards",
+        target: "#activities",
+        cppType: "Activities",
+        fields: [
+          { key: "award", val: "ICCTASS '25", kind: "pk" },
+          { key: "event", val: "AI Dev Fest '26", kind: "fk" },
+          { key: "cert", val: "Cisco · AIUB" }
+        ],
+        linksTo: ["person", "experience", "contact"]
       },
       {
         id: "contact",
@@ -307,7 +319,7 @@ window.PORTFOLIO_DATA = {
           { key: "research", val: "ResearchGate", kind: "fk" },
           { key: "github", val: "@mesbah74" }
         ],
-        linksTo: ["person"]
+        linksTo: ["person", "activities"]
       }
     ]
   },
