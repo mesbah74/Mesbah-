@@ -889,11 +889,6 @@
   const contactLoc = document.querySelector("[data-contact-location]");
   if (contactLoc && data.contactPage) contactLoc.textContent = data.contactPage.location;
 
-  const formalPitch = document.getElementById("contactFormalPitch");
-  if (formalPitch && data.contactPage && data.contactPage.pitch) {
-    formalPitch.textContent = data.contactPage.pitch;
-  }
-
   const directEmailLink = document.getElementById("directEmailLink");
   if (directEmailLink && data.contactPage && data.contactPage.email) {
     directEmailLink.href = `mailto:${data.contactPage.email}`;

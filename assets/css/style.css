@@ -2488,26 +2488,22 @@ body[data-page="home"] .hamburger-btn {
 .contact-formal-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: clamp(1.5rem, 3.5vw, 3rem);
-  margin-block: clamp(2.5rem, 5vh, 4rem);
-  align-items: start;
+  gap: clamp(1.4rem, 3vw, 2.5rem);
+  margin-block: clamp(2.25rem, 4.5vh, 3.5rem);
+  align-items: stretch;
 }
 
 .contact-inquiry-card {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(69, 92, 233, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(28, 29, 32, 0.085);
   border-radius: 20px;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  box-shadow: 0 22px 55px rgba(69, 92, 233, 0.08);
-}
-
-.contact-formal-pitch {
-  color: #334155;
-  font-size: 0.98rem;
-  line-height: 1.65;
-  margin-bottom: 1.5rem;
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  box-shadow: 0 20px 50px rgba(18, 17, 25, 0.055);
 }
 
 .contact-email-box {
@@ -2516,11 +2512,35 @@ body[data-page="home"] .hamburger-btn {
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 1rem 1.2rem;
-  background: #f5f7fe;
-  border: 1px solid rgba(69, 92, 233, 0.18);
+  padding: 0.9rem 1.1rem;
+  background: linear-gradient(135deg, #f6f8fe 0%, #ffffff 100%);
+  border: 1px solid rgba(69, 92, 233, 0.16);
   border-radius: 14px;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.contact-email-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.contact-email-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 11px;
+  background: rgba(69, 92, 233, 0.1);
+  color: #283db8;
+  flex-shrink: 0;
+}
+
+.contact-email-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .contact-email-link {
@@ -2582,19 +2602,20 @@ body[data-page="home"] .hamburger-btn {
 .formal-input-group textarea {
   width: 100%;
   padding: 0.82rem 0.98rem;
-  border-radius: 11px;
-  background: #ffffff;
-  border: 1px solid rgba(28, 29, 32, 0.14);
+  border-radius: 12px;
+  background: #fafbfe;
+  border: 1px solid rgba(28, 29, 32, 0.12);
   color: #121119;
   font: inherit;
   font-size: 0.92rem;
   outline: none;
   resize: vertical;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .formal-input-group input:focus,
 .formal-input-group textarea:focus {
+  background: #ffffff;
   border-color: var(--color-blue);
   box-shadow: 0 0 0 3px rgba(69, 92, 233, 0.12);
 }
