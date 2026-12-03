@@ -862,6 +862,7 @@
         </div>
 
         <h5 class="paper-title">${escapeHtml(paper.title)}</h5>
+        ${paper.authors ? `<p class="paper-authors-inline">${escapeHtml(paper.authors)}</p>` : ""}
 
         <div class="paper-stepper" role="progressbar" aria-label="Publication status: ${escapeHtml(
           rawStatus
@@ -869,8 +870,10 @@
           ${barsHtml}
         </div>
 
-        <div class="paper-card-foot">
-          ${paper.authors ? `<p class="paper-authors">${escapeHtml(paper.authors)}</p>` : ""}
+        ${
+          paper.venueDetail || paper.link
+            ? `<div class="paper-card-foot">
+          ${paper.venueDetail ? `<p class="paper-authors">${escapeHtml(paper.venueDetail)}</p>` : ""}
           ${
             paper.link
               ? `<a href="${escapeHtml(paper.link)}" target="_blank" rel="noopener noreferrer" class="paper-link-chip">${escapeHtml(
@@ -878,7 +881,9 @@
                 )} <span aria-hidden="true">↗</span></a>`
               : ""
           }
-        </div>
+        </div>`
+            : ""
+        }
       </article>`;
       })
       .join("");

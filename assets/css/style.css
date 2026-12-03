@@ -2458,7 +2458,14 @@ body[data-page="home"] .hamburger-btn {
   line-height: 1.48;
   letter-spacing: -0.015em;
   color: #121119;
-  margin-bottom: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.paper-authors-inline {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #3f3e54;
+  margin-bottom: 1.25rem;
 }
 
 .paper-stepper {

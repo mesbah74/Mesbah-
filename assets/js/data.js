@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=54"
+    avatarImage: "assets/img/mesbah.png?v=55"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -93,44 +93,46 @@ window.PORTFOLIO_DATA = {
         status: "Published",
         title:
           "Predicting Sustainable Media Innovation Adoption: Multi-Model Analysis of AI Diffusion in Emerging Markets",
-        authors: "Mesbah Uddin Bhuiyan · Best Poster Award · AIUB Student Research",
+        authors: "Mesbah Uddin Bhuiyan · Best Poster Award",
+        venueDetail: "International Conference on Challenges and Trends in Arts and Social Sciences · AIUB Student Research",
         link: "https://www.aiub.edu/Files/student-research/Predicting_Sustainable_Media_Innovation_Adoption_Multi-Model_Analysis_of_AI_Diffusion_in_Emerging_Ma.html",
         linkLabel: "Read Research Feature"
       },
       {
         venue: "5th ICREST 2027",
-        kind: "Conference paper · 1st Author",
+        kind: "Conference paper",
         status: "Accepted",
         title:
           "TriModNet: A Two-Stage Domain-Adaptive Triple-Branch CNN-BiGRU Model for Robust Automatic Modulation Recognition",
-        authors:
-          "Mesbah Uddin Bhuiyan (1st Author) · 5th International Conference on Robotics, Electrical and Signal Processing Techniques 2027"
+        authors: "Mesbah Uddin Bhuiyan (1st Author)",
+        venueDetail: "5th International Conference on Robotics, Electrical and Signal Processing Techniques 2027"
       },
       {
         venue: "5th ICREST 2027",
-        kind: "Conference paper · 3rd Author",
+        kind: "Conference paper",
         status: "Accepted",
         title:
           "PotatoHyNet: A Hybrid CNN–Transformer Framework with Knowledge Distillation for Efficient and Explainable Potato Leaf Disease Classification",
-        authors:
-          "Mesbah Uddin Bhuiyan (3rd Author) · 5th International Conference on Robotics, Electrical and Signal Processing Techniques 2027"
+        authors: "Mesbah Uddin Bhuiyan (3rd Author)",
+        venueDetail: "5th International Conference on Robotics, Electrical and Signal Processing Techniques 2027"
       },
       {
         venue: "29th ICCIT 2026",
-        kind: "Conference paper · 3rd Author",
+        kind: "Conference paper",
         status: "Accepted",
         title:
           "SevFusion: A Cross-Validated Attention-Based Multi-Task Network for Lemon Leaf Disease Classification and Severity Estimation",
-        authors:
-          "Mesbah Uddin Bhuiyan (3rd Author) · 29th International Conference on Computer and Information Technology"
+        authors: "Mesbah Uddin Bhuiyan (3rd Author)",
+        venueDetail: "29th International Conference on Computer and Information Technology"
       },
       {
         venue: "IEEE CS BD Symposium 2026",
-        kind: "Conference paper · 4th Author",
+        kind: "Conference paper",
         status: "Accepted",
         title: "TrustLens: A Diagnosis Pipeline That Knows When to Ask for Help",
-        authors:
-          "Mesbah Uddin Bhuiyan (4th Author) · Track: AI, Machine Learning, and Data Analytics · IEEE Computer Society Bangladesh Chapter Symposium 2026"
+        authors: "Mesbah Uddin Bhuiyan (4th Author)",
+        venueDetail:
+          "Track: Artificial Intelligence, Machine Learning, and Data Analytics · IEEE Computer Society Bangladesh Chapter Symposium 2026"
       }
     ],
     experience: [
