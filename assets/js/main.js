@@ -817,17 +817,109 @@
 
   const skillsGrid = document.getElementById("aboutSkillsGrid");
   if (skillsGrid && data.aboutPage && Array.isArray(data.aboutPage.skills)) {
+    const svg = (body, extra = "") =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" ${extra}>${body}</svg>`;
+    const badgeSvg = (label) =>
+      `<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.75"/><text x="12" y="15.2" text-anchor="middle" fill="currentColor" font-family="ui-monospace,SFMono-Regular,Menlo,sans-serif" font-size="${
+        label.length >= 3 ? "7.4" : label.length === 2 ? "9.2" : "11"
+      }" font-weight="700">${label}</text></svg>`;
+
+    const CAT_ICONS = {
+      Languages: svg(`<polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/>`),
+      "AI & Machine Learning": svg(`<path d="M9.5 3a3.5 3.5 0 0 0-3.3 4.7A3.5 3.5 0 0 0 4 11a3.5 3.5 0 0 0 2.2 3.2A3.5 3.5 0 0 0 9.5 19h1V3h-1Z"/><path d="M14.5 3a3.5 3.5 0 0 1 3.3 4.7A3.5 3.5 0 0 1 20 11a3.5 3.5 0 0 1-2.2 3.2A3.5 3.5 0 0 1 14.5 19h-1V3h1Z"/>`),
+      Frontend: svg(`<rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="7" cy="6.5" r="0.6" fill="currentColor"/><circle cx="10" cy="6.5" r="0.6" fill="currentColor"/>`),
+      Backend: svg(`<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="0.8" fill="currentColor"/><circle cx="7" cy="17" r="0.8" fill="currentColor"/>`),
+      Database: svg(`<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12"/>`),
+      "Desktop & Graphics": svg(`<path d="M12 2.5 20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5Z"/><polyline points="3.5 7.5 12 12.5 20.5 7.5"/><line x1="12" y1="12.5" x2="12" y2="21.5"/>`),
+      Concepts: svg(`<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 10.8 15.6M16 7.5 13.2 15.6M8.5 6h7"/>`),
+      Tools: svg(`<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a5 5 0 0 1-6.9 6.9l-6.6 6.6a2 2 0 1 1-2.8-2.8l6.6-6.6a5 5 0 0 1 6.9-6.9l-3.3 2.9Z"/>`)
+    };
+
+    const ITEM_ICONS = {
+      Python: svg(`<path d="M12 3c-2.8 0-4 1.1-4 3v2h5v1H6.5C4.5 9 3 10.5 3 13s1.5 4 3.5 4H8v-2.2c0-1.5 1.2-2.8 2.8-2.8h4.2c1.2 0 2-0.8 2-2V6c0-1.9-1.8-3-5-3Z"/><path d="M12 21c2.8 0 4-1.1 4-3v-2h-5v-1h6.5c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4H16v2.2c0 1.5-1.2 2.8-2.8 2.8H9c-1.2 0-2 0.8-2 2v4c0 1.9 1.8 3 5 3Z"/>`),
+      C: badgeSvg("C"),
+      "C++": badgeSvg("C++"),
+      Java: svg(`<path d="M5 12h11v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-4Z"/><path d="M16 13h2a2 2 0 0 1 0 4h-2"/><path d="M8 8c0-1.5 2-2 2-3.5M12 8c0-1.5 2-2 2-3.5"/>`),
+      "C#": badgeSvg("C#"),
+      JavaScript: badgeSvg("JS"),
+      PHP: badgeSvg("php"),
+      R: badgeSvg("R"),
+      HTML5: badgeSvg("H5"),
+      CSS3: badgeSvg("CSS"),
+      Bootstrap: badgeSvg("B"),
+      Flask: svg(`<path d="M9 3h6M10 3v5.5L5 17a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8.5V3"/><path d="M7.5 15h9"/>`),
+      Streamlit: svg(`<path d="M3 16c3-3 6-3 9 0s6 3 9 0"/><path d="M5 10l4-4 3 3 4-4 3 3"/>`),
+      "Java Swing": svg(`<rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="3" y1="9" x2="21" y2="9"/><rect x="6" y="12" width="5" height="5" rx="1"/>`),
+      OpenGL: svg(`<path d="M12 3 20 7.5v9L12 21 4 16.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>`),
+      "Computer Graphics": svg(`<polygon points="12 3 21 19 3 19"/><circle cx="12" cy="3" r="1.5" fill="currentColor"/><circle cx="3" cy="19" r="1.5" fill="currentColor"/><circle cx="21" cy="19" r="1.5" fill="currentColor"/>`),
+      MySQL: svg(`<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>`),
+      PostgreSQL: svg(`<path d="M6 10c0-3.8 2.7-6.5 6-6.5s6 2.7 6 6.5c0 4-1.5 7-4 8.5V21h-4v-2.5C7.5 17 6 14 6 10Z"/><circle cx="9.8" cy="10" r="1" fill="currentColor"/><circle cx="14.2" cy="10" r="1" fill="currentColor"/>`),
+      "SQL Server": svg(`<rect x="4" y="4" width="16" height="5" rx="1.5"/><rect x="4" y="10.5" width="16" height="5" rx="1.5"/><path d="M7 18.5h10"/>`),
+      SQLite: svg(`<ellipse cx="12" cy="6" rx="6.5" ry="2.5"/><path d="M5.5 6v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V6"/><path d="m10 13 2 2 3.5-4"/>`),
+      "Machine Learning": svg(`<circle cx="6" cy="17" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="14" r="2"/><path d="M7.4 15.4 10.6 8.8M13.5 8.5 16.5 12.5"/>`),
+      "Deep Learning": svg(`<circle cx="5" cy="7" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="12" r="1.8"/><path d="M6.8 7 10.2 5M6.8 7 10.2 12M6.8 17 10.2 12M6.8 17 10.2 19M13.8 5 17.4 10.6M13.8 12h3.4M13.8 19 17.4 13.4"/>`),
+      "Computer Vision": svg(`<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/>`),
+      "Federated Learning": svg(`<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="4" r="1.8"/><circle cx="19" cy="16" r="1.8"/><circle cx="5" cy="16" r="1.8"/><path d="M12 5.8v3.6M14.3 13.3l3 1.8M9.7 13.3l-3 1.8"/>`),
+      "Graph Neural Networks": svg(`<circle cx="5" cy="12" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6.5 10.5 10.5 6.5M13.5 6.5 17.5 10.5M17.5 13.5 13.5 17.5M10.5 17.5 6.5 13.5M7 12h10"/>`),
+      TensorFlow: svg(`<path d="M12 3 4 7.5v4l4.5-2.5v9L12 20V3Z"/><path d="m12 3 8 4.5v4l-4.5-2.5V13l-3.5 2"/>`),
+      PyTorch: svg(`<path d="M12 3a8 8 0 1 0 7.4 5"/><circle cx="16.5" cy="5.5" r="1.3" fill="currentColor"/><path d="M12 7v4"/>`),
+      Keras: badgeSvg("K"),
+      "Scikit-learn": svg(`<path d="M4 17c4-8 10-8 16-2"/><circle cx="8" cy="11" r="1.6"/><circle cx="16" cy="13" r="1.6"/>`),
+      OpenCV: svg(`<circle cx="12" cy="7" r="3.2"/><circle cx="7" cy="16" r="3.2"/><circle cx="17" cy="16" r="3.2"/>`),
+      OOP: svg(`<rect x="3" y="4" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="12.5" width="7.5" height="7.5" rx="1.5"/><path d="M10.5 7.8H17v4.7"/>`),
+      DSA: svg(`<circle cx="12" cy="5" r="2.2"/><circle cx="6.5" cy="13" r="2.2"/><circle cx="17.5" cy="13" r="2.2"/><circle cx="12" cy="19.5" r="2"/><path d="M10.5 6.7 8 11.2M13.5 6.7 16 11.2M8 14.8l2.5 3.2"/>`),
+      "Problem Solving": svg(`<path d="M9 18h6M10 21h4M9.5 15a5.5 5.5 0 1 1 5 0v2h-5v-2Z"/>`),
+      "Data Structures": svg(`<rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="15" width="6" height="4" rx="1"/><rect x="15" y="15" width="6" height="4" rx="1"/><path d="M12 7v4M6 15v-4h12v4"/>`),
+      Algorithms: svg(`<polyline points="4 17 9 11 14 14 20 6"/><polyline points="15 6 20 6 20 11"/>`),
+      "Neural Networks": svg(`<circle cx="6" cy="8" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="16" r="2"/><path d="M8 8h8M8 16h8M8 8l8 8M8 16l8-8"/>`),
+      "VS Code": svg(`<path d="m17 3 4 2.5v13L17 21 5 11.5l12-8.5Z"/><path d="m5 15.5 4-3.5-4-3.5"/>`),
+      Git: svg(`<circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M8.2 16c4 0 7-2 9.8-5"/>`),
+      GitHub: svg(`<path d="M12 3a9 9 0 0 0-2.8 17.5c.4.1.6-.2.6-.4v-1.7c-2.5.5-3-1.1-3-1.1-.4-1-1-1.3-1-1.3-.8-.5.1-.5.1-.5.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4.1-1-4.1-4.5 0-1 .4-1.8 1-2.5-.1-.2-.4-1.2.1-2.4 0 0 .8-.3 2.5.9a8.6 8.6 0 0 1 4.6 0c1.7-1.2 2.5-.9 2.5-.9.5 1.2.2 2.2.1 2.4.6.7 1 1.5 1 2.5 0 3.5-2.1 4.3-4.1 4.5.3.3.6.8.6 1.7v2.5c0 .2.2.5.6.4A9 9 0 0 0 12 3Z"/>`),
+      Anaconda: svg(`<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/>`),
+      "Jupyter Notebook": svg(`<ellipse cx="12" cy="12" rx="8" ry="4" transform="rotate(-18 12 12)"/><circle cx="17" cy="6" r="1.4" fill="currentColor"/><circle cx="7" cy="18" r="1.4" fill="currentColor"/>`),
+      XAMPP: svg(`<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7"/>`),
+      Vercel: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 21 19H3L12 4Z"/></svg>`,
+      "Google Colab": svg(`<circle cx="8.5" cy="12" r="4.2"/><circle cx="15.5" cy="12" r="4.2"/>`),
+      Kaggle: badgeSvg("k"),
+      RStudio: badgeSvg("RS"),
+      LaTeX: svg(`<path d="M5 5h9l5 5v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M8 14h8M8 10h4"/>`),
+      MATLAB: svg(`<path d="M3 15c3-2 4-8 7-8s3 9 6 9 3-4 5-6"/>`),
+      NumPy: svg(`<path d="M12 3 20 7.5v9L12 21 4 16.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>`),
+      Pandas: svg(`<line x1="7" y1="4" x2="7" y2="20"/><line x1="12" y1="7" x2="12" y2="17"/><line x1="17" y1="4" x2="17" y2="20"/>`),
+      Matplotlib: svg(`<path d="M4 19V5M4 19h16"/><polyline points="7 15 11 10 15 13 19 7"/>`),
+      "Arduino IDE": svg(`<path d="M8.5 15a3 3 0 1 1 0-6c2 0 5 6 7 6a3 3 0 1 0 0-6c-2 0-5 6-7 6Z"/>`),
+      Proteus: svg(`<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>`),
+      "Cisco Packet Tracer": svg(`<rect x="4" y="6" width="16" height="12" rx="3"/><path d="m8 10 4-2 4 2M8 14l4 2 4-2"/>`),
+      Multisim: svg(`<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6 12c1.5-4 3-4 4.5 0s3 4 4.5 0 2-3 3 0"/>`)
+    };
+
+    const defaultItemIcon = CAT_ICONS.Languages;
+
     const renderTags = (items) =>
-      (items || []).map((t) => `<span class="skill-tag">${escapeHtml(t)}</span>`).join("");
+      (items || [])
+        .map((t) => {
+          const icon = ITEM_ICONS[t] || defaultItemIcon;
+          return `<span class="skill-tag"><span class="skill-tag-icon" aria-hidden="true">${icon}</span><span>${escapeHtml(
+            t
+          )}</span></span>`;
+        })
+        .join("");
+
+    const renderHead = (cat) => {
+      const catIcon = CAT_ICONS[cat] || CAT_ICONS.Languages;
+      return `
+        <div class="skill-card-head">
+          <span class="skill-cat-icon" aria-hidden="true">${catIcon}</span>
+          <h4>${escapeHtml(cat)}</h4>
+        </div>`;
+    };
 
     skillsGrid.innerHTML = data.aboutPage.skills
       .map((group) => {
         if (Array.isArray(group.subgroups)) {
           return `
       <div class="skill-card skill-card-full">
-        <div class="skill-card-head">
-          <h4>${escapeHtml(group.category)}</h4>
-        </div>
+        ${renderHead(group.category)}
         <div class="skill-subgroups">
           ${group.subgroups
             .map(
@@ -848,9 +940,7 @@
 
         return `
       <div class="${cls.join(" ")}">
-        <div class="skill-card-head">
-          <h4>${escapeHtml(group.category)}</h4>
-        </div>
+        ${renderHead(group.category)}
         <div class="skill-tags">${renderTags(group.items)}</div>
       </div>`;
       })
