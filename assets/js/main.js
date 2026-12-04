@@ -1882,8 +1882,26 @@
   const botCloseBtn = document.getElementById("botCloseBtn");
   const botResetBtn = document.getElementById("botResetBtn");
   const botQuickChips = document.getElementById("botQuickChips");
+  const botProactiveToast = document.getElementById("botProactiveToast");
+  const botToastTrigger = document.getElementById("botToastTrigger");
+  const botToastClose = document.getElementById("botToastClose");
 
   if (botRoot && botFab && botPanel && botMessages && botForm && botInput) {
+    let toastDismissed = false;
+    const hideProactiveToast = (permanent = true) => {
+      if (permanent) toastDismissed = true;
+      if (botProactiveToast) {
+        botProactiveToast.classList.remove("is-visible");
+        botProactiveToast.setAttribute("aria-hidden", "true");
+      }
+    };
+
+    const showProactiveToast = () => {
+      if (!botProactiveToast || toastDismissed || botRoot.classList.contains("is-open")) return;
+      botProactiveToast.classList.add("is-visible");
+      botProactiveToast.setAttribute("aria-hidden", "false");
+    };
+
     const toggleBot = (forceOpen) => {
       const nextOpen =
         typeof forceOpen === "boolean" ? forceOpen : !botRoot.classList.contains("is-open");
@@ -1891,6 +1909,7 @@
       botFab.setAttribute("aria-expanded", String(nextOpen));
       botPanel.setAttribute("aria-hidden", String(!nextOpen));
       if (nextOpen) {
+        hideProactiveToast(true);
         setTimeout(() => botInput.focus(), 140);
       }
     };
@@ -2174,6 +2193,30 @@
     };
 
     resetConversation();
+
+    // Pop a proactive welcome bubble right after the page reveals past the preloader
+    const scheduleProactiveGreeting = () => {
+      let attempts = 0;
+      const timer = setInterval(() => {
+        attempts += 1;
+        const stillPreloading = document.body.classList.contains("is-preloading");
+        if (!stillPreloading || attempts >= 16) {
+          clearInterval(timer);
+          setTimeout(showProactiveToast, 450);
+        }
+      }, 220);
+    };
+    scheduleProactiveGreeting();
+
+    if (botToastTrigger) {
+      botToastTrigger.addEventListener("click", () => toggleBot(true));
+    }
+    if (botToastClose) {
+      botToastClose.addEventListener("click", (e) => {
+        e.stopPropagation();
+        hideProactiveToast(true);
+      });
+    }
 
     botFab.addEventListener("click", () => toggleBot());
     if (botCloseBtn) botCloseBtn.addEventListener("click", () => toggleBot(false));
