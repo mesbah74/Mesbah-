@@ -1869,4 +1869,348 @@
       }
     });
   });
+
+  /* ------------------------------------------------------------------------
+     14. Smart Local Portfolio Assistant Bot (Strictly Grounded in PORTFOLIO_DATA)
+     ------------------------------------------------------------------------ */
+  const botRoot = document.getElementById("portfolioBot");
+  const botFab = document.getElementById("portfolioBotFab");
+  const botPanel = document.getElementById("portfolioBotPanel");
+  const botMessages = document.getElementById("botMessages");
+  const botForm = document.getElementById("botForm");
+  const botInput = document.getElementById("botInput");
+  const botCloseBtn = document.getElementById("botCloseBtn");
+  const botResetBtn = document.getElementById("botResetBtn");
+  const botQuickChips = document.getElementById("botQuickChips");
+
+  if (botRoot && botFab && botPanel && botMessages && botForm && botInput) {
+    const toggleBot = (forceOpen) => {
+      const nextOpen =
+        typeof forceOpen === "boolean" ? forceOpen : !botRoot.classList.contains("is-open");
+      botRoot.classList.toggle("is-open", nextOpen);
+      botFab.setAttribute("aria-expanded", String(nextOpen));
+      botPanel.setAttribute("aria-hidden", String(!nextOpen));
+      if (nextOpen) {
+        setTimeout(() => botInput.focus(), 140);
+      }
+    };
+
+    const appendBotMessage = (sender, htmlBody, actions = []) => {
+      const msg = document.createElement("div");
+      msg.className = `bot-msg ${sender === "user" ? "is-user" : "is-bot"}`;
+      const actionHtml =
+        Array.isArray(actions) && actions.length
+          ? `<div class="bot-msg-actions">${actions
+              .map((act) => {
+                if (act.download) {
+                  return `<a href="${escapeHtml(act.href)}" download="${escapeHtml(
+                    act.download
+                  )}" class="bot-action-btn">${escapeHtml(act.label)} ↓</a>`;
+                }
+                if (act.external) {
+                  return `<a href="${escapeHtml(
+                    act.href
+                  )}" target="_blank" rel="noopener noreferrer" class="bot-action-btn">${escapeHtml(
+                    act.label
+                  )} ↗</a>`;
+                }
+                return `<button type="button" class="bot-action-btn" data-bot-jump="${escapeHtml(
+                  act.href
+                )}">${escapeHtml(act.label)} ↗</button>`;
+              })
+              .join("")}</div>`
+          : "";
+      msg.innerHTML = `<div class="bot-bubble">${htmlBody}${actionHtml}</div>`;
+      botMessages.appendChild(msg);
+      botMessages.scrollTop = botMessages.scrollHeight;
+    };
+
+    const answerPortfolioQuestion = (rawQuery) => {
+      const q = (rawQuery || "").trim().toLowerCase();
+      if (!q) return null;
+
+      const hasAny = (words) => words.some((w) => q.includes(w));
+      const publications = (data.aboutPage && data.aboutPage.publications) || [];
+      const activities = (data.aboutPage && data.aboutPage.activitiesAndAwards) || [];
+      const skillsList = (data.aboutPage && data.aboutPage.skills) || [];
+      const experienceList = (data.aboutPage && data.aboutPage.experience) || [];
+      const edu = data.education || {};
+      const brand = data.brand || {};
+      const contact = data.contactPage || {};
+
+      // 1. Specific Paper Match
+      const matchedPaper = publications.find((p) => {
+        const hay = `${p.title} ${p.venue} ${p.authors || ""} ${p.venueDetail || ""}`.toLowerCase();
+        const tokens = ["sevfusion", "trimodnet", "potatohynet", "trustlens", "iccit", "icrest", "icctass", "lemon", "potato", "modulation", "sustainable media", "diagnosis"];
+        return tokens.some((tok) => q.includes(tok) && hay.includes(tok));
+      });
+      if (matchedPaper) {
+        const actions = [{ label: "View in Research", href: "#research" }];
+        if (matchedPaper.link) {
+          actions.push({ label: matchedPaper.linkLabel || "Read Feature", href: matchedPaper.link, external: true });
+        }
+        return {
+          html: `<p><strong>${escapeHtml(matchedPaper.title)}</strong></p>
+            <p><strong>Venue:</strong> ${escapeHtml(matchedPaper.venue)}<br/>
+            <strong>Author Role:</strong> ${escapeHtml(matchedPaper.authors || "Mesbah Uddin Bhuiyan")}<br/>
+            <strong>Status:</strong> ${escapeHtml(matchedPaper.status)}</p>
+            ${matchedPaper.venueDetail ? `<p>${escapeHtml(matchedPaper.venueDetail)}</p>` : ""}`,
+          actions
+        };
+      }
+
+      // 2. Specific Award / Activity Match
+      const matchedActivity = activities.find((a) => {
+        const hay = `${a.title} ${a.organization} ${a.details}`.toLowerCase();
+        const tokens = ["prompt battle", "dev fest", "daffodil", "cisco", "it essentials", "seminar", "transparency"];
+        return tokens.some((tok) => q.includes(tok) && hay.includes(tok));
+      });
+      if (matchedActivity) {
+        const actions = [{ label: "View Activities & Awards", href: "#activities" }];
+        if (matchedActivity.link) {
+          actions.push({ label: matchedActivity.linkLabel || "Details", href: matchedActivity.link, external: true });
+        }
+        return {
+          html: `<p><strong>${escapeHtml(matchedActivity.title)}</strong> (${escapeHtml(matchedActivity.year)})</p>
+            <p><strong>Organization:</strong> ${escapeHtml(matchedActivity.organization)}</p>
+            <p>${escapeHtml(matchedActivity.details)}</p>`,
+          actions
+        };
+      }
+
+      // 3. Unlisted Personal Info Guardrail (e.g., CGPA, phone, age)
+      if (hasAny(["cgpa", "gpa", "grade", "marks", "result", "phone", "mobile", "whatsapp", "age", "birth", "salary", "gf", "married"])) {
+        return {
+          html: `<p>Sorry, that specific personal detail (like CGPA/grades or phone number) is not listed on this portfolio.</p>
+            <p>You can see Mesbah&apos;s academic institutions (<strong>${escapeHtml(edu.shortUniversity || "AIUB")}</strong>, HSC &amp; SSC) or reach out directly via email at <strong>${escapeHtml(contact.email || "ratulmesbah@gmail.com")}</strong>.</p>`,
+          actions: [
+            { label: "Education", href: "#education" },
+            { label: "Contact", href: "#contact" }
+          ]
+        };
+      }
+
+      // 4. University / Education / HSC / SSC
+      if (hasAny(["university", "versity", "varsity", "uni", "aiub", "college", "school", "hsc", "ssc", "laboratory", "feni", "pilot", "study", "studying", "education", "degree", "dept", "department", "poro", "porashona", "kothay por"])) {
+        const schoolsHtml = Array.isArray(edu.schoolHistory)
+          ? edu.schoolHistory
+              .map((s) => `<li><strong>${escapeHtml(s.level)}:</strong> ${escapeHtml(s.institution)} (${escapeHtml(s.group)})</li>`)
+              .join("")
+          : "";
+        return {
+          html: `<p>Mesbah studies at <strong>${escapeHtml(edu.university)}</strong>:</p>
+            <ul>
+              <li><strong>Degree:</strong> ${escapeHtml(edu.degree)}</li>
+              <li><strong>Status:</strong> ${escapeHtml(edu.status)} · ${escapeHtml(edu.location)}</li>
+              ${schoolsHtml}
+            </ul>`,
+          actions: [{ label: "Go to Education", href: "#education" }]
+        };
+      }
+
+      // 5. Research & Publications
+      if (hasAny(["research", "paper", "publication", "published", "accepted", "author", "1st", "3rd", "4th", "conference", "journal", "gnn", "federated", "computer vision", "deep learning", "interests"])) {
+        const paperBullets = publications
+          .map(
+            (p) =>
+              `<li><strong>${escapeHtml(p.venue)}</strong> (${escapeHtml(p.status)}): ${escapeHtml(p.title)} — <em>${escapeHtml(p.authors || "")}</em></li>`
+          )
+          .join("");
+        return {
+          html: `<p>Mesbah focuses on <strong>${escapeHtml((data.researchInterests || []).join(", "))}</strong> and currently lists <strong>${publications.length} research works</strong>:</p>
+            <ul>${paperBullets}</ul>`,
+          actions: [{ label: "Go to Research", href: "#research" }]
+        };
+      }
+
+      // 6. Specific Skill or General Skills & Tools
+      const allSkillFlat = [];
+      skillsList.forEach((grp) => {
+        if (Array.isArray(grp.items)) {
+          grp.items.forEach((it) => allSkillFlat.push({ cat: grp.category, item: it }));
+        }
+        if (Array.isArray(grp.subgroups)) {
+          grp.subgroups.forEach((sub) => {
+            (sub.items || []).forEach((it) => allSkillFlat.push({ cat: `${grp.category} · ${sub.title}`, item: it }));
+          });
+        }
+      });
+      const matchedSkills = allSkillFlat.filter((entry) => {
+        const low = entry.item.toLowerCase();
+        return low.length >= 2 && (q.includes(low) || (low === "c++" && q.includes("cpp")));
+      });
+      if (matchedSkills.length) {
+        const uniqueItems = Array.from(new Set(matchedSkills.map((m) => `<strong>${escapeHtml(m.item)}</strong> (${escapeHtml(m.cat)})`)));
+        return {
+          html: `<p>Yes! Mesbah&apos;s Skills &amp; Tools stack includes ${uniqueItems.slice(0, 6).join(", ")}.</p>`,
+          actions: [{ label: "Explore All Skills", href: "#skills" }]
+        };
+      }
+      if (hasAny(["skill", "skills", "tool", "tools", "tech", "stack", "language", "programming", "framework", "database", "frontend", "backend", "concepts"])) {
+        const summaryLines = skillsList
+          .map((grp) => {
+            if (Array.isArray(grp.subgroups)) {
+              const names = grp.subgroups.map((s) => `${escapeHtml(s.title)}: ${escapeHtml((s.items || []).join(", "))}`).join(" · ");
+              return `<li><strong>${escapeHtml(grp.category)}:</strong> ${names}</li>`;
+            }
+            return `<li><strong>${escapeHtml(grp.category)}:</strong> ${escapeHtml((grp.items || []).join(", "))}</li>`;
+          })
+          .join("");
+        return {
+          html: `<p>Here is Mesbah&apos;s technical stack from his portfolio:</p><ul>${summaryLines}</ul>`,
+          actions: [{ label: "Go to Skills & Tools", href: "#skills" }]
+        };
+      }
+
+      // 7. Activities & Awards
+      if (hasAny(["award", "awards", "prize", "poster", "honor", "achievement", "achievements", "activity", "activities", "competition", "contest", "certificate", "certification"])) {
+        const listHtml = activities
+          .map((a) => `<li><strong>${escapeHtml(a.title)}</strong> (${escapeHtml(a.year)}) — ${escapeHtml(a.organization)}</li>`)
+          .join("");
+        return {
+          html: `<p>Mesbah&apos;s featured awards &amp; activities:</p><ul>${listHtml}</ul>`,
+          actions: [{ label: "Go to Activities & Awards", href: "#activities" }]
+        };
+      }
+
+      // 8. Experience
+      if (hasAny(["experience", "intern", "internship", "job", "work history", "career", "role"])) {
+        const expHtml = experienceList
+          .map((e) => `<li><strong>${escapeHtml(e.role)}</strong> at ${escapeHtml(e.organization)} (${escapeHtml(e.period)}): ${escapeHtml(e.details)}</li>`)
+          .join("");
+        return {
+          html: `<ul>${expHtml}</ul>`,
+          actions: [{ label: "Go to Experience", href: "#experience" }]
+        };
+      }
+
+      // 9. Projects
+      if (hasAny(["project", "projects", "work", "app", "experiments"])) {
+        return {
+          html: `<p>Mesbah builds <strong>AI, Machine Learning, Deep Learning, Computer Vision</strong> and full-stack web solutions. His project showcase is being updated cleanly—you can also browse his repositories on GitHub (<strong>@mesbah74</strong>).</p>`,
+          actions: [
+            { label: "Go to Projects", href: "#projects" },
+            { label: "GitHub @mesbah74", href: "https://github.com/mesbah74", external: true }
+          ]
+        };
+      }
+
+      // 10. CV / Resume
+      if (hasAny(["cv", "resume", "biodata", "download", "pdf"])) {
+        return {
+          html: `<p>You can download Mesbah Uddin Bhuiyan&apos;s latest <strong>CV (PDF)</strong> directly using the button below.</p>`,
+          actions: [
+            {
+              label: "Download CV",
+              href: "./assets/files/CV_Mesbah_Uddin_Bhuiyan.pdf?v=57",
+              download: "Mesbah_Uddin_Bhuiyan_CV.pdf"
+            }
+          ]
+        };
+      }
+
+      // 11. Contact & Social Links & Location
+      if (hasAny(["contact", "email", "mail", "gmail", "reach", "hire", "collaborate", "linkedin", "researchgate", "github", "facebook", "social", "location", "dhaka", "bangladesh", "where", "kothay thak"])) {
+        const socialsLinks = (contact.socials || [])
+          .map((s) => `<li><strong>${escapeHtml(s.label)}:</strong> ${escapeHtml(s.handle)}</li>`)
+          .join("");
+        return {
+          html: `<p>You can reach Mesbah directly at <strong>${escapeHtml(contact.email)}</strong> (Location: <strong>${escapeHtml(contact.location)}</strong>).</p>
+            <ul>${socialsLinks}</ul>`,
+          actions: [
+            { label: "Go to Contact Form", href: "#contact" },
+            { label: "GitHub", href: "https://github.com/mesbah74", external: true }
+          ]
+        };
+      }
+
+      // 12. Who / Intro / Name
+      if (hasAny(["who", "about", "mesbah", "name", "intro", "bio", "profile", "ke ", "parichoy", "tell me about"])) {
+        return {
+          html: `<p><strong>${escapeHtml(brand.fullName)}</strong> (<strong>@mesbah74</strong>) — ${escapeHtml(
+            (brand.roleLines || []).join(" · ")
+          )}.</p><p>${escapeHtml((data.home && data.home.introBio) || "")}</p>`,
+          actions: [
+            { label: "Education", href: "#education" },
+            { label: "Research", href: "#research" }
+          ]
+        };
+      }
+
+      // 13. Greetings
+      if (hasAny(["hi", "hello", "hey", "salam", "assalamu", "kemon", "hola", "namaste"])) {
+        return {
+          html: `<p>Hello! Ask me anything about <strong>Mesbah Uddin Bhuiyan&apos;s portfolio</strong> — his university (AIUB), HSC/SSC schools, accepted research papers, skills, awards, CV, or contact links.</p>`,
+          actions: []
+        };
+      }
+
+      // 14. Strict Out-of-Portfolio Guardrail
+      return {
+        html: `<p>I only answer questions using information from <strong>Mesbah&apos;s portfolio</strong> (University &amp; Education, Research Papers, Skills &amp; Tools, Activities &amp; Awards, Experience, CV, and Contact details).</p>
+          <p>Try asking something like <em>&ldquo;Which university?&rdquo;</em>, <em>&ldquo;Accepted papers?&rdquo;</em>, or tap one of the quick topics below.</p>`,
+        actions: [{ label: "Contact Mesbah", href: "#contact" }]
+      };
+    };
+
+    const resetConversation = () => {
+      botMessages.innerHTML = "";
+      appendBotMessage(
+        "bot",
+        `<p>Hi! I&apos;m Mesbah&apos;s portfolio assistant. Ask me anything about his <strong>university, research papers, skills, awards,</strong> or <strong>contact details</strong>.</p>`
+      );
+    };
+
+    const handleQuestionSubmit = (text) => {
+      const clean = (text || "").trim();
+      if (!clean) return;
+      appendBotMessage("user", `<p>${escapeHtml(clean)}</p>`);
+      const reply = answerPortfolioQuestion(clean);
+      if (reply) {
+        setTimeout(() => {
+          appendBotMessage("bot", reply.html, reply.actions);
+        }, 160);
+      }
+    };
+
+    resetConversation();
+
+    botFab.addEventListener("click", () => toggleBot());
+    if (botCloseBtn) botCloseBtn.addEventListener("click", () => toggleBot(false));
+    if (botResetBtn) botResetBtn.addEventListener("click", () => resetConversation());
+
+    botForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = botInput.value;
+      botInput.value = "";
+      handleQuestionSubmit(val);
+    });
+
+    if (botQuickChips) {
+      botQuickChips.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-bot-q]");
+        if (!chip) return;
+        handleQuestionSubmit(chip.dataset.botQ || chip.textContent);
+      });
+    }
+
+    botMessages.addEventListener("click", (e) => {
+      const jumpBtn = e.target.closest("[data-bot-jump]");
+      if (!jumpBtn) return;
+      const sel = jumpBtn.dataset.botJump;
+      const target = sel ? document.querySelector(sel) : null;
+      if (target) {
+        if (window.innerWidth <= 600) toggleBot(false);
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.add("section-cpp-focus");
+        setTimeout(() => target.classList.remove("section-cpp-focus"), 1900);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && botRoot.classList.contains("is-open")) {
+        toggleBot(false);
+      }
+    });
+  }
 })();

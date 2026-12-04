@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./assets/css/style.css?v=56" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=58" />
 </head>
 <body data-page="home" data-base="." class="is-preloading">
   <!-- Global Subtle Cursor Ambient Light -->
@@ -268,7 +268,7 @@
         </div>
 
         <a
-          href="./assets/files/CV_Mesbah_Uddin_Bhuiyan.pdf?v=56"
+          href="./assets/files/CV_Mesbah_Uddin_Bhuiyan.pdf?v=57"
           download="Mesbah_Uddin_Bhuiyan_CV.pdf"
           class="cv-download-card"
           id="cvDownloadCard"
@@ -306,7 +306,7 @@
       <div class="hero-right" id="heroPortraitStage">
         <div class="hero-portrait-card" id="heroPortraitCard">
           <div class="hero-portrait-wrap is-assembling" id="heroPortraitWrap">
-            <img src="./assets/img/mesbah.png?v=56" alt="Mesbah Uddin Bhuiyan" id="heroPortraitImg" />
+            <img src="./assets/img/mesbah.png?v=57" alt="Mesbah Uddin Bhuiyan" id="heroPortraitImg" />
             <canvas class="portrait-cube-canvas" id="portraitCubeCanvas" aria-hidden="true"></canvas>
           </div>
           <button type="button" class="cube-replay-btn" id="replayCubeBtn" title="Replay 3D Cube Assembly" aria-label="Replay 3D Cube Assembly">↻</button>
@@ -444,7 +444,7 @@
             <span class="pulse-ring" aria-hidden="true"></span>
             <span class="pulse-ring pulse-ring-delay" aria-hidden="true"></span>
             <div class="footer-avatar" data-avatar-box>
-              <img src="./assets/img/mesbah.png?v=56" alt="Mesbah Uddin Bhuiyan" />
+              <img src="./assets/img/mesbah.png?v=57" alt="Mesbah Uddin Bhuiyan" />
             </div>
           </div>
           <div>
@@ -522,7 +522,74 @@
     </div>
   </footer>
 
-  <script src="./assets/js/data.js?v=56"></script>
-  <script src="./assets/js/main.js?v=56"></script>
+  <!-- Smart Local Portfolio Assistant Bot (Answers strictly from Portfolio Data) -->
+  <div class="portfolio-bot" id="portfolioBot">
+    <button
+      type="button"
+      class="bot-fab"
+      id="portfolioBotFab"
+      aria-label="Ask Portfolio Assistant"
+      aria-expanded="false"
+      aria-controls="portfolioBotPanel"
+    >
+      <span class="bot-fab-avatar" aria-hidden="true">
+        <img src="./assets/img/mesbah.png?v=57" alt="" />
+        <span class="bot-fab-dot"></span>
+      </span>
+      <span class="bot-fab-text">Ask Portfolio</span>
+    </button>
+
+    <section
+      class="bot-panel"
+      id="portfolioBotPanel"
+      aria-label="Portfolio Assistant Chat"
+      aria-hidden="true"
+    >
+      <header class="bot-panel-head">
+        <div class="bot-head-info">
+          <span class="bot-head-avatar" aria-hidden="true">
+            <img src="./assets/img/mesbah.png?v=57" alt="" />
+          </span>
+          <div>
+            <h3 class="bot-head-title">Mesbah&apos;s Portfolio Bot</h3>
+            <p class="bot-head-sub">
+              <span class="bot-status-dot" aria-hidden="true"></span>
+              Portfolio-only Q&amp;A
+            </p>
+          </div>
+        </div>
+        <div class="bot-head-actions">
+          <button type="button" class="bot-icon-btn" id="botResetBtn" title="Reset conversation" aria-label="Reset conversation">↺</button>
+          <button type="button" class="bot-icon-btn" id="botCloseBtn" title="Close assistant" aria-label="Close assistant">✕</button>
+        </div>
+      </header>
+
+      <div class="bot-messages" id="botMessages" aria-live="polite"></div>
+
+      <div class="bot-quick-chips" id="botQuickChips" aria-label="Suggested questions">
+        <button type="button" class="bot-chip" data-bot-q="Which university and school?">University?</button>
+        <button type="button" class="bot-chip" data-bot-q="Tell me about your research papers">Research Papers</button>
+        <button type="button" class="bot-chip" data-bot-q="What are your skills and tools?">Skills &amp; Tools</button>
+        <button type="button" class="bot-chip" data-bot-q="Activities and awards?">Awards</button>
+        <button type="button" class="bot-chip" data-bot-q="How can I contact you or get your CV?">Contact &amp; CV</button>
+      </div>
+
+      <form class="bot-input-form" id="botForm" autocomplete="off">
+        <input
+          type="text"
+          class="bot-input"
+          id="botInput"
+          placeholder="Ask about university, papers, skills..."
+          aria-label="Ask a question about Mesbah's portfolio"
+        />
+        <button type="submit" class="bot-send-btn" aria-label="Send question">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <script src="./assets/js/data.js?v=58"></script>
+  <script src="./assets/js/main.js?v=58"></script>
 </body>
 </html>
