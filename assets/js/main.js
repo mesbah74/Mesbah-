@@ -616,8 +616,11 @@
             const dy = projected[i].y - projected[j].y;
             const dist = Math.hypot(dx, dy);
             if (dist < 145) {
-              const alpha = (1 - dist / 145) * 0.16;
-              ctx.strokeStyle = `rgba(69, 92, 233, ${alpha.toFixed(3)})`;
+              const isDarkTheme = document.documentElement.getAttribute("data-theme") !== "light";
+              const alpha = (1 - dist / 145) * (isDarkTheme ? 0.24 : 0.16);
+              ctx.strokeStyle = isDarkTheme
+                ? `rgba(123, 143, 255, ${alpha.toFixed(3)})`
+                : `rgba(69, 92, 233, ${alpha.toFixed(3)})`;
               ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.moveTo(projected[i].x, projected[i].y);
@@ -627,9 +630,17 @@
           }
         }
 
+        const isDarkNode = document.documentElement.getAttribute("data-theme") !== "light";
         projected.forEach((p, idx) => {
           const r = 1.6 + p.depth * 1.4;
-          ctx.fillStyle = idx % 4 === 0 ? "rgba(197, 150, 43, 0.45)" : "rgba(69, 92, 233, 0.35)";
+          ctx.fillStyle =
+            idx % 4 === 0
+              ? isDarkNode
+                ? "rgba(234, 184, 92, 0.62)"
+                : "rgba(197, 150, 43, 0.45)"
+              : isDarkNode
+              ? "rgba(123, 143, 255, 0.5)"
+              : "rgba(69, 92, 233, 0.35)";
           ctx.beginPath();
           ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
           ctx.fill();
@@ -1772,4 +1783,90 @@
       }, 1500);
     }
   }
+
+  /* ------------------------------------------------------------------------
+     13. Dark / Light Mode Switcher with Circular Bloom Reveal Effect
+     ------------------------------------------------------------------------ */
+  const themeButtons = Array.from(document.querySelectorAll("[data-theme-toggle]"));
+  const getActiveTheme = () =>
+    document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+
+  const syncThemeButtons = (theme) => {
+    const nextAction = theme === "dark" ? "Light Mode" : "Dark Mode";
+    const ariaText = `Switch to ${nextAction}`;
+    themeButtons.forEach((btn) => {
+      btn.setAttribute("aria-label", ariaText);
+      const labelEl = btn.querySelector(".theme-toggle-label");
+      if (labelEl) labelEl.textContent = nextAction;
+    });
+  };
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch (_err) {
+      // ignore storage errors
+    }
+    syncThemeButtons(theme);
+  };
+
+  const spawnThemeRipple = (x, y, nextTheme) => {
+    const ring = document.createElement("span");
+    ring.className = `theme-ripple-ring is-${nextTheme}`;
+    const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    ring.style.left = `${x}px`;
+    ring.style.top = `${y}px`;
+    ring.style.setProperty("--ripple-size", `${Math.ceil(maxR * 2)}px`);
+    document.body.appendChild(ring);
+    requestAnimationFrame(() => ring.classList.add("is-expanding"));
+    setTimeout(() => ring.remove(), 760);
+  };
+
+  syncThemeButtons(getActiveTheme());
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const current = getActiveTheme();
+      const next = current === "dark" ? "light" : "dark";
+
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      btn.classList.remove("is-spinning");
+      void btn.offsetWidth;
+      btn.classList.add("is-spinning");
+      setTimeout(() => btn.classList.remove("is-spinning"), 580);
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      spawnThemeRipple(x, y, next);
+
+      if (!prefersReduced && typeof document.startViewTransition === "function") {
+        const transition = document.startViewTransition(() => {
+          applyTheme(next);
+        });
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`]
+            },
+            {
+              duration: 640,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+        });
+      } else {
+        document.documentElement.classList.add("is-theme-fading");
+        applyTheme(next);
+        setTimeout(() => document.documentElement.classList.remove("is-theme-fading"), 450);
+      }
+    });
+  });
 })();
