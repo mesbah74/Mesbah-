@@ -1888,7 +1888,12 @@
 
   if (botRoot && botFab && botPanel && botMessages && botForm && botInput) {
     let toastDismissed = false;
+    let toastAutoHideTimer = null;
     const hideProactiveToast = (permanent = true) => {
+      if (toastAutoHideTimer) {
+        clearTimeout(toastAutoHideTimer);
+        toastAutoHideTimer = null;
+      }
       if (permanent) toastDismissed = true;
       if (botProactiveToast) {
         botProactiveToast.classList.remove("is-visible");
@@ -1900,6 +1905,8 @@
       if (!botProactiveToast || toastDismissed || botRoot.classList.contains("is-open")) return;
       botProactiveToast.classList.add("is-visible");
       botProactiveToast.setAttribute("aria-hidden", "false");
+      if (toastAutoHideTimer) clearTimeout(toastAutoHideTimer);
+      toastAutoHideTimer = setTimeout(() => hideProactiveToast(true), 5500);
     };
 
     const toggleBot = (forceOpen) => {
