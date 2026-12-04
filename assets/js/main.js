@@ -2257,6 +2257,12 @@
       }
     });
 
+    document.addEventListener("pointerdown", (e) => {
+      if (botRoot.classList.contains("is-open") && !botRoot.contains(e.target)) {
+        toggleBot(false);
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && botRoot.classList.contains("is-open")) {
         toggleBot(false);
