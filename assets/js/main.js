@@ -2457,7 +2457,7 @@
       }
 
       // 9. Projects
-      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "work", "app", "experiments"])) {
+      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "work", "app", "experiments"])) {
         const projList = Array.isArray(data.projects) ? data.projects : [];
         if (projList.length) {
           const items = projList
@@ -2469,11 +2469,13 @@
             )
             .join("");
           const actions = [{ label: "Go to Projects", href: "#projects" }];
-          if (projList[0].githubUrl) {
-            actions.push({ label: "View GitHub Repo", href: projList[0].githubUrl, external: true });
-          }
+          projList.slice(0, 2).forEach((p) => {
+            if (p.githubUrl) {
+              actions.push({ label: p.title.split(" ")[0] + " Repo", href: p.githubUrl, external: true });
+            }
+          });
           return {
-            html: `<p>Here is what Mesbah has featured in his <strong>Projects</strong> section:</p><ul>${items}</ul>`,
+            html: `<p>Here are Mesbah&apos;s featured builds in his <strong>Projects</strong> section:</p><ul>${items}</ul>`,
             actions
           };
         }

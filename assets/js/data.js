@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=63"
+    avatarImage: "assets/img/mesbah.png?v=64"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -433,6 +433,41 @@ window.PORTFOLIO_DATA = {
       services: "PHP · MySQL · MVC",
       summary: "Four-role online quiz & examination platform built with PHP, MySQL, JavaScript, and MVC.",
       accent: "#2dd4bf"
+    },
+    {
+      id: "feddg-gatnet",
+      featured: true,
+      title: "FedDG-GATNet",
+      year: "2026",
+      updated: "May 2026",
+      stars: 0,
+      languages: ["Python", "TensorFlow", "Streamlit"],
+      categories: ["Research", "Development"],
+      overview:
+        "A Federated Dynamic Graph-Based Pneumonia Detection Framework combining fine-tuned EfficientNetV2 512-D embeddings, dynamic k-NN reference graph construction (2,032 graph nodes), EdgeAwareGATv2 graph attention inference, and Grad-CAM explainability. Built with pure Python, Keras 3 / TensorFlow, and Streamlit featuring chest X-ray validation gates, PDF diagnostic reports, JSON prediction export, and healthcare awareness dashboards.",
+      features: [
+        "Fine-tuned EfficientNetV2 512-D feature extraction + EdgeAwareGATv2 graph attention inference",
+        "Dynamic k-NN reference neighborhood graph (2,032 nodes) with normal/pneumonia neighbor breakdown",
+        "Explainable Grad-CAM heatmap overlay side-by-side with uploaded chest radiograph",
+        "Multi-layer OpenCV chest X-ray validation gate rejecting non-radiograph images",
+        "Automated clinical PDF report download and structured JSON prediction export",
+        "Medical awareness dashboard covering symptoms, prevention, emergency warning signs & disclaimer"
+      ],
+      topics: ["deep-learning", "graph-neural-networks", "federated-learning", "efficientnetv2", "grad-cam", "streamlit"],
+      screenshots: [
+        { src: "assets/img/projects/feddg-gatnet/01_home.png", label: "FedDG-GATNet Home & Pipeline" },
+        { src: "assets/img/projects/feddg-gatnet/02_result_summary.png", label: "Prediction Result & Graph Context" },
+        { src: "assets/img/projects/feddg-gatnet/03_result_gradcam.png", label: "Uploaded X-ray vs Grad-CAM & PDF" },
+        { src: "assets/img/projects/feddg-gatnet/04_upload_analysis.png", label: "Chest X-ray Upload & Validation" },
+        { src: "assets/img/projects/feddg-gatnet/05_research_framework.png", label: "Research Architecture & Model Files" },
+        { src: "assets/img/projects/feddg-gatnet/06_awareness_overview.png", label: "Pneumonia Care Guidance" },
+        { src: "assets/img/projects/feddg-gatnet/07_awareness_emergency.png", label: "Emergency Signs & Medical Disclaimer" }
+      ],
+      githubUrl: "https://github.com/mesbah74/FedDG-GATNet",
+      link: "https://github.com/mesbah74/FedDG-GATNet",
+      services: "Python · GATv2 · Streamlit",
+      summary: "Federated dynamic Graph Attention Network for explainable Chest X-ray pneumonia detection with Grad-CAM.",
+      accent: "#2eb872"
     }
   ]
 };
