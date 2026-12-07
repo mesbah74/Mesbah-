@@ -706,101 +706,447 @@
     attachFloatingPreview(homeRecentWork);
   }
 
-  // Work page
-  const workHeadline = document.querySelector("[data-work-headline]");
-  if (workHeadline && data.workPage) workHeadline.textContent = data.workPage.headline;
+  // Projects Showcase (GitHub Repos, Auto-Advancing Screenshot Carousel, Filters & Lightbox)
+  const projectYearSelect = document.getElementById("projectYearSelect");
+  const projectSortBtn = document.getElementById("projectSortBtn");
+  const projectSortLabel = document.getElementById("projectSortLabel");
+  const projectLangFilters = document.getElementById("projectLangFilters");
+  const projectsFeaturedBlock = document.getElementById("projectsFeaturedBlock");
+  const projectsSubhead = document.getElementById("projectsSubhead");
+  const projectsFeaturedGrid = document.getElementById("projectsFeaturedGrid");
+  const projectsMoreBlock = document.getElementById("projectsMoreBlock");
+  const projectsMoreGrid = document.getElementById("projectsMoreGrid");
+  const projectsPagination = document.getElementById("projectsPagination");
 
-  const workFilters = document.getElementById("workFilters");
-  const workListRows = document.getElementById("workListRows");
-  const workGridTiles = document.getElementById("workGridTiles");
-  const workListSection = document.getElementById("workListSection");
-  const workGridSection = document.getElementById("workGridSection");
-  const rowsViewBtn = document.getElementById("rowsViewBtn");
-  const columnsViewBtn = document.getElementById("columnsViewBtn");
+  const projectLightbox = document.getElementById("projectLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxLabel = document.getElementById("lightboxLabel");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  const lightboxPrevBtn = document.getElementById("lightboxPrevBtn");
+  const lightboxNextBtn = document.getElementById("lightboxNextBtn");
 
-  if (workFilters && workListRows && workGridTiles) {
-    let activeCategory = "All";
+  if (projectsFeaturedGrid && projectLangFilters) {
+    const allProjects = Array.isArray(data.projects) ? data.projects : [];
+    let activeLang = "All";
+    let activeYear = "All";
+    let sortMode = "featured"; // "featured" | "newest" | "oldest"
+    let moreLimit = 4;
+    let activeCarouselTimers = [];
 
-    const renderWorkProjects = () => {
-      const filtered =
-        activeCategory === "All"
-          ? data.projects
-          : data.projects.filter((p) => (p.categories || []).includes(activeCategory));
+    let lightboxState = { slides: [], index: 0, title: "" };
 
-      workListRows.innerHTML = filtered
-        .map(
-          (p) => `
-        <a href="${escapeHtml(p.link || "#")}" class="work-row" data-preview-title="${escapeHtml(
-            p.title
-          )}" data-preview-accent="${escapeHtml(p.accent || "#1c1d20")}">
-          <h4 class="work-row-title">${escapeHtml(p.title)}</h4>
-          <span class="work-row-meta">${escapeHtml(p.location)}</span>
-          <span class="work-row-meta">${escapeHtml(p.services)}</span>
-          <span class="work-row-meta work-row-year">${escapeHtml(p.year)}</span>
-        </a>`
-        )
-        .join("");
-
-      workGridTiles.innerHTML = filtered
-        .map(
-          (p) => `
-        <a href="${escapeHtml(p.link || "#")}" class="work-tile">
-          <div class="work-tile-thumb" style="background: ${escapeHtml(p.accent || "#1c1d20")}; color: #fff;">
-            <span class="eyebrow">${escapeHtml((p.categories || []).join(" · "))}</span>
-            <p style="margin-top:0.5rem;opacity:0.9;">${escapeHtml(p.summary || "")}</p>
-          </div>
-          <h4 class="work-tile-title">${escapeHtml(p.title)}</h4>
-          <div class="work-tile-meta">
-            <span>${escapeHtml(p.services)}</span>
-            <span>${escapeHtml(p.year)}</span>
-          </div>
-        </a>`
-        )
-        .join("");
-
-      attachFloatingPreview(workListRows);
+    const updateLightboxView = () => {
+      if (!projectLightbox || !lightboxImg || !lightboxState.slides.length) return;
+      const total = lightboxState.slides.length;
+      const idx = ((lightboxState.index % total) + total) % total;
+      lightboxState.index = idx;
+      const item = lightboxState.slides[idx];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = `${lightboxState.title} — ${item.label || `Screenshot ${idx + 1}`}`;
+      if (lightboxLabel) lightboxLabel.textContent = item.label || lightboxState.title;
+      if (lightboxCounter) lightboxCounter.textContent = `${idx + 1} / ${total}`;
     };
 
-    const categories = data.workPage.categories || ["All"];
-    workFilters.innerHTML = categories
-      .map((cat) => {
-        const count =
-          cat === "All"
-            ? data.projects.length
-            : data.projects.filter((p) => (p.categories || []).includes(cat)).length;
-        const activeCls = cat === activeCategory ? "active" : "";
-        return `<button class="filter-pill ${activeCls}" data-filter="${escapeHtml(cat)}">${escapeHtml(
-          cat
-        )}<sup>${count}</sup></button>`;
-      })
-      .join("");
+    const openProjectLightbox = (slides, startIndex, title) => {
+      if (!projectLightbox || !slides || !slides.length) return;
+      lightboxState = { slides, index: startIndex || 0, title: title || "Project" };
+      updateLightboxView();
+      projectLightbox.classList.add("is-open");
+      projectLightbox.setAttribute("aria-hidden", "false");
+    };
 
-    workFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-filter]");
-      if (!btn) return;
-      activeCategory = btn.dataset.filter;
-      workFilters.querySelectorAll(".filter-pill").forEach((b) => {
-        b.classList.toggle("active", b === btn);
-      });
-      renderWorkProjects();
-    });
+    const closeProjectLightbox = () => {
+      if (!projectLightbox) return;
+      projectLightbox.classList.remove("is-open");
+      projectLightbox.setAttribute("aria-hidden", "true");
+    };
 
-    if (rowsViewBtn && columnsViewBtn && workListSection && workGridSection) {
-      rowsViewBtn.addEventListener("click", () => {
-        rowsViewBtn.classList.add("active");
-        columnsViewBtn.classList.remove("active");
-        workListSection.classList.remove("is-hidden");
-        workGridSection.classList.add("is-hidden");
+    if (projectLightbox) {
+      if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeProjectLightbox);
+      if (lightboxPrevBtn) {
+        lightboxPrevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          lightboxState.index -= 1;
+          updateLightboxView();
+        });
+      }
+      if (lightboxNextBtn) {
+        lightboxNextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          lightboxState.index += 1;
+          updateLightboxView();
+        });
+      }
+      projectLightbox.addEventListener("click", (e) => {
+        if (e.target === projectLightbox) closeProjectLightbox();
       });
-      columnsViewBtn.addEventListener("click", () => {
-        columnsViewBtn.classList.add("active");
-        rowsViewBtn.classList.remove("active");
-        workGridSection.classList.remove("is-hidden");
-        workListSection.classList.add("is-hidden");
+      document.addEventListener("keydown", (e) => {
+        if (!projectLightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeProjectLightbox();
+        if (e.key === "ArrowLeft") {
+          lightboxState.index -= 1;
+          updateLightboxView();
+        }
+        if (e.key === "ArrowRight") {
+          lightboxState.index += 1;
+          updateLightboxView();
+        }
       });
     }
 
-    renderWorkProjects();
+    const checkSvg =
+      '<svg class="project-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    const githubSvg =
+      '<svg class="project-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>';
+    const starSvg =
+      '<svg class="project-star-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    const buildProjectCardHtml = (p, isDetailed) => {
+      const slides = Array.isArray(p.screenshots) ? p.screenshots : [];
+      const langs = Array.isArray(p.languages) ? p.languages : [];
+      const topics = Array.isArray(p.topics) ? p.topics : [];
+      const features = Array.isArray(p.features) ? p.features : [];
+      const firstSlide = slides[0];
+
+      const carouselHtml = slides.length
+        ? `
+        <div class="project-carousel" data-carousel-id="${escapeHtml(p.id)}" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(p.title)} screenshots">
+          ${p.featured && isDetailed ? '<span class="project-featured-badge">Featured</span>' : ""}
+          <span class="project-counter" data-counter>1 / ${slides.length}</span>
+          <div class="project-slide-stage" data-zoom-trigger role="button" tabindex="0" aria-label="View ${escapeHtml(p.title)} screenshot 1 of ${slides.length} full screen">
+            <img class="project-slide-bg" data-bg-img src="${escapeHtml(firstSlide.src)}" alt="" aria-hidden="true" />
+            <img class="project-slide-fg" data-fg-img src="${escapeHtml(firstSlide.src)}" alt="${escapeHtml(p.title)} — ${escapeHtml(firstSlide.label || "Screenshot 1")}" loading="lazy" />
+          </div>
+          <div class="project-scrim" aria-hidden="true"></div>
+          ${
+            slides.length > 1
+              ? `
+            <button type="button" class="project-arrow is-prev" data-prev aria-label="Previous screenshot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="project-arrow is-next" data-next aria-label="Next screenshot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="project-dots" role="group" aria-label="Choose screenshot">
+              ${slides
+                .map(
+                  (s, idx) =>
+                    `<button type="button" class="project-dot ${idx === 0 ? "is-active" : ""}" data-dot="${idx}" aria-label="Go to screenshot ${idx + 1}: ${escapeHtml(s.label || "")}" ${idx === 0 ? 'aria-current="true"' : ""}></button>`
+                )
+                .join("")}
+            </div>`
+              : ""
+          }
+        </div>`
+        : "";
+
+      const langsHtml = langs.length
+        ? `<div class="project-langs">${langs.map((l) => `<span class="project-lang-pill">${escapeHtml(l)}</span>`).join("")}</div>`
+        : "";
+
+      const overviewText = p.overview || p.summary || "";
+      const bodyHtml = isDetailed
+        ? `
+          ${overviewText ? `<div class="project-block"><h4 class="project-label-cap">Overview</h4><p class="project-overview">${escapeHtml(overviewText)}</p></div>` : ""}
+          ${
+            features.length
+              ? `<div class="project-block"><h4 class="project-label-cap">Key Features</h4><ul class="project-features">${features
+                  .map((f) => `<li>${checkSvg}<span>${escapeHtml(f)}</span></li>`)
+                  .join("")}</ul></div>`
+              : ""
+          }`
+        : overviewText
+        ? `<p class="project-overview is-compact">${escapeHtml(overviewText)}</p>`
+        : "";
+
+      const topicsHtml = topics.length
+        ? `<div class="project-topics">${topics.slice(0, 6).map((t) => `<span class="project-topic-pill">${escapeHtml(t)}</span>`).join("")}</div>`
+        : "";
+
+      const starsHtml =
+        typeof p.stars === "number" && p.stars > 0
+          ? `<span class="project-stars">${starSvg}<span>${p.stars}</span></span>`
+          : "";
+
+      const liveBtnHtml = p.liveUrl
+        ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="project-btn is-primary">Live demo ↗</a>`
+        : "";
+
+      const githubBtnHtml = p.githubUrl
+        ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="project-btn is-github">${githubSvg}<span>GitHub</span></a>`
+        : "";
+
+      return `
+        <article class="project-card" data-project-id="${escapeHtml(p.id)}">
+          ${carouselHtml}
+          <div class="project-card-body">
+            <div class="project-head">
+              <h3 class="project-title">${escapeHtml(p.title)}</h3>
+              ${langsHtml}
+            </div>
+            ${bodyHtml}
+            ${topicsHtml}
+            <div class="project-meta-row">
+              <span>Updated ${escapeHtml(p.updated || p.year || "")}</span>
+              ${starsHtml}
+            </div>
+            <div class="project-actions">
+              ${liveBtnHtml}
+              ${githubBtnHtml}
+            </div>
+          </div>
+        </article>`;
+    };
+
+    const bindCarousels = (containerEl) => {
+      if (!containerEl) return;
+      containerEl.querySelectorAll(".project-carousel").forEach((carousel) => {
+        const pid = carousel.dataset.carouselId;
+        const proj = allProjects.find((item) => item.id === pid);
+        const slides = proj && Array.isArray(proj.screenshots) ? proj.screenshots : [];
+        if (!slides.length) return;
+
+        let currentIdx = 0;
+        let isHovered = false;
+        let touchStartX = null;
+
+        const fgImg = carousel.querySelector("[data-fg-img]");
+        const bgImg = carousel.querySelector("[data-bg-img]");
+        const counter = carousel.querySelector("[data-counter]");
+        const stage = carousel.querySelector("[data-zoom-trigger]");
+        const dots = carousel.querySelectorAll("[data-dot]");
+
+        const goToSlide = (nextIdx) => {
+          currentIdx = ((nextIdx % slides.length) + slides.length) % slides.length;
+          const slide = slides[currentIdx];
+          if (fgImg) {
+            fgImg.src = slide.src;
+            fgImg.alt = `${proj.title} — ${slide.label || `Screenshot ${currentIdx + 1}`}`;
+          }
+          if (bgImg) bgImg.src = slide.src;
+          if (counter) counter.textContent = `${currentIdx + 1} / ${slides.length}`;
+          if (stage) {
+            stage.setAttribute(
+              "aria-label",
+              `View ${proj.title} screenshot ${currentIdx + 1} of ${slides.length} full screen`
+            );
+          }
+          dots.forEach((dot, idx) => {
+            const active = idx === currentIdx;
+            dot.classList.toggle("is-active", active);
+            if (active) dot.setAttribute("aria-current", "true");
+            else dot.removeAttribute("aria-current");
+          });
+        };
+
+        const prevBtn = carousel.querySelector("[data-prev]");
+        const nextBtn = carousel.querySelector("[data-next]");
+        if (prevBtn) {
+          prevBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            goToSlide(currentIdx - 1);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            goToSlide(currentIdx + 1);
+          });
+        }
+        dots.forEach((dot) => {
+          dot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            goToSlide(Number(dot.dataset.dot || 0));
+          });
+        });
+
+        if (stage) {
+          stage.addEventListener("click", () => openProjectLightbox(slides, currentIdx, proj.title));
+          stage.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openProjectLightbox(slides, currentIdx, proj.title);
+            }
+          });
+          stage.addEventListener(
+            "touchstart",
+            (e) => {
+              if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+            },
+            { passive: true }
+          );
+          stage.addEventListener(
+            "touchend",
+            (e) => {
+              if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+              const diff = e.changedTouches[0].clientX - touchStartX;
+              touchStartX = null;
+              if (Math.abs(diff) > 38) goToSlide(diff < 0 ? currentIdx + 1 : currentIdx - 1);
+            },
+            { passive: true }
+          );
+        }
+
+        carousel.addEventListener("mouseenter", () => {
+          isHovered = true;
+        });
+        carousel.addEventListener("mouseleave", () => {
+          isHovered = false;
+        });
+
+        if (slides.length > 1) {
+          const timer = setInterval(() => {
+            if (
+              isHovered ||
+              (projectLightbox && projectLightbox.classList.contains("is-open"))
+            ) {
+              return;
+            }
+            goToSlide(currentIdx + 1);
+          }, 4200);
+          activeCarouselTimers.push(timer);
+        }
+      });
+    };
+
+    const populateProjectControls = () => {
+      const langSet = new Set();
+      const yearCounts = {};
+      allProjects.forEach((p) => {
+        (p.languages || []).forEach((l) => langSet.add(l));
+        if (p.year) yearCounts[p.year] = (yearCounts[p.year] || 0) + 1;
+      });
+      const langs = ["All", ...Array.from(langSet).sort()];
+      projectLangFilters.innerHTML = langs
+        .map(
+          (l) =>
+            `<button type="button" class="proj-lang-pill ${l === activeLang ? "is-active" : ""}" data-proj-lang="${escapeHtml(l)}">${escapeHtml(l)}</button>`
+        )
+        .join("");
+
+      if (projectYearSelect) {
+        const years = Object.keys(yearCounts).sort((a, b) => Number(b) - Number(a));
+        projectYearSelect.innerHTML = [
+          `<option value="All">Year: All years</option>`,
+          ...years.map((y) => `<option value="${escapeHtml(y)}">${escapeHtml(y)} (${yearCounts[y]})</option>`)
+        ].join("");
+        projectYearSelect.value = activeYear;
+      }
+    };
+
+    const renderProjectsShowcase = () => {
+      activeCarouselTimers.forEach((t) => clearInterval(t));
+      activeCarouselTimers = [];
+
+      let filtered = allProjects.filter((p) => {
+        const matchesLang = activeLang === "All" || (p.languages || []).includes(activeLang);
+        const matchesYear = activeYear === "All" || String(p.year) === String(activeYear);
+        return matchesLang && matchesYear;
+      });
+
+      if (sortMode === "newest") {
+        filtered = [...filtered].sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+      } else if (sortMode === "oldest") {
+        filtered = [...filtered].sort((a, b) => Number(a.year || 0) - Number(b.year || 0));
+      }
+
+      if (!filtered.length) {
+        if (projectsSubhead) projectsSubhead.classList.add("is-hidden");
+        projectsFeaturedGrid.classList.remove("is-single");
+        projectsFeaturedGrid.innerHTML = `<p class="projects-empty">No projects match this filter yet.</p>`;
+        if (projectsMoreBlock) projectsMoreBlock.classList.add("is-hidden");
+        if (projectsPagination) projectsPagination.classList.add("is-hidden");
+        return;
+      }
+
+      if (sortMode === "featured") {
+        const featuredList = filtered.filter((p) => p.featured);
+        const nonFeaturedList = filtered.filter((p) => !p.featured);
+        const topList = featuredList.length ? featuredList : filtered;
+        const extraList = featuredList.length ? nonFeaturedList : [];
+
+        if (projectsSubhead) {
+          projectsSubhead.textContent = "Featured";
+          projectsSubhead.classList.toggle("is-hidden", !featuredList.length);
+        }
+        projectsFeaturedGrid.classList.toggle("is-single", topList.length === 1);
+        projectsFeaturedGrid.innerHTML = topList.map((p) => buildProjectCardHtml(p, true)).join("");
+        bindCarousels(projectsFeaturedGrid);
+
+        if (projectsMoreBlock && projectsMoreGrid) {
+          if (extraList.length) {
+            projectsMoreBlock.classList.remove("is-hidden");
+            const visibleExtras = extraList.slice(0, moreLimit);
+            projectsMoreGrid.classList.toggle("is-single", visibleExtras.length === 1);
+            projectsMoreGrid.innerHTML = visibleExtras.map((p) => buildProjectCardHtml(p, false)).join("");
+            bindCarousels(projectsMoreGrid);
+
+            if (projectsPagination) {
+              projectsPagination.classList.remove("is-hidden");
+              const remaining = Math.max(0, extraList.length - visibleExtras.length);
+              projectsPagination.innerHTML = `
+                ${remaining > 0 ? `<button type="button" class="project-btn is-github" id="projShowMoreBtn">Show ${Math.min(4, remaining)} more projects</button>` : ""}
+                ${moreLimit > 4 ? `<button type="button" class="project-btn is-github" id="projShowLessBtn">Show less</button>` : ""}
+              `;
+            }
+          } else {
+            projectsMoreBlock.classList.add("is-hidden");
+            projectsMoreGrid.innerHTML = "";
+            if (projectsPagination) projectsPagination.classList.add("is-hidden");
+          }
+        }
+      } else {
+        if (projectsSubhead) projectsSubhead.classList.add("is-hidden");
+        if (projectsMoreBlock) projectsMoreBlock.classList.add("is-hidden");
+        if (projectsPagination) projectsPagination.classList.add("is-hidden");
+        projectsFeaturedGrid.classList.toggle("is-single", filtered.length === 1);
+        projectsFeaturedGrid.innerHTML = filtered.map((p) => buildProjectCardHtml(p, Boolean(p.featured))).join("");
+        bindCarousels(projectsFeaturedGrid);
+      }
+    };
+
+    projectLangFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-proj-lang]");
+      if (!btn) return;
+      activeLang = btn.dataset.projLang || "All";
+      projectLangFilters.querySelectorAll(".proj-lang-pill").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderProjectsShowcase();
+    });
+
+    if (projectYearSelect) {
+      projectYearSelect.addEventListener("change", () => {
+        activeYear = projectYearSelect.value || "All";
+        renderProjectsShowcase();
+      });
+    }
+
+    if (projectSortBtn) {
+      projectSortBtn.addEventListener("click", () => {
+        const order = ["featured", "newest", "oldest"];
+        const labels = { featured: "Featured", newest: "Newest", oldest: "Oldest" };
+        sortMode = order[(order.indexOf(sortMode) + 1) % order.length];
+        if (projectSortLabel) projectSortLabel.textContent = labels[sortMode];
+        renderProjectsShowcase();
+      });
+    }
+
+    if (projectsPagination) {
+      projectsPagination.addEventListener("click", (e) => {
+        if (e.target.closest("#projShowMoreBtn")) {
+          moreLimit += 4;
+          renderProjectsShowcase();
+        } else if (e.target.closest("#projShowLessBtn")) {
+          moreLimit = 4;
+          renderProjectsShowcase();
+        }
+      });
+    }
+
+    populateProjectControls();
+    renderProjectsShowcase();
   }
 
   /* ------------------------------------------------------------------------
@@ -2111,9 +2457,28 @@
       }
 
       // 9. Projects
-      if (hasAny(["project", "projects", "work", "app", "experiments"])) {
+      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "work", "app", "experiments"])) {
+        const projList = Array.isArray(data.projects) ? data.projects : [];
+        if (projList.length) {
+          const items = projList
+            .map(
+              (p) =>
+                `<li><strong>${escapeHtml(p.title)}</strong> (${escapeHtml(
+                  (p.languages || []).join(", ")
+                )} · ${escapeHtml(p.year || "2026")}) — ${escapeHtml(p.summary || p.overview || "")}</li>`
+            )
+            .join("");
+          const actions = [{ label: "Go to Projects", href: "#projects" }];
+          if (projList[0].githubUrl) {
+            actions.push({ label: "View GitHub Repo", href: projList[0].githubUrl, external: true });
+          }
+          return {
+            html: `<p>Here is what Mesbah has featured in his <strong>Projects</strong> section:</p><ul>${items}</ul>`,
+            actions
+          };
+        }
         return {
-          html: `<p>Mesbah builds <strong>AI, Machine Learning, Deep Learning, Computer Vision</strong> and full-stack web solutions. His project showcase is being updated cleanly—you can also browse his repositories on GitHub (<strong>@mesbah74</strong>).</p>`,
+          html: `<p>Mesbah builds <strong>AI, Machine Learning, Deep Learning, Computer Vision</strong> and full-stack web solutions. You can browse his repositories on GitHub (<strong>@mesbah74</strong>).</p>`,
           actions: [
             { label: "Go to Projects", href: "#projects" },
             { label: "GitHub @mesbah74", href: "https://github.com/mesbah74", external: true }

@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=62"
+    avatarImage: "assets/img/mesbah.png?v=63"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -334,7 +334,7 @@ window.PORTFOLIO_DATA = {
         fields: [
           { key: "id", val: "work[]", kind: "pk" },
           { key: "domain", val: "ML & Web" },
-          { key: "status", val: "Updating" }
+          { key: "featured", val: "Quiz Platform" }
         ],
         linksTo: ["person", "research", "skills"]
       },
@@ -388,28 +388,51 @@ window.PORTFOLIO_DATA = {
   },
   projects: [
     {
-      id: "project-1",
-      title: "Coming Soon — ML / Vision Project",
-      location: "AIUB · Dhaka",
-      services: "Deep Learning & Computer Vision",
-      categories: ["Research", "Development"],
+      id: "online-quiz-and-exam-platform",
+      featured: true,
+      title: "Online Quiz And Exam Platform",
       year: "2026",
-      summary: "Placeholder entry — share your project details to update this card.",
-      link: "#",
-      accent: "#455CE9",
-      image: ""
-    },
-    {
-      id: "project-2",
-      title: "Coming Soon — Federated / GNN Work",
-      location: "Research",
-      services: "Federated Learning & GNN",
-      categories: ["Research"],
-      year: "2026",
-      summary: "Placeholder entry — share your research or paper details to update this card.",
-      link: "#",
-      accent: "#9A7419",
-      image: ""
+      updated: "May 2026",
+      stars: 0,
+      languages: ["PHP", "JavaScript", "CSS"],
+      categories: ["Development"],
+      overview:
+        "A web-based quiz and examination system built with PHP, MySQL, and the MVC architectural pattern, featuring role-based access control for four user roles: Admin, Instructor, Teaching Assistant (TA), and Student. Instructors create courses and timed quizzes from a question bank, manage enrollments and TAs, and track analytics; TAs answer questions, run doubt-clearing sessions, and monitor at-risk students; Students attempt timed graded or practice quizzes and check leaderboards; Admins manage approvals, integrity reports, platform settings, and audit logs.",
+      features: [
+        "Four-role RBAC system: Admin, Instructor, Teaching Assistant (TA), and Student",
+        "Timed graded & practice quizzes with question banks, options, and attempt scoring",
+        "Instructor course analytics, enrollment requests, and JSON API endpoints",
+        "TA workflows for Q&A answers, doubt-clearing bookings, and at-risk student alerts",
+        "Student dashboard with leaderboard, course materials, and performance history",
+        "Admin panel with instructor approvals, integrity reports, announcements & audit logs"
+      ],
+      topics: ["academic-project", "exam-system", "mvc", "mysql", "mysqli", "php"],
+      screenshots: [
+        { src: "assets/img/projects/online-quiz/Admin_Dashboard.jpg", label: "Admin Dashboard" },
+        { src: "assets/img/projects/online-quiz/Admin_AuditLogs.jpg", label: "Recent Audit Logs" },
+        { src: "assets/img/projects/online-quiz/Instructor_Dashboard.jpeg", label: "Instructor Dashboard" },
+        { src: "assets/img/projects/online-quiz/Student_Dashbord.png", label: "Student Dashboard" },
+        { src: "assets/img/projects/online-quiz/Admin_User_Control.jpg", label: "Admin User Control" },
+        { src: "assets/img/projects/online-quiz/Admin_InstructorApprovalPage.jpg", label: "Instructor Approval" },
+        { src: "assets/img/projects/online-quiz/Admin_CreateTA.jpg", label: "Create Teaching Assistant" },
+        { src: "assets/img/projects/online-quiz/Admin_CoursesPage.jpg", label: "Courses Management" },
+        { src: "assets/img/projects/online-quiz/Admin_SubjectDetails.jpg", label: "Subject Details" },
+        { src: "assets/img/projects/online-quiz/Admin_QuizDetails.jpg", label: "Quiz Details" },
+        { src: "assets/img/projects/online-quiz/Admin_IntegrityReport.jpg", label: "Integrity Reports" },
+        { src: "assets/img/projects/online-quiz/Admin_InstitutionalReportPage.jpg", label: "Institutional Report" },
+        { src: "assets/img/projects/online-quiz/Admin_StudentAcademicReport.jpg", label: "Student Academic Report" },
+        { src: "assets/img/projects/online-quiz/Admin_StudentAcademicReportDetails.jpg", label: "Student Report Details" },
+        { src: "assets/img/projects/online-quiz/Admin_AnnouncementsPage.jpg", label: "Platform Announcements" },
+        { src: "assets/img/projects/online-quiz/Admin_UserDetails.jpg", label: "User Details" },
+        { src: "assets/img/projects/online-quiz/Admin_platformSettings.jpg", label: "Platform Settings" },
+        { src: "assets/img/projects/online-quiz/Login.jpg", label: "Login Screen" },
+        { src: "assets/img/projects/online-quiz/Registration.jpg", label: "Registration Screen" }
+      ],
+      githubUrl: "https://github.com/mesbah74/online-quiz-and-exam-platform",
+      link: "https://github.com/mesbah74/online-quiz-and-exam-platform",
+      services: "PHP · MySQL · MVC",
+      summary: "Four-role online quiz & examination platform built with PHP, MySQL, JavaScript, and MVC.",
+      accent: "#2dd4bf"
     }
   ]
 };
