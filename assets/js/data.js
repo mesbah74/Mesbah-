@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=61"
+    avatarImage: "assets/img/mesbah.png?v=62"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -128,9 +128,9 @@ window.PORTFOLIO_DATA = {
       {
         venue: "IEEE CS BD Symposium 2026",
         kind: "Conference paper",
-        status: "Accepted",
+        status: "Published",
         title: "TrustLens: A Diagnosis Pipeline That Knows When to Ask for Help",
-        authors: "Mesbah Uddin Bhuiyan (4th Author)",
+        authors: "Mesbah Uddin Bhuiyan (3rd Author)",
         venueDetail:
           "Track: Artificial Intelligence, Machine Learning, and Data Analytics · IEEE Computer Society Bangladesh Chapter Symposium 2026"
       }
