@@ -2301,11 +2301,16 @@
       const q = (rawQuery || "").trim().toLowerCase();
       if (!q) return null;
 
-      const hasAny = (words) => words.some((w) => q.includes(w));
+      const hasAny = (words) =>
+        words.some((w) => {
+          const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i").test(q);
+        });
       const publications = (data.aboutPage && data.aboutPage.publications) || [];
       const activities = (data.aboutPage && data.aboutPage.activitiesAndAwards) || [];
       const skillsList = (data.aboutPage && data.aboutPage.skills) || [];
       const experienceList = (data.aboutPage && data.aboutPage.experience) || [];
+      const projectsList = Array.isArray(data.projects) ? data.projects : [];
       const edu = data.education || {};
       const brand = data.brand || {};
       const contact = data.contactPage || {};
@@ -2350,6 +2355,41 @@
         };
       }
 
+      // 2.5 Specific Project Match
+      const matchedProject = projectsList.find((p) => {
+        const hay = `${p.title} ${p.services || ""} ${(p.topics || []).join(" ")}`.toLowerCase();
+        const tokens = [
+          "online quiz",
+          "exam platform",
+          "feddg",
+          "gatnet",
+          "buytrust",
+          "it firm",
+          "itfirm",
+          "loginsphere",
+          "pneumonia detection"
+        ];
+        return (q.includes(p.title.toLowerCase()) || tokens.some((tok) => q.includes(tok) && hay.includes(tok)));
+      });
+      if (matchedProject) {
+        const stack =
+          matchedProject.languages && matchedProject.languages.length
+            ? matchedProject.languages.join(", ")
+            : matchedProject.services || "System Design";
+        const actions = [{ label: "View in Projects", href: "#projects" }];
+        if (matchedProject.githubUrl) {
+          actions.push({ label: "View GitHub Repo", href: matchedProject.githubUrl, external: true });
+        }
+        return {
+          html: `<p><strong>${escapeHtml(matchedProject.title)}</strong></p>
+            <p><strong>Stack:</strong> ${escapeHtml(stack)} · <strong>Updated:</strong> ${escapeHtml(
+              matchedProject.updated || matchedProject.year || "2026"
+            )}</p>
+            <p>${escapeHtml(matchedProject.overview || matchedProject.summary || "")}</p>`,
+          actions
+        };
+      }
+
       // 3. Unlisted Personal Info Guardrail (e.g., CGPA, phone, age)
       if (hasAny(["cgpa", "gpa", "grade", "marks", "result", "phone", "mobile", "whatsapp", "age", "birth", "salary", "gf", "married"])) {
         return {
@@ -2363,7 +2403,7 @@
       }
 
       // 4. University / Education / HSC / SSC
-      if (hasAny(["university", "versity", "varsity", "uni", "aiub", "college", "school", "hsc", "ssc", "laboratory", "feni", "pilot", "study", "studying", "education", "degree", "dept", "department", "poro", "porashona", "kothay por"])) {
+      if (hasAny(["university", "versity", "varsity", "uni", "aiub", "college", "school", "hsc", "ssc", "laboratory", "feni", "pilot", "study", "studying", "education", "degree", "dept", "department", "poro", "porashona", "kothay poro"])) {
         const schoolsHtml = Array.isArray(edu.schoolHistory)
           ? edu.schoolHistory
               .map((s) => `<li><strong>${escapeHtml(s.level)}:</strong> ${escapeHtml(s.institution)} (${escapeHtml(s.group)})</li>`)
@@ -2457,7 +2497,7 @@
       }
 
       // 9. Projects
-      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "buytrust", "ecommerce", "e-commerce", "figma", "uml", "work", "app", "experiments"])) {
+      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "buytrust", "ecommerce", "e-commerce", "figma", "uml", "it firm", "itfirm", "java", "swing", "oracle", "jdbc", "loginsphere", "work", "app", "experiments"])) {
         const projList = Array.isArray(data.projects) ? data.projects : [];
         if (projList.length) {
           const items = projList
@@ -2470,9 +2510,10 @@
             })
             .join("");
           const actions = [{ label: "Go to Projects", href: "#projects" }];
-          projList.slice(0, 3).forEach((p) => {
+          projList.slice(0, 4).forEach((p) => {
             if (p.githubUrl) {
-              actions.push({ label: p.title.split(" ")[0] + " Repo", href: p.githubUrl, external: true });
+              const shortLabel = p.title.length > 16 ? p.title.split(" ").slice(0, 2).join(" ") : p.title;
+              actions.push({ label: shortLabel, href: p.githubUrl, external: true });
             }
           });
           return {
@@ -2504,7 +2545,7 @@
       }
 
       // 11. Contact & Social Links & Location
-      if (hasAny(["contact", "email", "mail", "gmail", "reach", "hire", "collaborate", "linkedin", "researchgate", "github", "facebook", "social", "location", "dhaka", "bangladesh", "where", "kothay thak"])) {
+      if (hasAny(["contact", "email", "mail", "gmail", "reach", "hire", "collaborate", "linkedin", "researchgate", "github", "facebook", "social", "location", "dhaka", "bangladesh", "where", "kothay", "thako", "thaken"])) {
         const socialsLinks = (contact.socials || [])
           .map((s) => `<li><strong>${escapeHtml(s.label)}:</strong> ${escapeHtml(s.handle)}</li>`)
           .join("");

@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=65"
+    avatarImage: "assets/img/mesbah.png?v=67"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -511,6 +511,39 @@ window.PORTFOLIO_DATA = {
       services: "UI/UX · System Design · UML",
       summary: "E-commerce platform design featuring 15 UI mockups, buyer–seller chatbox, dispute resolution & UML architecture.",
       accent: "#f43f5e"
+    },
+    {
+      id: "it-firm-management-system",
+      featured: true,
+      title: "IT Firm Management System",
+      year: "2025",
+      updated: "Jun 2025",
+      stars: 0,
+      languages: ["Java"],
+      categories: ["Development"],
+      overview:
+        "A Java Swing desktop application (ItFirm Hub) backed by Oracle Database (JDBC / ojdbc17) and local file persistence for managing IT firms, executives, employees, vacancies, rankings, and client projects. Includes LoginSphere multi-role authentication (Admin, User, Company), member registration, real-time search and sorting, and role-gated management controls.",
+      features: [
+        "Multi-role LoginSphere authentication (Admin, User, Company) with Remember Me state",
+        "Admin management dashboard with Add Firm, Update Firm, and Remove Firm controls",
+        "Oracle JDBC database integration (ojdbc17) paired with local FileIO persistence",
+        "Instant Search by Firm ID or Name, dynamic sorting, and detailed firm directory view",
+        "Project Details modal dialog linking budgeted projects directly to registered IT firms",
+        "Member SignUp registration window and restricted read-only User browse mode"
+      ],
+      topics: ["java", "swing", "oracle-db", "jdbc", "oop", "desktop-app"],
+      screenshots: [
+        { src: "assets/img/projects/it-firm/01_management_admin.png", label: "ItFirm Hub Admin Dashboard" },
+        { src: "assets/img/projects/it-firm/02_login_sphere.png", label: "LoginSphere Multi-Role Auth" },
+        { src: "assets/img/projects/it-firm/03_member_register.png", label: "Member Registration" },
+        { src: "assets/img/projects/it-firm/04_project_details.png", label: "Project Details Dialog" },
+        { src: "assets/img/projects/it-firm/05_management_user.png", label: "User Read-Only View" }
+      ],
+      githubUrl: "https://github.com/mesbah74/IT--Firm-Management-System",
+      link: "https://github.com/mesbah74/IT--Firm-Management-System",
+      services: "Java · Swing · Oracle JDBC",
+      summary: "Java Swing desktop IT firm & project management application with LoginSphere auth and Oracle JDBC.",
+      accent: "#2980b9"
     }
   ]
 };
