@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=64"
+    avatarImage: "assets/img/mesbah.png?v=65"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -468,6 +468,49 @@ window.PORTFOLIO_DATA = {
       services: "Python · GATv2 · Streamlit",
       summary: "Federated dynamic Graph Attention Network for explainable Chest X-ray pneumonia detection with Grad-CAM.",
       accent: "#2eb872"
+    },
+    {
+      id: "buytrust",
+      featured: true,
+      title: "BuyTrust",
+      year: "2026",
+      updated: "Nov 2026",
+      stars: 0,
+      languages: [],
+      categories: ["Design", "Development"],
+      overview:
+        "BuyTrust is a fully conceptualized and designed e-commerce platform built to provide a safe, trustworthy, and seamless online shopping experience. The platform bridges the gap between buyers and sellers by offering transparent product listings, real-time communication, secure order management, and a robust dispute resolution system backed by complete UML diagrams, SRS documentation, and 15 high-fidelity UI screens.",
+      features: [
+        "Sign Up, Login & Admin User Control — Secure registration, profiles, and user management",
+        "Product Catalog, Details & Offered Products — Browse listings, sellers, and special deals",
+        "Add Product & Seller Workflows — List new items with imagery and pricing controls",
+        "Cart, Checkout & Order Completion — Full shopping cart, shipping, and confirmation flow",
+        "Order Tracking & Delivery Monitoring — Buyer order history, incoming orders & live status",
+        "Real-Time ChatBox, Dispute Resolution & UML Diagrams — Buyer–seller messaging and issue handling"
+      ],
+      topics: ["ecommerce", "ui-ux", "figma", "uml-diagrams", "dispute-resolution", "system-design"],
+      screenshots: [
+        { src: "assets/img/projects/buytrust/01_login.png", label: "Login Page" },
+        { src: "assets/img/projects/buytrust/02_home.png", label: "Home Page & Catalog" },
+        { src: "assets/img/projects/buytrust/03_my_order.png", label: "My Orders" },
+        { src: "assets/img/projects/buytrust/04_offered_products.png", label: "Offered Products" },
+        { src: "assets/img/projects/buytrust/05_delivery.png", label: "Delivery Tracking" },
+        { src: "assets/img/projects/buytrust/06_checkout.png", label: "Checkout Page" },
+        { src: "assets/img/projects/buytrust/07_add_product.png", label: "Add Product" },
+        { src: "assets/img/projects/buytrust/08_cart.png", label: "Shopping Cart" },
+        { src: "assets/img/projects/buytrust/09_chatbox.png", label: "Buyer–Seller ChatBox" },
+        { src: "assets/img/projects/buytrust/10_dispute.png", label: "Dispute Resolution" },
+        { src: "assets/img/projects/buytrust/11_order_completed.png", label: "Order Completed" },
+        { src: "assets/img/projects/buytrust/12_order_list.png", label: "Order List Page" },
+        { src: "assets/img/projects/buytrust/13_signup.png", label: "Sign Up Page" },
+        { src: "assets/img/projects/buytrust/14_product_details.png", label: "Product Details" },
+        { src: "assets/img/projects/buytrust/15_users_list.png", label: "Admin Users List" }
+      ],
+      githubUrl: "https://github.com/mesbah74/BuyTrust",
+      link: "https://github.com/mesbah74/BuyTrust",
+      services: "UI/UX · System Design · UML",
+      summary: "E-commerce platform design featuring 15 UI mockups, buyer–seller chatbox, dispute resolution & UML architecture.",
+      accent: "#f43f5e"
     }
   ]
 };

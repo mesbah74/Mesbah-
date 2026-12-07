@@ -2457,19 +2457,20 @@
       }
 
       // 9. Projects
-      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "work", "app", "experiments"])) {
+      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "buytrust", "ecommerce", "e-commerce", "figma", "uml", "work", "app", "experiments"])) {
         const projList = Array.isArray(data.projects) ? data.projects : [];
         if (projList.length) {
           const items = projList
-            .map(
-              (p) =>
-                `<li><strong>${escapeHtml(p.title)}</strong> (${escapeHtml(
-                  (p.languages || []).join(", ")
-                )} · ${escapeHtml(p.year || "2026")}) — ${escapeHtml(p.summary || p.overview || "")}</li>`
-            )
+            .map((p) => {
+              const stack =
+                p.languages && p.languages.length ? p.languages.join(", ") : p.services || "System Design";
+              return `<li><strong>${escapeHtml(p.title)}</strong> (${escapeHtml(
+                stack
+              )} · ${escapeHtml(p.year || "2026")}) — ${escapeHtml(p.summary || p.overview || "")}</li>`;
+            })
             .join("");
           const actions = [{ label: "Go to Projects", href: "#projects" }];
-          projList.slice(0, 2).forEach((p) => {
+          projList.slice(0, 3).forEach((p) => {
             if (p.githubUrl) {
               actions.push({ label: p.title.split(" ")[0] + " Repo", href: p.githubUrl, external: true });
             }
