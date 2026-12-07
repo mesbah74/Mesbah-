@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=67"
+    avatarImage: "assets/img/mesbah.png?v=68"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -544,6 +544,39 @@ window.PORTFOLIO_DATA = {
       services: "Java · Swing · Oracle JDBC",
       summary: "Java Swing desktop IT firm & project management application with LoginSphere auth and Oracle JDBC.",
       accent: "#2980b9"
+    },
+    {
+      id: "aleaf-stenet",
+      featured: true,
+      title: "ALeaf-STENet",
+      year: "2026",
+      updated: "Jun 2026",
+      stars: 0,
+      languages: ["Python", "PyTorch", "Streamlit"],
+      categories: ["Research", "Development"],
+      overview:
+        "A hybrid deep learning framework combining EfficientNetV2-S texture extractors, CBAM channel and spatial attention, and Swin Transformer shift-window self-attention (42.8M parameters) for apple leaf disease classification across 9 pathology classes and tissue severity percentage estimation. Features Grad-CAM++ attention localization, Preventive/Organic/Chemical treatment guidance, and PDF/JSON clinical export.",
+      features: [
+        "Hybrid EfficientNetV2-S + CBAM + Swin Transformer architecture (42.8M ensemble weights)",
+        "9-class pathology detection: Scab, Rust, Frogeye, Alternaria, Powdery mildew, Mosaic & Health",
+        "Parallel severity regression head scoring tissue damage percentage and risk level",
+        "Grad-CAM++ explainability maps isolating infection hotspots across uploaded leaf blades",
+        "Tailored Preventive, Organic, and Chemical treatment guidance per diagnosed pathogen",
+        "Specimen camera capture, live top-3 class probabilities, PDF report & JSON export"
+      ],
+      topics: ["pytorch", "swin-transformer", "efficientnetv2", "cbam", "grad-cam-plus-plus", "streamlit"],
+      screenshots: [
+        { src: "assets/img/projects/aleaf-stenet/01_diagnosis_gradcam.png", label: "Live Rust Diagnosis & Grad-CAM++ Map" },
+        { src: "assets/img/projects/aleaf-stenet/02_research_home.png", label: "Research Home & Leaf Spec Uploader" },
+        { src: "assets/img/projects/aleaf-stenet/03_treatment_report.png", label: "Treatment Plan, Probabilities & PDF Export" },
+        { src: "assets/img/projects/aleaf-stenet/04_pipeline_diagram.png", label: "5-Stage Hybrid Architecture Pipeline" },
+        { src: "assets/img/projects/aleaf-stenet/05_architecture_header.png", label: "Swin-T Hybrid Ensemble Overview (42.8M)" }
+      ],
+      githubUrl: "https://github.com/mesbah74/aleaf-stenet",
+      link: "https://github.com/mesbah74/aleaf-stenet",
+      services: "Python · PyTorch · Swin-T · Streamlit",
+      summary: "Hybrid EfficientNetV2-S + CBAM + Swin-T dashboard for apple leaf disease classification & severity.",
+      accent: "#10b981"
     }
   ]
 };
