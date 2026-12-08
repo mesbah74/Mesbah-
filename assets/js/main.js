@@ -2371,7 +2371,11 @@
           "aleaf",
           "stenet",
           "apple leaf",
-          "swin-t"
+          "swin-t",
+          "city scenario",
+          "opengl",
+          "geogebra",
+          "rainy city"
         ];
         return (q.includes(p.title.toLowerCase()) || tokens.some((tok) => q.includes(tok) && hay.includes(tok)));
       });
@@ -2501,7 +2505,7 @@
       }
 
       // 9. Projects
-      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "buytrust", "ecommerce", "e-commerce", "figma", "uml", "it firm", "itfirm", "java", "swing", "oracle", "jdbc", "loginsphere", "aleaf", "stenet", "pytorch", "swin", "apple", "work", "app", "experiments"])) {
+      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "buytrust", "ecommerce", "e-commerce", "figma", "uml", "it firm", "itfirm", "java", "swing", "oracle", "jdbc", "loginsphere", "aleaf", "stenet", "pytorch", "swin", "apple", "city", "opengl", "glut", "geogebra", "work", "app", "experiments"])) {
         const projList = Array.isArray(data.projects) ? data.projects : [];
         if (projList.length) {
           const items = projList
@@ -2514,7 +2518,7 @@
             })
             .join("");
           const actions = [{ label: "Go to Projects", href: "#projects" }];
-          projList.slice(0, 5).forEach((p) => {
+          projList.slice(0, 6).forEach((p) => {
             if (p.githubUrl) {
               const shortLabel = p.title.length > 16 ? p.title.split(" ").slice(0, 2).join(" ") : p.title;
               actions.push({ label: shortLabel, href: p.githubUrl, external: true });

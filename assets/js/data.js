@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=68"
+    avatarImage: "assets/img/mesbah.png?v=69"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -577,6 +577,35 @@ window.PORTFOLIO_DATA = {
       services: "Python · PyTorch · Swin-T · Streamlit",
       summary: "Hybrid EfficientNetV2-S + CBAM + Swin-T dashboard for apple leaf disease classification & severity.",
       accent: "#10b981"
+    },
+    {
+      id: "city-scenario-view-project",
+      featured: true,
+      title: "A City Scenario View Project",
+      year: "2026",
+      updated: "May 2026",
+      stars: 0,
+      languages: ["C++", "OpenGL"],
+      categories: ["Development", "Design"],
+      overview:
+        "An animated multi-scene Computer Graphics project built with C++ and OpenGL / GLUT (CSC 4118, AIUB), seamlessly panning across four GeoGebra-plotted environments: Rainy City Skyline, Elevated Flyover with Jet Plane, River Bridge with Ships, and a Nighttime Neighborhood. Includes alpha-blended rainfall, smooth ramp elevation physics, twinkling stars, swaying trees, and synchronized cloud motion.",
+      features: [
+        "Four seamlessly panning OpenGL scenes across a 3,600px gluOrtho2D virtual viewport",
+        "Rainy City Skyline with alpha-blended falling raindrops, clock tower & animated traffic",
+        "Elevated Flyover with car incline/decline ramp physics and jet plane engine fire & smoke trails",
+        "Bridge & Night Neighborhood scenes featuring swaying foliage, ships, yachts & twinkling stars",
+        "Exact vertex coordinates drafted and verified in GeoGebra before C++ OpenGL rendering"
+      ],
+      topics: ["cpp", "opengl", "glut", "computer-graphics", "geogebra", "2d-animation"],
+      screenshots: [
+        { src: "assets/img/projects/city-scenario/01_scene1_geogebra_blueprint.png", label: "Scene 1 GeoGebra Blueprint (No Labels)" },
+        { src: "assets/img/projects/city-scenario/02_scene1_geogebra_coordinates.png", label: "Scene 1 GeoGebra Coordinate Grid (With Labels)" }
+      ],
+      githubUrl: "https://github.com/mesbah74/A-City-Scenario-View-Project-",
+      link: "https://github.com/mesbah74/A-City-Scenario-View-Project-",
+      services: "C++ · OpenGL · GLUT · GeoGebra",
+      summary: "4-scene animated C++ OpenGL / GLUT city & flyover simulation plotted on GeoGebra.",
+      accent: "#60a5fa"
     }
   ]
 };
