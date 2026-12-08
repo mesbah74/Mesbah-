@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=70"
+    avatarImage: "assets/img/mesbah.png?v=71"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -610,6 +610,30 @@ window.PORTFOLIO_DATA = {
       services: "C++ · OpenGL · GLUT · GeoGebra",
       summary: "4-scene animated C++ OpenGL / GLUT city & flyover simulation plotted on GeoGebra.",
       accent: "#60a5fa"
+    },
+    {
+      id: "pc-calculator",
+      featured: false,
+      title: "PC Calculator",
+      year: "2025",
+      updated: "Oct 2025",
+      stars: 0,
+      languages: ["C#"],
+      categories: ["Development"],
+      overview:
+        "A desktop calculator application built in C# using .NET Framework (Windows Forms), implementing standard arithmetic operations (addition, subtraction, multiplication, and division) with GUI event handling.",
+      features: [
+        "Standard arithmetic operations: Addition, Subtraction, Multiplication & Division",
+        "Windows Forms (.NET Framework) graphical user interface and event handling",
+        "Visual Studio solution structure built with C# fundamentals"
+      ],
+      topics: ["csharp", "winforms", "dotnet-framework", "calculator", "desktop-app"],
+      screenshots: [],
+      githubUrl: "https://github.com/mesbah74/PC-Calculator-",
+      link: "https://github.com/mesbah74/PC-Calculator-",
+      services: "C# · .NET Framework · WinForms",
+      summary: "Basic desktop calculator built in C# using .NET Framework (Windows Forms).",
+      accent: "#68217a"
     }
   ]
 };
