@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=69"
+    avatarImage: "assets/img/mesbah.png?v=70"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -598,6 +598,10 @@ window.PORTFOLIO_DATA = {
       ],
       topics: ["cpp", "opengl", "glut", "computer-graphics", "geogebra", "2d-animation"],
       screenshots: [
+        { src: "assets/img/projects/city-scenario/opengl_scene_1_1121x780.png", label: "Scene 1 — Rainy City Skyline & Airplane" },
+        { src: "assets/img/projects/city-scenario/opengl_scene_2_1119x752.png", label: "Scene 2 — Flyover Intersection & Jet Plane" },
+        { src: "assets/img/projects/city-scenario/opengl_scene_3_901x627.png", label: "Scene 3 — River Bridge & Cargo Ship Reflections" },
+        { src: "assets/img/projects/city-scenario/opengl_scene_4_898x626.png", label: "Scene 4 — Nighttime Neighborhood & Crescent Moon" },
         { src: "assets/img/projects/city-scenario/01_scene1_geogebra_blueprint.png", label: "Scene 1 GeoGebra Blueprint (No Labels)" },
         { src: "assets/img/projects/city-scenario/02_scene1_geogebra_coordinates.png", label: "Scene 1 GeoGebra Coordinate Grid (With Labels)" }
       ],
