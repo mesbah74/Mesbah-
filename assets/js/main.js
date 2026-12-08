@@ -2378,7 +2378,12 @@
           "rainy city",
           "pc calculator",
           "calculator",
-          "winforms"
+          "winforms",
+          "poultypro",
+          "poultrypro",
+          "poultry",
+          "billing",
+          "invoice"
         ];
         return (q.includes(p.title.toLowerCase()) || tokens.some((tok) => q.includes(tok) && hay.includes(tok)));
       });
@@ -2508,7 +2513,7 @@
       }
 
       // 9. Projects
-      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "buytrust", "ecommerce", "e-commerce", "figma", "uml", "it firm", "itfirm", "java", "swing", "oracle", "jdbc", "loginsphere", "aleaf", "stenet", "pytorch", "swin", "apple", "city", "opengl", "glut", "geogebra", "calculator", "winforms", "work", "app", "experiments"])) {
+      if (hasAny(["project", "projects", "quiz", "exam", "php", "mysql", "mvc", "feddg", "gatnet", "pneumonia", "grad-cam", "gradcam", "xray", "x-ray", "streamlit", "tensorflow", "buytrust", "ecommerce", "e-commerce", "figma", "uml", "it firm", "itfirm", "java", "swing", "oracle", "jdbc", "loginsphere", "aleaf", "stenet", "pytorch", "swin", "apple", "city", "opengl", "glut", "geogebra", "calculator", "winforms", "poultypro", "poultrypro", "poultry", "billing", "invoice", "work", "app", "experiments"])) {
         const projList = Array.isArray(data.projects) ? data.projects : [];
         if (projList.length) {
           const items = projList

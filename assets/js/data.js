@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     timezoneLabel: "GMT+6",
     version: "2026 © Edition",
     avatarInitials: "MUB",
-    avatarImage: "assets/img/mesbah.png?v=71"
+    avatarImage: "assets/img/mesbah.png?v=72"
   },
   education: {
     university: "American International University-Bangladesh (AIUB)",
@@ -634,6 +634,45 @@ window.PORTFOLIO_DATA = {
       services: "C# · .NET Framework · WinForms",
       summary: "Basic desktop calculator built in C# using .NET Framework (Windows Forms).",
       accent: "#68217a"
+    },
+    {
+      id: "poulty-pro-billing",
+      title: "PoultyPro Billing Management",
+      subtitle: "C# WinForms & SQL Server Farm Billing System",
+      featured: true,
+      year: "2025",
+      role: "Desktop Application Developer",
+      status: "Completed",
+      category: "Desktop App",
+      topics: ["C#", ".NET Framework 4.8", "WinForms", "SQL Server", "POS Billing", "RBAC"],
+      languages: ["C#", "SQL"],
+      image: "assets/img/projects/poulty-pro/01-login-screen.jpg?v=72",
+      screenshots: [
+        { src: "assets/img/projects/poulty-pro/01-login-screen.jpg?v=72", caption: "Login screen with role-based authentication and password visibility toggle" },
+        { src: "assets/img/projects/poulty-pro/02-admin-dashboard.jpg?v=72", caption: "Admin Dashboard with navigation sidebar for users, products, sales, and reports" },
+        { src: "assets/img/projects/poulty-pro/03-admin-manage-users.jpg?v=72", caption: "Admin user directory with search, add, update, and remove controls" },
+        { src: "assets/img/projects/poulty-pro/04-add-user-form.jpg?v=72", caption: "Add New User form with role assignment, NID, and active status toggle" },
+        { src: "assets/img/projects/poulty-pro/05-edit-user-form.jpg?v=72", caption: "Edit Existing User modal featuring random password generator and role controls" },
+        { src: "assets/img/projects/poulty-pro/06-add-product-form.jpg?v=72", caption: "Add Product form for poultry inventory item, stock quantity, category, and unit price" },
+        { src: "assets/img/projects/poulty-pro/07-add-new-sale.jpg?v=72", caption: "POS Add New Sale billing screen with customer selection, line items, and discount calculation" },
+        { src: "assets/img/projects/poulty-pro/08-sales-report.jpg?v=72", caption: "Sales Report with date-range filter, total/average revenue metrics, and invoice details" },
+        { src: "assets/img/projects/poulty-pro/09-employee-dashboard.jpg?v=72", caption: "Restricted Employee / Seller dashboard for Add Sales, Sales Report, and Add Customer" },
+        { src: "assets/img/projects/poulty-pro/10-add-customer-form.jpg?v=72", caption: "Add Customer form for registering customer name and mobile contact details" },
+        { src: "assets/img/projects/poulty-pro/11-invoice-print.jpg?v=72", caption: "Printable itemized invoice receipt with customer details, line totals, and Print dialog" }
+      ],
+      details: "Desktop billing, inventory, and sales management application built in C# (.NET Framework 4.8.1 Windows Forms) backed by Microsoft SQL Server (DbConnections.cs via System.Data.SqlClient). Supports two distinct user roles—Admin and Employee/Seller—with dedicated dashboards, relational database tables (users, role, product, customer, invoice, invoice_items), POS billing with discounts, date-filtered sales analytics, and printable itemized receipts.",
+      features: [
+        "Role-based login system (FormLogIn) separating full-access Admin and restricted Employee/Seller workflows",
+        "Admin user management CRUD with live name search, password generator, and active status toggles",
+        "Poultry product catalog and stock inventory management with category pricing and active status",
+        "Point-of-sale billing (FormAddSales) supporting multi-item invoices, discount calculation, and customer registration",
+        "Date-range Sales Report (FromSalesReport) displaying invoice count, total revenue, average sale, and printable itemized receipts (FormInvoicePrint)"
+      ],
+      githubUrl: "https://github.com/mesbah74/PoultyPro-Billing-Management",
+      link: "https://github.com/mesbah74/PoultyPro-Billing-Management",
+      services: "C# · .NET Framework · WinForms · SQL Server",
+      summary: "C# WinForms & SQL Server desktop billing, inventory, and sales reporting system with Admin & Seller roles.",
+      accent: "#d97706"
     }
   ]
 };
